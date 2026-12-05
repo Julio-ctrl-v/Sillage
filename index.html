@@ -290,6 +290,30 @@ body.scenic .navbar{background:rgba(8,18,16,.32);border-color:transparent;-webki
 .words span{display:inline-block;min-width:64px;color:var(--ink2);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .msg{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:8px 0;white-space:pre-wrap}
 
+/* Petit point : jauge de 1 à 10, rappels, mise à jour */
+.qtile.due{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.qtile .now{color:var(--accent);font-weight:700}
+.gauge{display:block;width:100%;max-width:300px;margin:6px auto 0;touch-action:none;cursor:pointer}
+.gauge .gt{stroke:var(--line)}
+.gauge .gv{stroke:var(--accent)}
+.gauge .gn{fill:var(--ink);font-size:58px;font-weight:700;font-variant-numeric:tabular-nums}
+.gauge .gs{fill:var(--ink2);font-size:14px}
+.gword{text-align:center;font-weight:600;font-size:19px;min-height:30px;margin:0 0 2px}
+.ptrange input[type=range]{height:44px}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+input[type=time]{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;min-height:46px}
+.days{display:flex;gap:6px;margin:4px 0 2px}
+.days .chip{flex:1;padding:8px 0;text-align:center;font-weight:600;min-width:0}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper .btn{min-width:48px;min-height:44px;padding:6px 0;font-size:22px;line-height:1}
+.stepper .btn:disabled{opacity:.35;cursor:default}
+.stepper b{min-width:24px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
+.warn{border-left:4px solid var(--sos);background:var(--surface);border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0;font-size:15px}
+.update-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border-left:4px solid var(--accent)}
+.update-card span{display:block}
+.update-card .btn{flex:none}
+.tbl .del{padding:0 4px;font-size:18px;line-height:1}
+
 /* Fenêtre et notification */
 #modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 #modal[hidden]{display:none}
@@ -339,7 +363,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const has = s => typeof s === "string" && s.trim() !== "";
 const APP_URL = "https://julio-ctrl-v.github.io/Sillage/";
-let installPrompt = null;            // proposition d'installation gardée pour le bouton « Installer »
+/* Version de cette page : la même que VERSION dans sw.js (« sillage-… »). Changer les deux à chaque publication. */
+const APP_VERSION = "2026-12-05f";
+let installPrompt = null;           // proposition d'installation gardée pour le bouton « Installer »
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 
 /* ---------- Contenu ---------- */
@@ -538,7 +564,10 @@ const LESSON = [
 const defaults = () => ({ mode: "guide", entries: [], draft: null, lessonDone: false, situations: [], logs: [], range: 30,
   journal: [], breaths: [], breathPrefs: { dur: 300, rhythm: "55", sound: "vagues", vib: true, img: true },
   relaxes: [], relaxPrefs: { slow: false, voice: true, sound: true }, ideas: { picked: [], custom: [] },
-  checkins: [], ckDraft: null, emoLessonDone: false });
+  checkins: [], ckDraft: null, emoLessonDone: false, moods: [], remind: defaultRemind() });
+/* Rappels du petit point : heures (HH:MM, triées), jours (0 = dimanche … 6 = samedi), son.
+   lastSlot = dernier rappel déjà signalé ; skipAt = dernier « Passer » (le rappel en cours est alors considéré comme vu). */
+function defaultRemind() { return { on: false, times: ["09:00", "13:00", "20:00"], days: [1, 2, 3, 4, 5, 6, 0], sound: true, lastSlot: 0, skipAt: 0 }; }
 const blank = () => ({ id: uid(), created: Date.now(), step: 0, sit: "", trigger: "", emotions: [], behavior: "", thought: "",
   evidenceFor: "", evidenceAgainst: "", alternative: "", worst: "", probability: null, adapt: "",
   distortions: [], newThought: "", criteria: [], newBehavior: "" });
@@ -603,6 +632,12 @@ function sanitize() {
   S.checkins = (Array.isArray(S.checkins) ? S.checkins : []).map(normCk).filter(Boolean);
   S.ckDraft = S.ckDraft ? normCk(S.ckDraft) : null;
   S.emoLessonDone = S.emoLessonDone === true;
+  S.moods = (Array.isArray(S.moods) ? S.moods : []).map(normMood).filter(Boolean).sort((a, b) => b.at - a.at);
+  const rm = S.remind && typeof S.remind === "object" ? S.remind : {}, dr = defaultRemind();
+  const times = [...new Set((Array.isArray(rm.times) ? rm.times : []).map(String).filter(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)))].sort().slice(0, 6);
+  const days = [...new Set((Array.isArray(rm.days) ? rm.days : []).map(Number).filter(d => Number.isInteger(d) && d >= 0 && d <= 6))];
+  S.remind = { on: rm.on === true, times: times.length ? times : dr.times, days: days.length ? days : dr.days, sound: rm.sound !== false,
+    lastSlot: Number(rm.lastSlot) || 0, skipAt: Number(rm.skipAt) || 0 };
   S.relaxes = (Array.isArray(S.relaxes) ? S.relaxes : []).filter(b => b && Number(b.t) > 0).map(b => ({ t: Number(b.t), sec: Math.max(0, Math.round(Number(b.sec) || 0)) }));
   const rp = S.relaxPrefs && typeof S.relaxPrefs === "object" ? S.relaxPrefs : {};
   S.relaxPrefs = { slow: rp.slow === true, voice: rp.voice !== false, sound: rp.sound !== false };
@@ -629,12 +664,20 @@ function normCk(x) {
     emos: arr(x.emos, 20, 60), about: str(x.about, 300), accepts: arr(x.accepts, 10, 200), acceptOwn: str(x.acceptOwn, 200),
     needs: arr(x.needs, 10), msgWhen: str(x.msgWhen, 300), msgNeed: str(x.msgNeed, 300) };
 }
+/* Un « petit point » : une note de 1 à 10, et facultativement des émotions et une phrase sur la situation */
+function normMood(x) {
+  if (!x || typeof x !== "object") return null;
+  const v = Math.round(Number(x.v)); if (!(v >= 1 && v <= 10)) return null;
+  return { id: cleanId(x.id) || uid(), at: Number(x.at) || Date.now(), v,
+    emos: (Array.isArray(x.emos) ? x.emos : []).filter(has).map(s => String(s).slice(0, 60)).slice(0, 12),
+    note: typeof x.note === "string" ? x.note.slice(0, 300) : "" };
+}
 sanitize();
 /* Appli ouverte dans deux onglets : on reprend les données modifiées par l'autre onglet, pour ne pas les écraser */
 window.addEventListener("storage", e => {
   if (e.key !== KEY) return;   // (l'ancienne clé n'est plus écrite : seules les modifications sous le nouveau nom comptent)
   clearTimeout(saveTimer);
-  S = load(); sanitize(); render();
+  S = load(); sanitize(); render(); scheduleRemind();
 });
 
 /* ---------- Dates (jour local, format AAAA-MM-JJ) ---------- */
@@ -692,10 +735,11 @@ function render() {
     entry: renderEntry, lenses: renderLenses, settings: renderSettings, today: renderToday, situations: renderSituations,
     progress: renderProgress, breath: renderBreath, journal: renderJournal, jentry: renderJEntry,
     relax: renderRelax, pmr: renderPMR, ideas: renderIdeas,
-    emotions: renderEmotions, elesson: renderELesson, checkin: renderCheckin, ckentry: renderCkEntry, beliefs: renderBeliefs }[view.name] || renderHome;
+    emotions: renderEmotions, elesson: renderELesson, checkin: renderCheckin, ckentry: renderCkEntry, beliefs: renderBeliefs,
+    point: renderPoint }[view.name] || renderHome;
   $app.innerHTML = fn();
   const breathing = view.name === "breath" && (B.state === "run" || B.state === "pause");
-  const busy = ["grid", "summary", "lesson", "jentry", "elesson", "checkin"].includes(view.name) || breathing
+  const busy = ["grid", "summary", "lesson", "jentry", "elesson", "checkin", "point"].includes(view.name) || breathing
     || (view.name === "pmr" && (R.state === "run" || R.state === "pause"));
   document.body.classList.toggle("has-nav", busy && view.name !== "jentry");
   document.body.classList.toggle("has-tabs", !busy);
@@ -711,6 +755,7 @@ function render() {
   });
   $app.querySelectorAll("textarea").forEach(autosize);
   bindCharts();
+  if (view.name === "point") bindGauge();
   if (view.name === "jentry" && ui.focusJ) {
     ui.focusJ = false;
     const t = document.getElementById("jText");
@@ -739,6 +784,8 @@ function renderHome() {
     <p>Démêler une pensée qui fait souffrir, et retrouver une vision plus nuancée.</p>
   </section>
   ${S.introSeen ? "" : `<div class="card about">${ABOUT}<button class="btn" data-action="intro-ok">J’ai compris</button></div>`}
+  ${updateReady ? `<div class="card update-card"><div><b>Nouvelle version disponible</b><span class="muted">Quelques secondes, tes données restent là.</span></div>
+    <button class="btn primary" data-action="update-now">Mettre à jour</button></div>` : ""}
   ${d ? `<div class="row" style="align-items:stretch">
       <button class="card resume" style="flex:1;margin:0" data-action="resume"><b>Reprendre ma grille en cours</b>
       <span>Étape ${d.step + 1} / ${STEPS.length} · commencée ${fmtDate(d.created)}</span></button>
@@ -746,6 +793,7 @@ function renderHome() {
     <button class="link" data-action="discard" style="margin-bottom:6px">Supprimer la grille en cours</button>` : ""}
   <button class="btn primary big" data-action="start">Démêler une pensée<small>Grille en 7 colonnes · environ 10 minutes</small></button>
   <div class="quick">
+    ${pointTile()}
     <button class="qtile wide" data-action="ck-go"><b>Faire le point sur mes émotions</b><span>${S.ckDraft ? "Reprendre mon point en cours" : "Sentir, nommer, accepter, exprimer · 2 à 3 minutes"}</span></button>
     <button class="qtile" data-nav="relax"><b>Se détendre</b><span>Respiration, relaxation, idées</span></button>
     <button class="qtile" data-nav="journal"><b>Mon journal</b><span>${S.journal.length ? `${S.journal.length} page${S.journal.length > 1 ? "s" : ""}` : "Écrire ce que je ressens"}</span></button>
@@ -996,6 +1044,11 @@ function renderSettings() {
   ${isStandalone() ? "" : `<div class="card"><b>Installer Sillage</b>
     <p class="muted" style="margin:4px 0 8px">Une icône sur l’écran d’accueil, comme une vraie appli, qui marche aussi hors connexion.</p>
     <button class="btn primary" data-action="install">Installer sur cet appareil</button></div>`}
+  ${remindCard()}
+  <div class="card"><b>Mise à jour</b>
+    <p class="muted" style="margin:4px 0 10px">Version du ${fmtVersion(APP_VERSION)}. ${updateReady ? "<b>Une nouvelle version est disponible.</b>"
+      : "Sillage se met à jour quand elle s’ouvre avec une connexion ; ce bouton vérifie tout de suite."} Tes données restent sur l’appareil.</p>
+    <button class="btn${updateReady ? " primary" : ""}" data-action="${updateReady ? "update-now" : "update"}">${updateReady ? "Mettre à jour maintenant" : "Rechercher une mise à jour"}</button></div>
   <div class="card"><b>Mode</b>${modeSwitch()}
     <p class="muted" style="margin:8px 0 0">Guidé : explications, questions et exemple à chaque étape. Direct : seulement l’essentiel ; l’aide reste accessible avec le bouton « ? ».</p></div>
   <div class="card"><b>Sauvegarde</b>
@@ -1006,7 +1059,7 @@ function renderSettings() {
   <div class="card about">${ABOUT}
     <p class="muted" style="margin:4px 0">Sources : chapitres 7 (émotions), 8 (exercice 3, p. 145, « Grille de restructuration cognitive finale ») et 9 (respiration) du livre. Les textes sont reformulés pour l’appli. Les sons de respiration sont fabriqués par l’appli elle-même, sans connexion.</p></div>
   <div class="card"><b>Tout effacer</b>
-    <p class="muted" style="margin:4px 0 10px">Supprime tes grilles, ton suivi quotidien et ton journal de cet appareil.</p>
+    <p class="muted" style="margin:4px 0 10px">Supprime tes grilles, tes points et petits points, ton suivi quotidien et ton journal de cet appareil. Tes réglages (rappels, mode) sont gardés.</p>
     <button class="btn danger" data-action="wipe">Effacer toutes mes données</button></div>
   <button class="btn" data-nav="home" style="margin-top:4px">← Accueil</button>`;
 }
@@ -1093,11 +1146,19 @@ function renderProgress() {
   const W = chartWidth();
   const seg = `<div class="seg" role="group" aria-label="Période affichée">${RANGES.map(([n, l]) =>
     `<button data-action="range" data-n="${n}" aria-pressed="${R === n}">${l}</button>`).join("")}</div>`;
+  if (!S.logs.length && !S.moods.length) return `<h2>Mon évolution</h2>
+    <p class="empty">Pas encore de données.<br>Fais un <b>petit point</b> (une note de 1 à 10) ou note tes situations dans le <b>Suivi du jour</b> : tes courbes apparaîtront ici, jour après jour.</p>
+    <div class="row"><button class="btn" data-nav="home">← Accueil</button><button class="btn primary" data-action="pt-go">Petit point</button><button class="btn" data-nav="today">Suivi du jour</button></div>`;
+  const mood = moodSection(start, R, W, today);
   if (!S.logs.length) return `<h2>Mon évolution</h2>
-    <p class="empty">Pas encore de données.<br>Note tes situations dans le <b>Suivi du jour</b> : ta courbe apparaîtra ici, jour après jour.</p>
-    <div class="row"><button class="btn" data-nav="home">← Accueil</button><button class="btn primary" data-nav="today">Suivi du jour</button></div>`;
+    ${seg}${mood}
+    <div class="card"><b>Mes situations</b><p class="muted" style="margin:4px 0 8px">Tu peux aussi suivre, jour après jour, les situations qui te posent souci.</p>
+      <button class="btn" data-nav="today">Suivi du jour</button></div>
+    <button class="btn" data-nav="home" style="margin-top:4px">← Accueil</button>`;
   return `<h2>Mon évolution</h2>
   ${seg}
+  ${mood}
+  <h3 style="margin:22px 0 4px">Mes situations</h3>
   ${guided ? `<p class="muted">Plus la courbe descend, moins la situation te pèse. Les hauts et les bas d’un jour à l’autre sont normaux : regarde la tendance sur plusieurs semaines.</p>` : ""}
   <div class="tiles">
     <div class="tile"><b>${Object.keys(byDay).length}</b><span>jour${Object.keys(byDay).length > 1 ? "s" : ""} noté${Object.keys(byDay).length > 1 ? "s" : ""} sur les ${R} derniers</span></div>
@@ -1117,24 +1178,29 @@ function renderProgress() {
 
 function chartWidth() { return Math.max(240, Math.min(640, $app.clientWidth) - 32 - 34); }
 
-/* Courbe d'une seule série : trait 2 px, points de 8 px cerclés, grille fine 0/50/100, valeur finale écrite */
-function chartSVG(id, pts, start, R, W, H, name) {
+/* Échelles : intensité de 0 à 100 (situations), humeur de 1 à 10 (petit point, moyenne du jour avec une décimale) */
+const fmtDec = v => String(Math.round(v * 10) / 10).replace(".", ",");
+const PCT = { min: 0, max: 100, ticks: [0, 50, 100], fmt: v => String(v) };
+const MOOD_SCALE = { min: 1, max: 10, ticks: [1, 5, 10], fmt: fmtDec, allRows: true };
+
+/* Courbe d'une seule série : trait 2 px, points de 8 px cerclés, grille fine, valeur finale écrite */
+function chartSVG(id, pts, start, R, W, H, name, sc = PCT) {
   const m = { l: 30, r: 30, t: 12, b: 24 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
   const x = date => m.l + daysBetween(start, date) / (R - 1) * pw;
-  const y = v => m.t + (1 - v / 100) * ph;
-  const P = pts.map(p => Object.assign({}, p, { X: x(p.date), Y: y(p.v) }));
-  charts[id] = { P, W };
-  const grid = [0, 50, 100].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${m.l - 6}" y="${y(v) + 4}" class="ax" text-anchor="end">${v}</text>`).join("");
+  const y = v => m.t + (1 - (v - sc.min) / (sc.max - sc.min)) * ph;
+  const P = pts.map(p => Object.assign({}, p, { X: x(p.date), Y: y(p.v), lab: sc.fmt(p.v) }));
+  charts[id] = { P, W, allRows: !!sc.allRows };
+  const grid = sc.ticks.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${m.l - 6}" y="${y(v) + 4}" class="ax" text-anchor="end">${v}</text>`).join("");
   const mid = addDays(start, Math.floor((R - 1) / 2)), end = addDays(start, R - 1);
   const xl = [[start, "start"], [mid, "middle"], [end, "end"]].map(([d, a]) =>
     `<text x="${x(d)}" y="${H - 6}" class="ax" text-anchor="${a}">${fmtDay(d, { day: "numeric", month: "short" })}</text>`).join("");
   const path = P.length > 1 ? `<path class="ln" d="${P.map((p, i) => (i ? "L" : "M") + p.X.toFixed(1) + " " + p.Y.toFixed(1)).join(" ")}"/>` : "";
   const dots = (P.length <= 31 ? P : P.slice(-1)).map(p => `<circle class="dt" cx="${p.X.toFixed(1)}" cy="${p.Y.toFixed(1)}" r="4"/>`).join("");
   const last = P[P.length - 1];
-  const label = `Courbe ${name} : ${P.length} jour${P.length > 1 ? "s" : ""} noté${P.length > 1 ? "s" : ""}, dernière valeur ${last.v} le ${fmtDay(last.date)}. Utilise les flèches pour parcourir les jours.`;
+  const label = `Courbe ${name} : ${P.length} jour${P.length > 1 ? "s" : ""} noté${P.length > 1 ? "s" : ""}, dernière valeur ${last.lab} le ${fmtDay(last.date)}. Utilise les flèches pour parcourir les jours.`;
   return `<div class="chart" data-chart="${esc(id)}" tabindex="0" role="img" aria-label="${esc(label)}">
     <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}${xl}${path}${dots}
-      <text class="el" x="${(last.X + 8).toFixed(1)}" y="${(last.Y + 4).toFixed(1)}">${last.v}</text>
+      <text class="el" x="${(last.X + 8).toFixed(1)}" y="${(last.Y + 4).toFixed(1)}">${last.lab}</text>
       <line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" visibility="hidden"/>
       <circle class="hd" r="5" visibility="hidden"/>
     </svg><div class="tt" hidden></div></div>`;
@@ -1152,9 +1218,9 @@ function bindCharts() {
       xh.setAttribute("x1", p.X); xh.setAttribute("x2", p.X); xh.setAttribute("visibility", "visible");
       hd.setAttribute("cx", p.X); hd.setAttribute("cy", p.Y); hd.setAttribute("visibility", "visible");
       const head = document.createElement("div"), strong = document.createElement("strong");
-      strong.textContent = p.v; head.append(strong, document.createTextNode(fmtDay(p.date)));
+      strong.textContent = p.lab ?? p.v; head.append(strong, document.createTextNode(fmtDay(p.date)));
       tt.replaceChildren(head);
-      if (p.rows && p.rows.length > 1) p.rows.forEach(([n, v]) => tt.append(line(`${v} · ${n}`)));
+      if (p.rows && (p.rows.length > 1 || c.allRows)) p.rows.forEach(([n, v]) => tt.append(line(`${v} · ${n}`)));
       if (has(p.note)) tt.append(line(p.note, "ttn"));
       tt.hidden = false;
       const half = tt.offsetWidth / 2, px = p.X * scale, py = p.Y * scale;
@@ -1880,6 +1946,7 @@ function renderEmotions() {
   ${d ? `<button class="card resume" data-action="ck-resume"><b>Reprendre mon point en cours</b><span>Étape ${d.step + 1} / ${CK_STEPS.length} · commencé ${fmtDate(d.at)}</span></button>
     <button class="link" data-action="ck-discard" style="margin-bottom:6px">Supprimer le point en cours</button>` : ""}
   <button class="btn primary big" data-action="ck-start">Faire le point<small>5 petites étapes · 2 à 3 minutes</small></button>
+  <button class="rcard" data-action="pt-go"><b>Petit point</b><span>Comment je me sens, de 1 à 10 · 10 secondes${moodsOn(dkey()).length ? ` · aujourd’hui : ${moodsOn(dkey()).reverse().map(m => m.v).join(" · ")}` : ""}</span></button>
   <div class="card"><b>Aujourd’hui</b><span class="dots" role="img" aria-label="${n} point${n > 1 ? "s" : ""} sur 3 aujourd’hui">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>
     <p class="muted" style="margin:6px 0 0">${n >= 3 ? "Trois points aujourd’hui : bel entraînement." : "Le livre conseille de faire le point trois fois par jour, à des moments choisis d’avance : par exemple au réveil, à midi et le soir."}</p></div>
   ${guided && !S.emoLessonDone ? `<div class="card"><b>Première fois ?</b><p class="muted" style="margin:4px 0 8px">Cinq minutes pour comprendre comment fonctionnent les émotions, et comment les accueillir.</p>
@@ -2012,6 +2079,370 @@ function renderCkEntry() {
   </div>`;
 }
 
+/* ---------- Petit point : comment je me sens, de 1 à 10 ----------
+   Une note en quelques secondes, aux heures choisies. Ensuite, au choix : reprendre sa journée, ajouter une émotion
+   et la situation, ou aller plus loin (point complet, journal, grille). */
+const PT_WORDS = ["", "Très mal", "Très mal", "Mal", "Plutôt mal", "Entre les deux", "Entre les deux", "Plutôt bien", "Bien", "Très bien", "Très bien"];
+const blankPt = () => ({ v: null, emos: [], note: "", more: false, fam: null });
+const fmtHM = t => { const d = new Date(t); return `${d.getHours()} h ${pad(d.getMinutes())}`; };
+const moodsOn = k => S.moods.filter(m => dkey(new Date(m.at)) === k);
+
+function pointTile() {
+  const today = moodsOn(dkey()).reverse(), due = dueSlot();
+  const sub = due ? `<span class="now">C’est l’heure de ton petit point</span>`
+    : today.length ? `Aujourd’hui : ${today.map(m => m.v).join(" · ")}` : "Une note de 1 à 10, en 10 secondes";
+  return `<button class="qtile wide${due ? " due" : ""}" data-action="pt-go"><b>Comment je me sens ?</b><span>${sub}</span></button>`;
+}
+
+/* Jauge en demi-cercle : se règle au doigt sur l'arc, ou avec le curseur dessous (clavier, lecteur d'écran) */
+const G = { cx: 120, cy: 128, r: 100 };
+function gaugeSVG(v) {
+  const arc = `M${G.cx - G.r} ${G.cy}A${G.r} ${G.r} 0 0 1 ${G.cx + G.r} ${G.cy}`;
+  return `<svg class="gauge" id="gauge" viewBox="0 0 240 156" aria-hidden="true">
+    <path class="gt" d="${arc}" fill="none" stroke-width="18" stroke-linecap="round"/>
+    <path class="gv" id="gV" d="${arc}" fill="none" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="${v ? v * 10 : 0} 100" visibility="${v ? "visible" : "hidden"}"/>
+    <text class="gn" id="gN" x="${G.cx}" y="122" text-anchor="middle">${v ?? "?"}</text>
+    <text class="gs" x="${G.cx - G.r}" y="153" text-anchor="middle">1</text>
+    <text class="gs" x="${G.cx + G.r}" y="153" text-anchor="middle">10</text>
+  </svg>`;
+}
+function bindGauge() {
+  const g = document.getElementById("gauge"); if (!g) return;
+  const pick = e => {
+    const r = g.getBoundingClientRect(), k = 240 / r.width;
+    const x = (e.clientX - r.left) * k - G.cx, y = G.cy - (e.clientY - r.top) * k;
+    const a = Math.atan2(Math.max(y, 0), x);                       // π à gauche (1), 0 à droite (10)
+    setPt(Math.max(1, Math.min(10, Math.ceil((Math.PI - a) / Math.PI * 10) || 1)));
+  };
+  g.addEventListener("pointerdown", e => { g.setPointerCapture(e.pointerId); pick(e); });
+  g.addEventListener("pointermove", e => { if (g.hasPointerCapture(e.pointerId)) pick(e); });
+}
+function setPt(v) {
+  const p = ui.pt; if (!p) return;
+  p.v = v;
+  const $ = id => document.getElementById(id), n = $("gN"), a = $("gV"), w = $("gW"), rg = $("ptRange"), low = $("ptLow");
+  if (n) n.textContent = v;
+  if (a) { a.setAttribute("stroke-dasharray", `${v * 10} 100`); a.setAttribute("visibility", "visible"); }
+  if (w) w.textContent = PT_WORDS[v];
+  if (rg) { rg.value = v; rg.classList.remove("untouched"); }
+  if (low) low.hidden = v > 2;
+}
+
+function renderPoint() {
+  const p = ui.pt || (ui.pt = blankPt()), guided = S.mode === "guide";
+  const fam = FAMILIES.find(f => f.id === p.fam) || FAMILIES[0];
+  const own = p.emos.filter(w => !WORD_LEVEL.has(w));
+  return `<span class="kicker">Petit point · ${fmtHM(Date.now())}</span>
+  <h2>Comment tu te sens, là, maintenant ?</h2>
+  ${guided ? `<p class="muted" style="margin:0">La première note qui vient est la bonne. 1, c’est très mal ; 10, c’est très bien.</p>` : ""}
+  ${gaugeSVG(p.v)}
+  <div class="gword" id="gW">${p.v ? PT_WORDS[p.v] : "Touche la jauge ou glisse le curseur"}</div>
+  <div class="ptrange"><input type="range" min="1" max="10" step="1" value="${p.v ?? 5}" id="ptRange" class="${p.v ? "" : "untouched"}" aria-label="Comment je me sens, de 1 (très mal) à 10 (très bien)">
+    <div class="scale" aria-hidden="true"><span>1 · très mal</span><span>10 · très bien</span></div></div>
+  <div class="card tipcard" id="ptLow" ${p.v != null && p.v <= 2 ? "" : "hidden"}>Ça a l’air vraiment difficile en ce moment. Respirer quelques minutes peut aider. Si tu te sens en danger, le bouton « Besoin d’aide », en haut, donne les numéros à appeler.
+    <div class="row" style="margin-top:8px"><button class="btn" data-action="pt-breath">Respirer 5 minutes</button></div></div>
+  ${!p.more ? `<button class="link" data-action="pt-more" style="margin-top:6px">+ Ajouter une émotion, décrire la situation</button>` : `
+  <h3 style="margin:18px 0 6px">Ce que je ressens <small class="muted">(facultatif)</small></h3>
+  <div class="seg" role="group" aria-label="Famille d’émotions">${FAMILIES.map(f =>
+    `<button data-action="pt-fam" data-v="${f.id}" aria-pressed="${f === fam}">${f.name}</button>`).join("")}</div>
+  ${fam.levels.map((ws, li) => `<span class="lvl">${fam.levels.length > 1 ? LEVELS[li] : "Autres émotions"}</span>
+    <div class="chips" role="group" aria-label="${fam.name} ${fam.levels.length > 1 ? LEVELS[li] : ""}">${ws.map(w =>
+      `<button class="chip" data-action="pt-emo" data-v="${esc(w)}" aria-pressed="${p.emos.includes(w)}">${esc(emoLabel(w))}</button>`).join("")}</div>`).join("")}
+  ${own.length ? `<span class="lvl">Mes mots</span><div class="chips">${own.map(w =>
+    `<button class="chip" data-action="pt-emo" data-v="${esc(w)}" aria-pressed="true">${esc(w)}</button>`).join("")}</div>` : ""}
+  <div class="addrow" style="margin-top:6px"><input type="text" id="ptEmoNew" placeholder="Un autre mot…" maxlength="40" aria-label="Ajouter un autre mot"><button class="btn" data-action="pt-emo-add">Ajouter</button></div>
+  ${p.emos.length ? `<div class="pin" style="margin-top:10px"><span>Ma phrase</span><b>${esc(emoSentence(p))}</b></div>` : ""}
+  <label class="lbl" for="ptNote">Que se passe-t-il ? <small class="muted">(facultatif)</small></label>
+  <input type="text" id="ptNote" data-pt="note" value="${esc(p.note)}" maxlength="300" placeholder="Par exemple : réunion tendue ce matin">
+  <span class="opt" style="margin-top:16px">Aller plus loin</span>
+  <div class="row"><button class="btn" data-action="pt-deep">Faire le point complet</button>
+    <button class="btn" data-action="pt-journal">Écrire dans mon journal</button>
+    <button class="btn" data-action="pt-grille">Démêler une pensée</button></div>`}
+  <div class="navbar"><div class="navin">
+    <button class="btn" data-action="pt-skip">Passer</button>
+    <button class="btn primary" data-action="pt-save">C’est noté</button>
+  </div></div>`;
+}
+/* Enregistre la note en cours (si elle a été choisie) ; renvoie le petit point créé */
+function saveMood() {
+  const p = ui.pt; if (!p || p.v == null) return null;
+  const m = normMood({ id: uid(), at: Date.now(), v: p.v, emos: p.emos, note: p.note.trim() });
+  S.moods.unshift(m); p.v = null; save();
+  return m;
+}
+/* On quitte le petit point vers un autre écran : l'entrée d'historique devient l'accueil (le retour n'y ramène pas) */
+function leavePoint() { ui.pt = null; view = { name: "home" }; history.replaceState(view, ""); }
+function ptText(p, m) {
+  const L = [`Petit point — ${fmtDate(m ? m.at : Date.now())}${m ? ` : ${m.v} / 10 (${PT_WORDS[m.v].toLowerCase()})` : ""}`];
+  if (p.emos.length) L.push(emoSentence(p));
+  if (has(p.note)) L.push(p.note.trim());
+  return L.join("\n");
+}
+function addPtEmo() {
+  const inp = document.getElementById("ptEmoNew"); if (!inp || !ui.pt) return;
+  const w = inp.value.trim().slice(0, 40); if (!w) { inp.focus(); return; }
+  if (!ui.pt.emos.some(x => emoLabel(x).toLowerCase() === w.toLowerCase())) ui.pt.emos.push(w);
+  render();
+}
+/* Émotions du chapitre 7 → émotions de la grille, avec une intensité de départ selon le niveau (léger, moyen, fort) */
+function gridEmotions(emos) {
+  const out = [];
+  emos.forEach(w => {
+    const name = (WORD_LEVEL.has(w) ? emoLabel(w) : w.charAt(0).toUpperCase() + w.slice(1)).slice(0, 40);
+    if (!out.some(m => m.name.toLowerCase() === name.toLowerCase())) out.push({ name, before: [30, 55, 80][WORD_LEVEL.get(w)] ?? 50, after: null });
+  });
+  return out.slice(0, 8);
+}
+
+/* Courbe d'humeur dans « Mon évolution » : moyenne du jour, détail de chaque petit point dans la bulle et le tableau */
+function moodSection(start, R, W, today) {
+  if (!S.moods.length) return `<div class="card"><b>Comment je me sens</b><p class="muted" style="margin:4px 0 8px">Note ton humeur de 1 à 10 avec le <b>petit point</b> : ta courbe apparaîtra ici.</p>
+    <button class="btn" data-action="pt-go">Faire un petit point</button></div>`;
+  const day = m => dkey(new Date(m.at));
+  const inR = S.moods.filter(m => day(m) >= start && day(m) <= today);
+  const by = {};
+  inR.forEach(m => { (by[day(m)] = by[day(m)] || []).push(m); });
+  const pts = Object.keys(by).sort().map(date => {
+    const ms = by[date].slice().sort((a, b) => a.at - b.at);
+    return { date, v: Math.round(ms.reduce((s, m) => s + m.v, 0) / ms.length * 10) / 10,
+      rows: ms.map(m => [fmtHM(m.at) + (m.emos.length ? " · " + m.emos.map(emoLabel).join(", ").toLowerCase() : ""), m.v]) };
+  });
+  const avg = list => list.length ? list.reduce((s, m) => s + m.v, 0) / list.length : null;
+  const w1 = avg(S.moods.filter(m => day(m) > addDays(today, -7) && day(m) <= today));
+  const w0 = avg(S.moods.filter(m => day(m) > addDays(today, -14) && day(m) <= addDays(today, -7)));
+  const dl = w1 != null && w0 != null ? Math.round((w1 - w0) * 10) / 10 : null;
+  return `<div class="card"><b>Comment je me sens</b>
+    <span class="muted cap">Moyenne du jour, de 1 (très mal) à 10 (très bien) : plus c’est haut, mieux ça va.${w1 != null
+      ? ` Sur 7 jours : ${fmtDec(w1)}${dl != null ? ` (${dl > 0 ? "+" : dl < 0 ? "−" : "±"}${fmtDec(Math.abs(dl))} par rapport à la semaine d’avant)` : ""}.` : ""}</span>
+    ${pts.length ? chartSVG("mood", pts, start, R, W, 150, "Comment je me sens", MOOD_SCALE) : `<p class="muted" style="margin:8px 0 0">Rien de noté sur cette période.</p>`}
+    ${inR.length ? `<details class="lens" data-moodtbl style="margin:10px 0 0" ${ui.moodOpen ? "open" : ""}><summary>Voir mes petits points</summary>${moodTable(inR)}</details>` : ""}
+  </div>`;
+}
+function moodTable(list) {
+  return `<table class="tbl"><thead><tr><th>Quand</th><th>Émotions, situation</th><th class="num">Note</th><th aria-label="Supprimer"></th></tr></thead><tbody>${list.map(m => {
+    const k = dkey(new Date(m.at));
+    return `<tr><td>${fmtDay(k)}<br><small class="muted">${fmtHM(m.at)}</small></td>
+      <td>${esc(m.emos.map(emoLabel).join(", "))}${has(m.note) ? `${m.emos.length ? "<br>" : ""}<small class="muted">${esc(m.note)}</small>` : ""}</td>
+      <td class="num">${m.v}</td>
+      <td><button class="link del" data-action="mood-del" data-id="${m.id}" aria-label="Supprimer le petit point du ${esc(fmtDay(k))} à ${fmtHM(m.at)}">×</button></td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+/* ---------- Rappels du petit point ----------
+   Une page web ne peut pas programmer seule une notification pour plus tard quand elle est fermée : il faudrait un
+   serveur d'envoi. Sans serveur, Sillage : (1) affiche la notification à l'heure dite tant que l'appli est ouverte ou
+   encore active en arrière-plan ; (2) signale « C'est l'heure » sur l'accueil à l'ouverture ; (3) fabrique un fichier
+   agenda (.ics) pour que l'agenda du téléphone prévienne aux mêmes heures, même appli fermée. */
+const WEEK = [1, 2, 3, 4, 5, 6, 0];
+const DAY_SHORT = ["D", "L", "M", "M", "J", "V", "S"];
+const DAY_LONG = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const fmtT = t => { const [h, m] = t.split(":"); return `${Number(h)} h ${m}`; };
+function slotsOf(when) {                         // heures de rappel du jour contenant « when »
+  const d = new Date(when); if (!S.remind.days.includes(d.getDay())) return [];
+  return S.remind.times.map(t => { const [h, m] = t.split(":").map(Number); const x = new Date(d); x.setHours(h, m, 0, 0); return x.getTime(); });
+}
+function lastSlot(now = Date.now()) { const p = slotsOf(now).filter(t => t <= now); return p.length ? Math.max(...p) : 0; }
+function nextSlot(now = Date.now()) {
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(now); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i);
+    const f = slotsOf(d).filter(t => t > now); if (f.length) return Math.min(...f);
+  }
+  return 0;
+}
+/* Rappel du jour pas encore suivi d'un point (un point noté jusqu'à 30 min avant l'heure compte aussi) */
+function dueSlot(now = Date.now()) {
+  if (!S.remind.on) return 0;
+  const ls = lastSlot(now); if (!ls) return 0;
+  const since = ls - 30 * 60e3;
+  if (S.remind.skipAt >= ls || S.moods.some(m => m.at >= since) || S.checkins.some(c => c.at >= since)) return 0;
+  return ls;
+}
+let remindTimer = 0;
+function scheduleRemind() {
+  clearTimeout(remindTimer);
+  if (!S.remind.on) return;
+  const nx = nextSlot(); if (!nx) return;
+  remindTimer = setTimeout(remindTick, Math.max(1000, Math.min(nx - Date.now() + 1000, 3600e3)));
+}
+function remindTick() {
+  const ls = dueSlot();
+  if (ls && S.remind.lastSlot < ls) {
+    S.remind.lastSlot = ls; save();
+    if (Date.now() - ls < 20 * 60e3) notifyPoint();   // rappel déjà ancien (téléphone en veille) : la tuile de l'accueil suffit
+  }
+  if (view.name === "home") render();
+  scheduleRemind();
+}
+function remindChanged() {
+  const r = S.remind; r.skipAt = Date.now(); r.lastSlot = Math.max(r.lastSlot, lastSlot());
+  save(); render(); scheduleRemind();
+}
+const canInterrupt = () => $modal.hidden && !["point", "grid", "summary", "jentry", "checkin", "breath", "pmr"].includes(view.name);
+async function notifyPoint(test = false) {
+  if (!test && document.visibilityState === "visible") { if (canInterrupt()) openPointSheet(); return true; }
+  if (!("Notification" in window) || Notification.permission !== "granted") return false;
+  const title = "Petit point", opt = { body: "Comment tu te sens, là, maintenant ? Une note de 1 à 10, et c’est tout.",
+    icon: "icons/icon-192.png", badge: "icons/badge-96.png", tag: "sillage-point", renotify: true, lang: "fr",
+    silent: !S.remind.sound, data: { url: "./?point=1" }, actions: [{ action: "point", title: "Noter" }, { action: "later", title: "Plus tard" }] };
+  if (S.remind.sound) opt.vibrate = [120, 80, 120];
+  try {
+    const reg = "serviceWorker" in navigator ? await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 3000))]) : null;
+    if (reg) { await reg.showNotification(title, opt); return true; }
+  } catch (e) {}
+  try {                                           // sans service worker (ordinateur, page locale)
+    delete opt.actions; delete opt.vibrate;
+    const n = new Notification(title, opt); n.onclick = () => { window.focus(); n.close(); openPointNow(); };
+    return true;
+  } catch (e) { return false; }
+}
+function openPointNow() {
+  if (!$modal.hidden) hideModal();
+  if (view.name === "point") return;
+  ui.pt = blankPt(); go({ name: "point" });
+}
+function openPointSheet() {
+  openSheet(`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ptT">
+    <h2 id="ptT">Petit point</h2>
+    <p>C’est l’heure que tu as choisie. Comment tu te sens, là, maintenant ?</p>
+    <button class="btn primary" data-ptgo style="width:100%;margin-bottom:8px">Noter maintenant</button>
+    <button class="btn" data-close style="width:100%">Plus tard</button></div>`);
+}
+async function askNotif() {
+  if (!("Notification" in window)) return "unsupported";
+  if (Notification.permission === "default") { try { await Notification.requestPermission(); } catch (e) {} }
+  return Notification.permission;
+}
+function fmtNext(t) {
+  if (!t) return "";
+  const k = dkey(new Date(t)), today = dkey();
+  return `${k === today ? "aujourd’hui" : k === addDays(today, 1) ? "demain" : DAY_LONG[new Date(t).getDay()]} à ${fmtHM(t)}`;
+}
+function daysText(days) {
+  const s = [...days].sort().join("");
+  if (days.length === 7) return "tous les jours";
+  if (s === "12345") return "du lundi au vendredi";
+  if (s === "06") return "le week-end";
+  return listFr(WEEK.filter(d => days.includes(d)).map(d => DAY_LONG[d]));
+}
+function remindSummary() {
+  const r = S.remind, n = r.times.length * r.days.length, nx = nextSlot();
+  return `${n} rappel${n > 1 ? "s" : ""} par semaine${nx ? ` · prochain : ${fmtNext(nx)}` : ""}`;
+}
+function permNote() {
+  if (!("Notification" in window)) return `<p class="warn">Ce navigateur ne peut pas afficher de notifications. Sur iPhone, installe d’abord Sillage sur l’écran d’accueil (iOS 16.4 ou plus récent). En attendant, l’accueil te signale l’heure du petit point quand tu ouvres l’appli.</p>`;
+  if (Notification.permission === "denied") return `<p class="warn">Les notifications sont bloquées pour Sillage. Pour les autoriser : appui long sur l’icône Sillage → « Infos sur l’appli » → Notifications. Dans Chrome : touche l’icône à gauche de l’adresse → Autorisations.</p>`;
+  if (Notification.permission === "default") return `<p class="muted" style="margin:6px 0 0">Ton téléphone va te demander l’autorisation d’afficher des notifications : accepte-la.</p>`;
+  return "";
+}
+function remindCard() {
+  const r = S.remind; r.times.sort();
+  return `<div class="card"><b>Rappels « petit point »</b>
+    <p class="muted" style="margin:4px 0 2px">Une notification aux heures choisies pour noter comment tu te sens, de 1 à 10. Le livre conseille de faire le point trois fois par jour, à des moments fixés d’avance.</p>
+    <button class="toggle" data-action="r-on" aria-pressed="${r.on}">Activer les rappels<span class="switch" aria-hidden="true"></span></button>
+    ${!r.on ? "" : `
+    <span class="opt">Combien de fois par jour ?</span>
+    <div class="stepper"><button class="btn" data-action="r-count" data-d="-1" aria-label="Un rappel de moins" ${r.times.length <= 1 ? "disabled" : ""}>−</button>
+      <b aria-live="polite">${r.times.length}</b>
+      <button class="btn" data-action="r-count" data-d="1" aria-label="Un rappel de plus" ${r.times.length >= 6 ? "disabled" : ""}>+</button></div>
+    <span class="opt">À quelle heure ?</span>
+    <div class="times">${r.times.map((t, i) => `<input type="time" value="${t}" data-rtime="${i}" aria-label="Heure du rappel ${i + 1}">`).join("")}</div>
+    <span class="opt">Quels jours ?</span>
+    <div class="days" role="group" aria-label="Jours des rappels">${WEEK.map(d =>
+      `<button class="chip" data-action="r-day" data-v="${d}" aria-pressed="${r.days.includes(d)}" aria-label="${DAY_LONG[d]}">${DAY_SHORT[d]}</button>`).join("")}</div>
+    <div class="row" style="gap:18px"><button class="link" data-action="r-days" data-v="all">Tous les jours</button>
+      <button class="link" data-action="r-days" data-v="week">En semaine</button><button class="link" data-action="r-days" data-v="weekend">Le week-end</button></div>
+    <p class="muted" id="rSum" style="margin:2px 0 0">${remindSummary()}</p>
+    <button class="toggle" data-action="r-sound" aria-pressed="${r.sound}">Son et vibration<span class="switch" aria-hidden="true"></span></button>
+    <p class="muted" style="margin:2px 0 0">${r.sound ? "La notification sonne avec la sonnerie des notifications du téléphone. Pour la changer : réglages du téléphone → Applications → Sillage → Notifications."
+      : "La notification arrive sans bruit ni vibration."}</p>
+    ${permNote()}
+    <div class="row" style="margin-top:12px"><button class="btn" data-action="r-test">M’envoyer un essai</button>
+      <button class="btn" data-action="r-agenda">Ajouter à mon agenda</button></div>
+    <p class="muted" style="margin:12px 0 0"><b>Bon à savoir :</b> une appli web ne peut pas encore programmer seule ses notifications quand elle est fermée. Sillage te prévient donc tant qu’elle est ouverte, et l’accueil te signale l’heure du petit point dès que tu l’ouvres. Pour un rappel à coup sûr, même appli fermée, ajoute aussi les rappels à ton agenda.</p>`}
+  </div>`;
+}
+
+/* Fichier agenda (iCalendar) : un événement récurrent de 5 minutes par heure de rappel, avec une alarme à l'heure dite
+   et le lien qui ouvre directement le petit point. Fabriqué sur l'appareil : rien n'est envoyé. */
+const icsFold = s => { let out = ""; while (s.length > 70) { out += s.slice(0, 70) + "\r\n "; s = s.slice(70); } return out + s; };
+function icsText() {
+  const r = S.remind, codes = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], now = new Date();
+  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const d0 = new Date(now); d0.setHours(12, 0, 0, 0);
+  while (!r.days.includes(d0.getDay())) d0.setDate(d0.getDate() + 1);
+  const ymd = `${d0.getFullYear()}${pad(d0.getMonth() + 1)}${pad(d0.getDate())}`;
+  const rule = r.days.length === 7 ? "RRULE:FREQ=DAILY" : `RRULE:FREQ=WEEKLY;BYDAY=${WEEK.filter(d => r.days.includes(d)).map(d => codes[d]).join(",")}`;
+  const link = APP_URL + "?point=1";
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sillage//Rappels petit point//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Sillage"];
+  [...r.times].sort().forEach((t, i) => L.push("BEGIN:VEVENT", `UID:sillage-petit-point-${i + 1}@sillage`, `DTSTAMP:${stamp}`, `SEQUENCE:${Math.floor(now / 1000)}`,
+    `DTSTART:${ymd}T${t.replace(":", "")}00`, "DURATION:PT5M", rule, "SUMMARY:Petit point Sillage",
+    `DESCRIPTION:Comment tu te sens\\, là\\, maintenant ? Une note de 1 à 10 : ${link}`, `URL:${link}`, "TRANSP:TRANSPARENT",
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Petit point Sillage", "TRIGGER:-PT0M", "END:VALARM", "END:VEVENT"));
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n") + "\r\n";
+}
+function downloadICS() {
+  const blob = new Blob([icsText()], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "sillage-rappels.ics";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast("Fichier enregistré : ouvre-le pour l’ajouter à ton agenda");
+}
+function openAgenda() {
+  const r = S.remind;
+  openSheet(`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="agT">
+    <h2 id="agT">Rappels dans mon agenda</h2>
+    <p>Ton agenda peut te prévenir à <b>${listFr([...r.times].sort().map(fmtT))}</b>, ${daysText(r.days)}, <b>même quand Sillage est fermée</b>. Touche le rappel, puis le lien : Sillage s’ouvre sur le petit point.</p>
+    <ol class="groups"><li>Télécharge le fichier avec le bouton ci-dessous.</li>
+      <li>Ouvre-le depuis la notification de téléchargement : ton agenda propose d’ajouter les rappels (Samsung Agenda, iPhone, Outlook…).</li>
+      <li>Avec Google Agenda, si le fichier ne s’ouvre pas sur le téléphone : sur un ordinateur, va sur calendar.google.com → Paramètres → « Importer et exporter ». Règle ensuite la notification « au moment de l’événement ».</li></ol>
+    <p class="muted">Si tu changes tes heures plus tard, supprime d’abord les anciens rappels de ton agenda, puis importe le nouveau fichier.</p>
+    <button class="btn primary" data-ics style="width:100%;margin-bottom:8px">Télécharger le fichier agenda</button>
+    <button class="btn" data-close style="width:100%">Fermer</button></div>`);
+}
+
+/* ---------- Mise à jour de l'appli ----------
+   La version en ligne est lue dans sw.js (VERSION = "sillage-AAAA-MM-JJx"). Si elle est plus récente que celle de cette
+   page, on installe le nouveau service worker puis on recharge. Les données (localStorage) ne sont pas touchées. */
+let updateReady = false, lastCheck = 0;
+const fmtVersion = v => `${fmtDay(v.slice(0, 10), { day: "numeric", month: "long", year: "numeric" })}${v.length > 10 ? ` (${v.slice(10)})` : ""}`;
+async function latestVersion() {
+  const r = await fetch(`sw.js?v=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error("http " + r.status);
+  const m = (await r.text()).match(/VERSION\s*=\s*"sillage-([^"]+)"/);
+  return m ? m[1] : null;
+}
+async function checkUpdate(quiet) {
+  if (!/^https?:$/.test(location.protocol)) { if (!quiet) toast("La mise à jour se fait depuis le site en ligne"); return; }
+  if (navigator.onLine === false) { if (!quiet) toast("Pas de connexion pour l’instant : réessaie plus tard"); return; }
+  if (!quiet) toast("Recherche d’une mise à jour…");
+  let v;
+  try { v = await latestVersion(); } catch (e) { if (!quiet) toast("Impossible de joindre le site : réessaie plus tard"); return; }
+  lastCheck = Date.now();
+  const newer = !!v && v > APP_VERSION;
+  if (newer !== updateReady) { updateReady = newer; if (["home", "settings"].includes(view.name)) render(); }
+  if (quiet) return;
+  if (newer) applyUpdate(); else toast("Sillage est à jour ✓");
+}
+async function applyUpdate() {
+  toast("Mise à jour…"); save();
+  try {
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    if (reg) {
+      const swapped = new Promise(res => navigator.serviceWorker.addEventListener("controllerchange", res, { once: true }));
+      await reg.update();
+      if (reg.installing || reg.waiting) await Promise.race([swapped, new Promise(res => setTimeout(res, 6000))]);
+    }
+  } catch (e) {}
+  location.reload();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  remindTick();
+  if (Date.now() - lastCheck > 30 * 60e3) checkUpdate(true);
+});
+
 /* ---------- Texte d'une grille (copie / partage) ---------- */
 function entryText(e) {
   const L = [`Grille Sillage — ${fmtDate(e.created)}`, ""];
@@ -2044,7 +2475,7 @@ async function copyText(t) {
 
 /* ---------- Import / export ---------- */
 function exportData() {
-  const data = { app: "sillage", version: 1, exported: new Date().toISOString(), entries: S.entries, situations: S.situations, logs: S.logs, journal: S.journal, breaths: S.breaths, relaxes: S.relaxes, ideas: S.ideas, checkins: S.checkins };
+  const data = { app: "sillage", version: 1, exported: new Date().toISOString(), entries: S.entries, situations: S.situations, logs: S.logs, journal: S.journal, breaths: S.breaths, relaxes: S.relaxes, ideas: S.ideas, checkins: S.checkins, moods: S.moods };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -2090,8 +2521,12 @@ function importFile(file) {
       const newCk = (Array.isArray(data.checkins) ? data.checkins : []).map(normCk).filter(c => c && !cids.has(c.id));
       newCk.forEach(c => delete c.step);
       S.checkins = [...S.checkins, ...newCk].sort((a, b) => b.at - a.at);
+      const mids = new Set(S.moods.map(m => m.id));
+      const newM = (Array.isArray(data.moods) ? data.moods : []).map(normMood).filter(m => m && !mids.has(m.id));
+      S.moods = [...S.moods, ...newM].sort((a, b) => b.at - a.at);
       save(); render();
       const parts = [];
+      if (newM.length) parts.push(`${newM.length} petit${newM.length > 1 ? "s" : ""} point${newM.length > 1 ? "s" : ""}`);
       if (newCk.length) parts.push(`${newCk.length} point${newCk.length > 1 ? "s" : ""} sur mes émotions`);
       if (newJ.length) parts.push(`${newJ.length} page${newJ.length > 1 ? "s" : ""} de journal`);
       if (fresh.length) parts.push(`${fresh.length} grille${fresh.length > 1 ? "s" : ""}`);
@@ -2219,8 +2654,8 @@ $app.addEventListener("click", e => {
     case "export": exportData(); break;
     case "import": document.getElementById("importFile").click(); break;
     case "wipe":
-      if (!confirm("Effacer tes grilles, tes points sur tes émotions, ton suivi quotidien et ton journal ? C’est définitif.")) return;
-      S = Object.assign(defaults(), { mode: S.mode, lessonDone: S.lessonDone, emoLessonDone: S.emoLessonDone, range: S.range, breathPrefs: S.breathPrefs, relaxPrefs: S.relaxPrefs, introSeen: S.introSeen, installHidden: S.installHidden }); save(); render(); toast("Données effacées"); break;
+      if (!confirm("Effacer tes grilles, tes points et petits points, ton suivi quotidien et ton journal ? C’est définitif.")) return;
+      S = Object.assign(defaults(), { mode: S.mode, lessonDone: S.lessonDone, emoLessonDone: S.emoLessonDone, range: S.range, breathPrefs: S.breathPrefs, relaxPrefs: S.relaxPrefs, introSeen: S.introSeen, installHidden: S.installHidden, remind: S.remind }); save(); render(); toast("Données effacées"); break;
     /* Suivi quotidien */
     case "grid-sit": d.sit = d.sit === id ? "" : id; save(); render(); break;
     case "sit-add": addSituation(); break;
@@ -2292,15 +2727,71 @@ $app.addEventListener("click", e => {
     case "ck-grille": {
       const c = S.checkins.find(x => x.id === id); if (!c) return;
       if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) return;
-      const emotions = [];
-      c.emos.forEach(w => {
-        const name = (WORD_LEVEL.has(w) ? emoLabel(w) : w.charAt(0).toUpperCase() + w.slice(1)).slice(0, 40);
-        if (!emotions.some(m => m.name.toLowerCase() === name.toLowerCase()))
-          emotions.push({ name, before: [30, 55, 80][WORD_LEVEL.get(w)] ?? 50, after: null });
-      });
-      S.draft = Object.assign(blank(), { trigger: [c.doing, c.about].filter(has).map(s => s.trim()).join(" — "), emotions: emotions.slice(0, 8) });
+      S.draft = Object.assign(blank(), { trigger: [c.doing, c.about].filter(has).map(s => s.trim()).join(" — "), emotions: gridEmotions(c.emos) });
       save(); go({ name: "grid", step: 0 }); break;
     }
+    /* Petit point */
+    case "pt-go": ui.pt = blankPt(); go({ name: "point" }); break;
+    case "pt-more": ui.pt.more = true; render(); { const f = document.querySelector("#app .seg button"); if (f) f.focus(); } break;
+    case "pt-fam": ui.pt.fam = b.dataset.v; render(); break;
+    case "pt-emo": toggleIn(ui.pt.emos, b.dataset.v); render(); break;
+    case "pt-emo-add": addPtEmo(); break;
+    case "pt-save": {
+      if (!ui.pt || ui.pt.v == null) { toast("Choisis d’abord ta note sur la jauge"); break; }
+      const m = saveMood(); ui.pt = null;
+      go({ name: "home" }, "replace"); toast(`Noté : ${m.v} / 10. Bonne suite de journée`); break;
+    }
+    case "pt-skip": S.remind.skipAt = Date.now(); save(); ui.pt = null; go({ name: "home" }, "replace"); toast("D’accord, à plus tard"); break;
+    case "pt-breath": saveMood(); S.breathPrefs.dur = 300; save(); leavePoint(); go({ name: "breath" }); break;
+    case "pt-deep": {
+      if (S.ckDraft && !confirm("Un point est déjà en cours. Le remplacer par un nouveau ?")) return;
+      const p = ui.pt; saveMood();
+      S.ckDraft = Object.assign(blankCk(), { emos: [...p.emos], doing: p.note.trim().slice(0, 300) });
+      ui.fam = null; ui.belief = null; save(); leavePoint(); go({ name: "checkin", step: 0 }); break;
+    }
+    case "pt-journal": { const p = ui.pt, m = saveMood(); leavePoint(); newJournalPage(ptText(p, m) + "\n\n"); break; }
+    case "pt-grille": {
+      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) return;
+      const p = ui.pt; saveMood();
+      S.draft = Object.assign(blank(), { trigger: p.note.trim(), emotions: gridEmotions(p.emos) }); save();
+      leavePoint(); go({ name: "grid", step: 0 }); break;
+    }
+    case "mood-del":
+      if (!confirm("Supprimer ce petit point ?")) return;
+      S.moods = S.moods.filter(m => m.id !== id); ui.moodOpen = true; save(); render(); toast("Petit point supprimé"); break;
+    /* Rappels et mise à jour */
+    case "r-on":
+      S.remind.on = !S.remind.on;
+      if (S.remind.on) { S.remind.skipAt = Date.now(); S.remind.lastSlot = Math.max(S.remind.lastSlot, lastSlot()); }
+      save(); render(); scheduleRemind();
+      if (S.remind.on) askNotif().then(p => { render(); if (p === "granted") toast(`Rappels activés · prochain : ${fmtNext(nextSlot())}`); });
+      break;
+    case "r-count": {
+      const r = S.remind;
+      if (Number(b.dataset.d) > 0 && r.times.length < 6) {
+        const t = ["09:00", "13:00", "20:00", "11:00", "17:00", "22:00", "07:00", "15:00"].find(x => !r.times.includes(x));
+        if (t) r.times = [...r.times, t].sort();
+      } else if (Number(b.dataset.d) < 0 && r.times.length > 1) r.times = [...r.times].sort().slice(0, -1);
+      remindChanged(); break;
+    }
+    case "r-day": {
+      const v = Number(b.dataset.v), r = S.remind;
+      if (r.days.includes(v)) { if (r.days.length === 1) { toast("Garde au moins un jour"); break; } r.days = r.days.filter(x => x !== v); }
+      else r.days = [...r.days, v];
+      remindChanged(); break;
+    }
+    case "r-days": S.remind.days = { all: [1, 2, 3, 4, 5, 6, 0], week: [1, 2, 3, 4, 5], weekend: [6, 0] }[b.dataset.v] || S.remind.days; remindChanged(); break;
+    case "r-sound": S.remind.sound = !S.remind.sound; save(); render(); break;
+    case "r-test":
+      askNotif().then(async p => {
+        render();
+        if (p === "granted") toast(await notifyPoint(true) ? "Essai envoyé : regarde tes notifications" : "La notification n’a pas pu s’afficher");
+        else toast(p === "denied" ? "Notifications bloquées : lis l’explication au-dessus" : "Ce navigateur ne gère pas les notifications");
+      });
+      break;
+    case "r-agenda": openAgenda(); break;
+    case "update": checkUpdate(false); break;
+    case "update-now": applyUpdate(); break;
     case "ck-del":
       if (!confirm("Supprimer définitivement ce point ?")) return;
       S.checkins = S.checkins.filter(x => x.id !== id); save(); go({ name: "emotions" }, "replace"); toast("Point supprimé"); break;
@@ -2417,6 +2908,8 @@ $app.addEventListener("input", e => {
     if (k === "msgWhen" || k === "msgNeed") { const o = document.getElementById("ckMsg"); if (o) o.textContent = ckMessage(c); }
     return;
   }
+  if (t.id === "ptRange") { setPt(Number(t.value)); return; }
+  if (t.dataset.pt === "note") { if (ui.pt) ui.pt.note = t.value.slice(0, 300); return; }
   if (t.dataset.ckbody !== undefined) {
     if (!S.ckDraft) return;
     S.ckDraft.body = Number(t.value); t.classList.remove("untouched");
@@ -2439,16 +2932,27 @@ $app.addEventListener("input", e => {
     saveSoon();
   }
 });
+/* Le tableau des petits points garde son état ouvert / fermé quand l'écran se redessine (rotation, clavier…) */
+$app.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details[data-moodtbl]")) ui.moodOpen = e.target.open; }, true);
 $app.addEventListener("keydown", e => {
   if (e.key !== "Enter") return;
   if (e.target.id === "emoCustom") { e.preventDefault(); addCustomEmotion(); }
   else if (e.target.id === "sitNew") { e.preventDefault(); addSituation(); }
   else if (e.target.id === "ideaNew") { e.preventDefault(); addIdea(); }
   else if (e.target.id === "ckEmoNew") { e.preventDefault(); addCkEmo(); }
+  else if (e.target.id === "ptEmoNew") { e.preventDefault(); addPtEmo(); }
 });
 $app.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "importFile") { importFile(t.files[0]); t.value = ""; }
+  /* Heure d'un rappel : pas de nouvel affichage (sur ordinateur, on peut être en train de taper les minutes) */
+  else if (t.dataset.rtime !== undefined) {
+    const i = Number(t.dataset.rtime), r = S.remind, v = t.value;
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v) || r.times[i] == null) { if (!v) t.value = r.times[i] || ""; return; }
+    if (r.times.some((x, k) => k !== i && x === v)) { toast("Ce rappel existe déjà"); t.value = r.times[i]; return; }
+    r.times[i] = v; r.skipAt = Date.now(); r.lastSlot = Math.max(r.lastSlot, lastSlot()); save(); scheduleRemind();
+    const o = document.getElementById("rSum"); if (o) o.textContent = remindSummary();
+  }
   /* Premier réglage d'une situation ce jour-là : on réaffiche la carte pour faire apparaître la note */
   else if (t.dataset.log !== undefined && !t.closest(".sitcard").querySelector("[data-lognote]")) { save(); render(); }
   /* Étape 2 : affiche ou retire la suggestion de respirer quand une émotion passe le seuil de 80 */
@@ -2481,17 +2985,31 @@ function doInstall() {
     <button class="btn" data-copyurl style="width:100%;margin-bottom:8px">Copier l’adresse</button>
     <button class="btn" data-close style="width:100%">Fermer</button></div>`);
 }
-$modal.addEventListener("click", e => { if (e.target.closest("[data-copyurl]")) copyText(APP_URL); });
+$modal.addEventListener("click", e => {
+  if (e.target.closest("[data-copyurl]")) copyText(APP_URL);
+  else if (e.target.closest("[data-ics]")) downloadICS();
+  else if (e.target.closest("[data-ptgo]")) {      // la fenêtre « C'est l'heure » laisse sa place au petit point
+    hideModal(); ui.pt = blankPt();
+    view = { name: "point" }; ui.help = null; history.replaceState(view, ""); render(); window.scrollTo(0, 0);
+  }
+});
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault(); installPrompt = e;
   if (view.name === "home") render();
 });
 window.addEventListener("appinstalled", () => { installPrompt = null; toast("Sillage est installée ✓"); render(); });
 
+/* Ouverture depuis une notification ou un rappel d'agenda (adresse …/?point) : on arrive directement sur le petit point */
+if (/[?&]point\b/.test(location.search)) { view = { name: "point" }; ui.pt = blankPt(); history.replaceState(view, "", location.pathname); }
+{ const ls = dueSlot(); if (ls && S.remind.lastSlot < ls) { S.remind.lastSlot = ls; save(); } }   // à l'ouverture, la tuile suffit
 render();
+scheduleRemind();
+setTimeout(() => checkUpdate(true), 5000);
 
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  /* Notification touchée alors que l'appli est déjà ouverte : le service worker nous prévient */
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "point") openPointNow(); });
 }
 </script>
 </body>

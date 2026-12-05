@@ -2,6 +2,7 @@
 
 Application web installable (PWA) de bien-être, utilisable sur téléphone et ordinateur, y compris hors connexion.
 
+- **Petit point** : « Comment je me sens ? » sur une jauge de 1 à 10, en quelques secondes, avec si on veut une émotion et la situation, puis la possibilité d’aller plus loin. Rappels aux heures et jours choisis (notification quand l’appli est ouverte, ou rappels ajoutés à l’agenda du téléphone par un fichier .ics), courbe d’humeur.
 - **Mes émotions** : un module pour apprendre à sentir, nommer, accepter et exprimer ses émotions, et « Faire le point » en 5 petites étapes.
 - **Démêler une pensée** : une grille de restructuration cognitive en 7 colonnes, avec un mode guidé et un mode direct.
 - **Se détendre** : cohérence cardiaque (5 ou 10 minutes, son généré dans le navigateur, photos de nature en fond), relaxation musculaire progressive guidée à voix haute, idées d’activités apaisantes.
@@ -14,6 +15,10 @@ Toutes les données restent sur l’appareil (stockage local du navigateur) : ri
 ## Installer sur Android
 
 Ouvrir l’adresse de l’appli dans Chrome, puis menu ⋮ → « Installer l’application ».
+
+## Publier une nouvelle version
+
+Changer `VERSION` dans `sw.js` et `APP_VERSION` dans `index.html` (même valeur, par exemple `2026-12-06a`), puis pousser sur `main`. Le bouton Réglages → « Rechercher une mise à jour » compare ces deux valeurs.
 
 ## Crédits
 
