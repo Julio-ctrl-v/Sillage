@@ -1,7 +1,7 @@
 /* Service worker : l'appli fonctionne hors connexion et se met à jour quand le réseau est disponible.
    Changer VERSION à chaque publication pour forcer le renouvellement du cache.
    Aucune requête vers l'extérieur : tout est servi depuis le même site. */
-const VERSION = "sillage-2026-12-05d";
+const VERSION = "sillage-2026-12-05e";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 /* Photos de la cohérence cardiaque : mises en cache une à une, sans bloquer l'installation si l'une manque */

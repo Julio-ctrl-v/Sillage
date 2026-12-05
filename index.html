@@ -338,6 +338,9 @@ const $modal = document.getElementById("modal");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const has = s => typeof s === "string" && s.trim() !== "";
+const APP_URL = "https://julio-ctrl-v.github.io/Sillage/";
+let installPrompt = null;            // proposition d'installation gardée pour le bouton « Installer »
+const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 
 /* ---------- Contenu ---------- */
 const EMOTIONS = ["Peur", "Anxiété", "Tristesse", "Colère", "Culpabilité", "Honte", "Frustration", "Impuissance", "Découragement", "Solitude", "Dégoût"];
@@ -591,6 +594,7 @@ function sanitize() {
   S.logs = (Array.isArray(S.logs) ? S.logs : []).map(normLog).filter(l => l && S.situations.some(s => s.id === l.sit));
   S.range = [14, 30, 90].includes(S.range) ? S.range : 30;
   S.introSeen = S.introSeen === true;
+  S.installHidden = S.installHidden === true;
   S.journal = (Array.isArray(S.journal) ? S.journal : []).map(normJ).filter(Boolean);
   S.breaths = (Array.isArray(S.breaths) ? S.breaths : []).filter(b => b && Number(b.t) > 0).map(b => ({ t: Number(b.t), sec: Math.max(0, Math.round(Number(b.sec) || 0)) }));
   const bp = S.breathPrefs && typeof S.breathPrefs === "object" ? S.breathPrefs : {};
@@ -747,6 +751,10 @@ function renderHome() {
     <button class="qtile" data-nav="journal"><b>Mon journal</b><span>${S.journal.length ? `${S.journal.length} page${S.journal.length > 1 ? "s" : ""}` : "Écrire ce que je ressens"}</span></button>
   </div>
   ${todayCard()}
+  ${isStandalone() || S.installHidden ? "" : `<div class="card install-card"><b>Installer Sillage sur ton téléphone</b>
+    <p class="muted" style="margin:4px 0 8px">Une icône sur l’écran d’accueil, et l’appli marche même sans connexion.</p>
+    <div class="row"><button class="btn primary" data-action="install">${installPrompt ? "Installer" : "Comment faire ?"}</button>
+    <button class="btn" data-action="install-hide">Plus tard</button></div></div>`}
   ${guided && !S.lessonDone ? `<div class="card"><b>Première fois ?</b><p class="muted" style="margin:4px 0 8px">Cinq minutes pour comprendre la méthode avant ta première grille.</p>
     <button class="btn" data-nav="lesson">Comprendre la méthode</button></div>` : ""}
   <nav class="menu" aria-label="Sections">
@@ -985,6 +993,9 @@ function renderLenses() {
 
 function renderSettings() {
   return `<h2>Réglages et sauvegarde</h2>
+  ${isStandalone() ? "" : `<div class="card"><b>Installer Sillage</b>
+    <p class="muted" style="margin:4px 0 8px">Une icône sur l’écran d’accueil, comme une vraie appli, qui marche aussi hors connexion.</p>
+    <button class="btn primary" data-action="install">Installer sur cet appareil</button></div>`}
   <div class="card"><b>Mode</b>${modeSwitch()}
     <p class="muted" style="margin:8px 0 0">Guidé : explications, questions et exemple à chaque étape. Direct : seulement l’essentiel ; l’aide reste accessible avec le bouton « ? ».</p></div>
   <div class="card"><b>Sauvegarde</b>
@@ -2209,7 +2220,7 @@ $app.addEventListener("click", e => {
     case "import": document.getElementById("importFile").click(); break;
     case "wipe":
       if (!confirm("Effacer tes grilles, tes points sur tes émotions, ton suivi quotidien et ton journal ? C’est définitif.")) return;
-      S = Object.assign(defaults(), { mode: S.mode, lessonDone: S.lessonDone, emoLessonDone: S.emoLessonDone, range: S.range, breathPrefs: S.breathPrefs, relaxPrefs: S.relaxPrefs, introSeen: S.introSeen }); save(); render(); toast("Données effacées"); break;
+      S = Object.assign(defaults(), { mode: S.mode, lessonDone: S.lessonDone, emoLessonDone: S.emoLessonDone, range: S.range, breathPrefs: S.breathPrefs, relaxPrefs: S.relaxPrefs, introSeen: S.introSeen, installHidden: S.installHidden }); save(); render(); toast("Données effacées"); break;
     /* Suivi quotidien */
     case "grid-sit": d.sit = d.sit === id ? "" : id; save(); render(); break;
     case "sit-add": addSituation(); break;
@@ -2233,6 +2244,8 @@ $app.addEventListener("click", e => {
     case "log-clear": S.logs = S.logs.filter(l => !(l.sit === id && l.date === b.dataset.date)); save(); render(); break;
     case "range": S.range = [14, 30, 90].includes(Number(b.dataset.n)) ? Number(b.dataset.n) : 30; save(); render(); break;
     case "intro-ok": S.introSeen = true; save(); render(); break;
+    case "install": doInstall(); break;
+    case "install-hide": S.installHidden = true; save(); render(); toast("Tu le retrouveras dans Réglages"); break;
     case "about": openAbout(); break;
     /* Respiration */
     case "b-dur": S.breathPrefs.dur = Number(b.dataset.v) === 600 ? 600 : 300; save(); render(); break;
@@ -2443,6 +2456,37 @@ $app.addEventListener("change", e => {
     if (S.draft.emotions.some(m => m.before >= 80) !== !!document.querySelector(".tipcard")) { save(); render(); }
   }
 });
+
+/* ---------- Installer l'appli (PWA) ----------
+   Chrome et Edge proposent l'installation par l'événement beforeinstallprompt : on le garde pour le bouton « Installer ».
+   Ailleurs (iPhone, Samsung Internet, ou si le navigateur ne le propose pas encore), on affiche la marche à suivre. */
+function doInstall() {
+  if (installPrompt) {
+    const p = installPrompt; installPrompt = null;
+    p.prompt();
+    p.userChoice.then(c => { if (c && c.outcome === "accepted") toast("Sillage s’installe…"); render(); }).catch(() => render());
+    return;
+  }
+  openSheet(`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="instT">
+    <h2 id="instT">Installer Sillage</h2>
+    <p>Sillage s’installe depuis son adresse web :<br><b>${esc(APP_URL.replace(/^https:\/\//, ""))}</b></p>
+    <p class="opt">Android, avec Chrome</p>
+    <ol class="groups"><li>Ouvre l’adresse dans <b>Chrome</b>, pas dans l’aperçu d’une messagerie.</li>
+      <li>Touche le menu <b>⋮</b> en haut à droite.</li>
+      <li>Choisis <b>« Installer l’application »</b> (ou « Ajouter à l’écran d’accueil », puis « Installer »).</li></ol>
+    <p class="opt">Samsung Internet</p><p style="margin:0">Menu <b>≡</b> → « Ajouter la page à » → « Écran d’accueil ».</p>
+    <p class="opt">iPhone, avec Safari</p><p style="margin:0">Bouton <b>Partager</b> (carré avec une flèche) → « Sur l’écran d’accueil ».</p>
+    <p class="opt">Ordinateur, avec Chrome ou Edge</p><p style="margin:0">Icône d’installation à droite de la barre d’adresse, ou menu ⋮ → « Caster, enregistrer et partager » → « Installer la page en tant qu’application ».</p>
+    <p class="muted">Rien ne s’affiche ? Vérifie que la page s’ouvre bien (pas de message « 404 »), recharge-la une fois, attends quelques secondes et réessaie.</p>
+    <button class="btn" data-copyurl style="width:100%;margin-bottom:8px">Copier l’adresse</button>
+    <button class="btn" data-close style="width:100%">Fermer</button></div>`);
+}
+$modal.addEventListener("click", e => { if (e.target.closest("[data-copyurl]")) copyText(APP_URL); });
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installPrompt = e;
+  if (view.name === "home") render();
+});
+window.addEventListener("appinstalled", () => { installPrompt = null; toast("Sillage est installée ✓"); render(); });
 
 render();
 

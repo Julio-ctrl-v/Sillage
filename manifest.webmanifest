@@ -1,7 +1,7 @@
 {
   "name": "Sillage",
   "short_name": "Sillage",
-  "description": "Démêler une pensée qui fait souffrir, suivre ses situations difficiles jour après jour et voir son évolution.",
+  "description": "Mettre des mots sur ses émotions, démêler une pensée qui fait souffrir, se détendre et suivre son évolution.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
