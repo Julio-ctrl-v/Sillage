@@ -2,8 +2,8 @@
 
 Application web installable (PWA) de bien-être, utilisable sur téléphone et ordinateur, y compris hors connexion.
 
-- **Petit point** : « Comment je me sens ? » sur une jauge de 1 à 10, en quelques secondes, avec si on veut une émotion et la situation, puis la possibilité d’aller plus loin. Rappels aux heures et jours choisis (notification quand l’appli est ouverte, ou rappels ajoutés à l’agenda du téléphone par un fichier .ics), courbe d’humeur.
-- **Mes émotions** : un module pour apprendre à sentir, nommer, accepter et exprimer ses émotions, et « Faire le point » en 5 petites étapes.
+- **Petit point** : l’intensité de ses émotions sur une jauge colorée de 1 (calme, vert) à 10 (le plus fort, rouge), en quelques secondes, avec si on veut une émotion et la situation, puis la possibilité d’aller plus loin. Rappels aux heures et jours choisis (notification quand l’appli est ouverte, ou rappels ajoutés à l’agenda du téléphone par un fichier .ics), courbe d’intensité.
+- **Mes émotions** : un module pour apprendre à sentir, nommer, accepter et exprimer ses émotions, « Faire le point » en 5 petites étapes, et un **lexique des émotions** (8 familles, plus de 100 mots classés du plus léger au plus fort, chacun avec sa définition ; à quoi sert chaque émotion, ce qu’elle fait dans le corps, ce qui peut aider ; recherche sans accents).
 - **Démêler une pensée** : une grille de restructuration cognitive en 7 colonnes, avec un mode guidé et un mode direct.
 - **Se détendre** : cohérence cardiaque (5 ou 10 minutes, son généré dans le navigateur, photos de nature en fond), relaxation musculaire progressive guidée à voix haute, idées d’activités apaisantes.
 - **Journal** et **suivi quotidien** de l’intensité des situations difficiles, avec courbes d’évolution.
@@ -22,7 +22,7 @@ Changer `VERSION` dans `sw.js` et `APP_VERSION` dans `index.html` (même valeur,
 
 ## Crédits
 
-Exercices d’après *Se relever d’un traumatisme* de Pascale Brillon (Québec-Livres, 2013), chapitres 7 à 9. Les textes de l’appli sont reformulés ; aucun texte du livre n’est reproduit.
+Les exercices s’inspirent des thérapies cognitives et comportementales. Les textes et le lexique des émotions sont écrits pour l’appli.
 
 Photos (dossier `images/`), issues de Wikimedia Commons, redimensionnées et compressées :
 
