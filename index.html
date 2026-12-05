@@ -255,7 +255,7 @@ body.has-tabs main{padding-bottom:100px}
 .scenery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 3s ease}
 .scenery img.on{opacity:1}
 .scenery img.zoom{animation:drift var(--seg,60s) linear forwards}
-.scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.12) 38%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.5))}
+.scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.24) 38%,rgba(0,0,0,.26) 62%,rgba(0,0,0,.52))}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
 body.paused .scenery img{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.scenery img{transition:none}.scenery img.zoom{animation:none}}
@@ -267,7 +267,7 @@ body.scenic .kicker,body.scenic .muted,body.scenic .orb-text small,body.scenic .
 body.scenic .progress{background:rgba(255,255,255,.28)}
 body.scenic .progress i{background:#fff}
 body.scenic .orb-ring{border-color:rgba(255,255,255,.5)}
-body.scenic .orb{background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.42),rgba(255,255,255,.14) 72%);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 60px rgba(255,255,255,.22)}
+body.scenic .orb{background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.42),rgba(255,255,255,.14) 72%);border:2px solid rgba(255,255,255,.85);box-shadow:0 0 60px rgba(255,255,255,.22)}
 body.scenic .btn{color:var(--ink);text-shadow:none}
 body.scenic .btn.primary{color:var(--accent-ink)}
 body.scenic .navbar{background:rgba(8,18,16,.32);border-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -1188,12 +1188,19 @@ const fmtMS = s => `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
 
 /* Fond de nature : 5 photos, une par minute en 5 min, une toutes les 2 min en 10 min.
    Photos de Wikimedia Commons (licences Creative Commons), redimensionnées et compressées pour l'appli. */
+const CC = { "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/deed.fr", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/deed.fr",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr" };
 const NATURE = [
-  { f: "images/nature-1.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
-  { f: "images/nature-2.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
-  { f: "images/nature-3.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
-  { f: "images/nature-4.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
-  { f: "images/nature-5.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" }
+  { f: "images/nature-1.jpg", t: "Lac Kinney et mont Whitehorn (Canada)", a: "Florian Fuchs", l: "CC BY 3.0",
+    u: "https://commons.wikimedia.org/wiki/File:Lake_Kinney_mit_Mount_Whitehorn.jpg", pos: "46% 50%" },
+  { f: "images/nature-2.jpg", t: "Soleil dans la brume, Bryant Range (Nouvelle-Zélande)", a: "Michal Klajban", l: "CC BY-SA 4.0",
+    u: "https://commons.wikimedia.org/wiki/File:Sun_getting_through_fog_in_the_New_Zealand_bush,_Bryant_Range.jpg", pos: "52% 50%" },
+  { f: "images/nature-3.jpg", t: "Prairie des Smoky Mountains (États-Unis)", a: "Rhododendrites", l: "CC BY-SA 4.0",
+    u: "https://commons.wikimedia.org/wiki/File:Meadow_in_the_Smoky_Mountains_(41923p).jpg", pos: "50% 50%" },
+  { f: "images/nature-4.jpg", t: "Ruisseau dans la brume, Vang Vieng (Laos)", a: "Basile Morin", l: "CC BY-SA 4.0",
+    u: "https://commons.wikimedia.org/wiki/File:Front_view_of_a_stream_with_a_tree_as_vanishing_point,_mountains_and_mist_in_the_countryside_of_Vang_Vieng.jpg", pos: "49% 50%" },
+  { f: "images/nature-5.jpg", t: "Matin à Guaratiba (Brésil)", a: "Jonathan Wilkins, retouche Poco a poco", l: "CC BY-SA 3.0",
+    u: "https://commons.wikimedia.org/wiki/File:Guaratiba_morning.jpg", pos: "70% 50%" }
 ];
 const SC = { idx: -1, cur: 0, tok: 0 };
 const $scenery = document.getElementById("scenery");
@@ -1397,7 +1404,7 @@ function renderBreath() {
   ${open ? breathHelp() + `<button class="link" data-action="help">Masquer les explications</button>`
          : `<button class="link" data-action="help">? Pourquoi et comment respirer</button>`}
   ${NATURE.some(n => n.a) ? `<details class="lens"><summary>Crédits des photos</summary><ul class="credits">${NATURE.filter(n => n.a).map(n =>
-    `<li>${esc(n.t)} : ${esc(n.a)}, <a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.l)}</a></li>`).join("")}</ul>
+    `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a> : ${esc(n.a)}, licence <a href="${esc(CC[n.l] || n.u)}" target="_blank" rel="noopener">${esc(n.l)}</a></li>`).join("")}</ul>
     <p class="credits">Photos de Wikimedia Commons, recadrées et compressées pour l’appli.</p></details>` : ""}
   <div><button class="btn" data-action="b-back" style="margin-top:10px">← Retour</button></div>`;
 }

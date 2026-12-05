@@ -1,0 +1,30 @@
+# Sillage
+
+Application web installable (PWA) de bien-être, utilisable sur téléphone et ordinateur, y compris hors connexion.
+
+- **Mes émotions** : un module pour apprendre à sentir, nommer, accepter et exprimer ses émotions, et « Faire le point » en 5 petites étapes.
+- **Démêler une pensée** : une grille de restructuration cognitive en 7 colonnes, avec un mode guidé et un mode direct.
+- **Se détendre** : cohérence cardiaque (5 ou 10 minutes, son généré dans le navigateur, photos de nature en fond), relaxation musculaire progressive guidée à voix haute, idées d’activités apaisantes.
+- **Journal** et **suivi quotidien** de l’intensité des situations difficiles, avec courbes d’évolution.
+
+Toutes les données restent sur l’appareil (stockage local du navigateur) : rien n’est envoyé. Sauvegarde et transfert par export/import d’un fichier.
+
+**Limites** : ce n’est ni un diagnostic ni une thérapie, et l’appli n’est pas faite pour l’urgence. En France : 3114 (prévention du suicide), 15, 112.
+
+## Installer sur Android
+
+Ouvrir l’adresse de l’appli dans Chrome, puis menu ⋮ → « Installer l’application ».
+
+## Crédits
+
+Exercices d’après *Se relever d’un traumatisme* de Pascale Brillon (Québec-Livres, 2013), chapitres 7 à 9. Les textes de l’appli sont reformulés ; aucun texte du livre n’est reproduit.
+
+Photos (dossier `images/`), issues de Wikimedia Commons, redimensionnées et compressées :
+
+1. [Lac Kinney et mont Whitehorn](https://commons.wikimedia.org/wiki/File:Lake_Kinney_mit_Mount_Whitehorn.jpg) : Florian Fuchs, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+2. [Soleil dans la brume, Bryant Range](https://commons.wikimedia.org/wiki/File:Sun_getting_through_fog_in_the_New_Zealand_bush,_Bryant_Range.jpg) : Michal Klajban, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+3. [Prairie des Smoky Mountains](https://commons.wikimedia.org/wiki/File:Meadow_in_the_Smoky_Mountains_(41923p).jpg) : Rhododendrites, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+4. [Ruisseau dans la brume, Vang Vieng](https://commons.wikimedia.org/wiki/File:Front_view_of_a_stream_with_a_tree_as_vanishing_point,_mountains_and_mist_in_the_countryside_of_Vang_Vieng.jpg) : Basile Morin, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+5. [Matin à Guaratiba](https://commons.wikimedia.org/wiki/File:Guaratiba_morning.jpg) : Jonathan Wilkins, retouche Poco a poco, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+Les versions redimensionnées de ces photos restent sous leurs licences respectives.
