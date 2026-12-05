@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Démêler une pensée qui fait souffrir et retrouver une vision plus juste : grille de restructuration cognitive.">
+<title>Sillage</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f6f3ee; --surface:#fbf9f5; --card:#ffffff; --ink:#1f2422; --ink2:#5d6461; --line:#e2dcd2;
+  --accent:#00806a; --accent-ink:#ffffff; --accent-soft:#e3f1ed; --before:#a3a8a5; --sos:#b0402c;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --surface:#1c1f24; --card:#22262c; --ink:#ecebe7; --ink2:#a9aeab; --line:#363b43;
+    --accent:#36a088; --accent-ink:#0c1311; --accent-soft:#1d332e; --before:#6b716e; --sos:#e57c68;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.25}
+h2{font-size:24px;margin:6px 0 4px}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{background:none;border:0;padding:4px 0;font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.sos{background:none;border:1.5px solid var(--sos);color:var(--sos);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+body.has-nav main{padding-bottom:120px}
+
+/* Boutons */
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;font-weight:600;min-height:48px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--sos);border-color:var(--sos);background:none}
+.link{background:none;border:0;color:var(--accent);font-weight:600;padding:8px 0}
+.big{display:block;width:100%;text-align:left;padding:20px 20px;border-radius:16px;font-size:20px}
+.big small{display:block;font-size:15px;font-weight:400;opacity:.85;margin-top:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Accueil */
+.hero{margin:8px 0 18px}
+.hero h1{font-size:30px;margin:0 0 6px}
+.hero p{margin:0;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.resume{display:block;width:100%;text-align:left;border-left:4px solid var(--accent)}
+.resume b{display:block}
+.resume span{color:var(--ink2);font-size:15px}
+.menu{display:flex;flex-direction:column;gap:0;margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.menu button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:16px;text-align:left;font-size:17px}
+.menu button:last-child{border-bottom:0}
+.menu button::after{content:"›";color:var(--ink2);font-size:22px;line-height:1}
+.menu .count{color:var(--ink2);font-size:15px;margin-left:auto;margin-right:10px}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:10px;font-weight:600;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.muted{color:var(--ink2);font-size:15px}
+.foot{color:var(--ink2);font-size:14px;margin-top:26px}
+
+/* Parcours */
+.wiz-meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink2);margin-bottom:6px}
+.wiz-meta .col{text-align:right}
+.progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:16px}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.short{color:var(--ink2);margin:0 0 14px}
+.pin{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px;white-space:pre-wrap}
+.pin span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+label.lbl{display:block;font-weight:600;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit}
+textarea{min-height:96px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent);height:32px}
+input[type=range].untouched{opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:16px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.addrow{display:flex;gap:8px;margin-bottom:8px}
+.addrow input{flex:1}
+.addrow .btn{min-height:auto;padding:10px 14px}
+.slider{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.slider .sl-head{display:flex;justify-content:space-between;font-weight:600}
+.slider .sl-head small{font-weight:400;color:var(--ink2)}
+.slider .val{font-variant-numeric:tabular-nums}
+.dcards{display:flex;flex-direction:column;gap:8px}
+.dcard{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+.dcard b{display:block}
+.dcard span{display:block;color:var(--ink2);font-size:15px}
+.dcard[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.checks{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.check{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px}
+.check .box{flex:none;width:24px;height:24px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-size:15px;font-weight:700}
+.check[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.recap{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:6px}
+.recap p{margin:4px 0;white-space:pre-wrap}
+.recap b{color:var(--ink2);font-weight:600}
+.help-toggle{margin-top:14px}
+.help{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 16px 8px;margin-top:20px;font-size:16px}
+.help h4{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.help ul{margin:4px 0;padding-left:20px}
+.help li{margin:3px 0}
+.note{font-style:italic;color:var(--ink2)}
+.example{border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;padding:8px 12px;white-space:pre-line}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.navin{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.navin .btn{flex:1}
+.navin .btn.primary{flex:2}
+
+/* Leçon */
+.kicker{font-size:14px;color:var(--ink2);display:block;margin-bottom:6px}
+.prose p,.prose li{margin:8px 0}
+.prose ul,.prose ol{padding-left:22px}
+.prose .ref{font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px;margin-top:18px}
+.prose .tip{background:var(--accent-soft);border-radius:12px;padding:10px 14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.duo div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+
+/* Bilan, fiches */
+.legend{display:flex;gap:16px;font-size:14px;color:var(--ink2);margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cmp{margin:10px 0 14px}
+.cmp-row{margin:10px 0}
+.cmp-head{display:flex;justify-content:space-between;font-weight:600}
+.cmp-head span{font-variant-numeric:tabular-nums}
+.bar-line{display:flex;align-items:center;gap:8px;margin-top:4px}
+.bar-line .tag{width:44px;font-size:13px;color:var(--ink2);flex:none}
+.bar-line .track{flex:1;height:8px}
+.bar-fill{height:8px;border-radius:0 4px 4px 0;min-width:2px}
+.newthought{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 16px;font-size:18px;white-space:pre-wrap;margin:12px 0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+.sec h3{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin:2px 0 6px}
+.sec h3 .n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;background:var(--surface);border:1px solid var(--line);margin-right:8px;font-size:12px}
+.sec p{margin:6px 0}
+.ut{white-space:pre-wrap}
+.sub{color:var(--ink2);font-size:14px;font-weight:600;display:block;margin-top:8px}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:14px;margin:2px 4px 2px 0}
+.hist{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+.hist .d{font-size:13px;color:var(--ink2)}
+.hist .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0}
+.hist .e{font-size:14px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:14px;color:var(--ink2)}
+.bars{margin:8px 0 6px}
+.bar-row{padding:6px 0}
+.bar-head{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}
+.bar-head .num{font-variant-numeric:tabular-nums;color:var(--ink2)}
+details.lens{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:8px 0}
+details.lens summary{padding:12px 0;font-weight:600;cursor:pointer}
+details.lens summary small{font-weight:400;color:var(--ink2)}
+details.lens p{margin:0 0 10px}
+.empty{color:var(--ink2);text-align:center;padding:28px 10px}
+
+/* Suivi quotidien et évolution */
+.today-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.today-card span{display:block}
+.today-card .btn{flex:none}
+.daynav{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+.daynav div{flex:1;text-align:center}
+.daynav div span{display:block;font-size:14px;color:var(--ink2)}
+.daynav .btn{min-width:48px;padding:10px 0;font-size:22px;line-height:1}
+.daynav .btn:disabled{opacity:.35;cursor:default}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:-4px}
+.sitcard .note{margin-top:8px;padding:8px 12px;font-size:15px}
+.sitlinks{justify-content:space-between;margin-top:2px}
+.cap{display:block;font-size:14px;margin-top:2px}
+.chart{position:relative;margin-top:8px;touch-action:pan-y;outline-offset:4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--ink2);font-size:11px}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dt,.chart .hd{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.chart .el{fill:var(--ink);font-size:12px;font-weight:700}
+.chart .xh{stroke:var(--ink2);stroke-width:1}
+.tt{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;max-width:240px;transform:translateX(-50%);z-index:2}
+.tt strong{font-size:16px;margin-right:8px}
+.tt .ttn{font-style:italic;opacity:.85;white-space:normal}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--ink2);font-weight:600}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+
+.about p{margin:6px 0}
+.about li{margin:4px 0;font-size:15px}
+.card.about{border-left:4px solid var(--accent)}
+
+/* Accès rapides */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.qtile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:88px}
+.qtile b{display:block;font-size:18px}
+.qtile span{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
+
+/* Respiration */
+.breath-stage{position:relative;height:290px;display:grid;place-items:center;margin:4px 0}
+.orb-ring{position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid var(--line)}
+.orb{position:absolute;width:260px;height:260px;border-radius:50%;background:var(--accent);transform:scale(.45);will-change:transform;box-shadow:0 0 48px rgba(0,128,106,.28)}
+.orb-text{text-align:center;font-size:28px;font-weight:700;line-height:1.2;min-height:70px}
+.orb-text small{display:block;font-size:18px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.breath-time{text-align:center;font-variant-numeric:tabular-nums;color:var(--ink2);margin:6px 0 10px}
+.opt{margin:12px 0 4px;font-weight:600;display:block}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;padding:10px 0 2px;text-align:left;font-weight:600}
+.switch{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.toggle[aria-pressed="true"] .switch{background:var(--accent)}
+.toggle[aria-pressed="true"] .switch::after{left:21px}
+.tipcard{border-left:4px solid var(--accent);font-size:15px}
+
+/* Journal */
+.journal-ta{min-height:260px;line-height:1.6}
+.saved{font-size:13px;color:var(--ink2);margin:4px 0 8px;min-height:18px}
+input[type=search]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;margin:12px 0 4px}
+details.feel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0}
+details.feel summary{padding:12px 0;font-weight:600;cursor:pointer}
+
+/* Barre d'onglets */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding:2px 8px calc(2px + env(safe-area-inset-bottom))}
+.tabbar[hidden]{display:none}
+.tabbar .tin{display:flex;max-width:640px;margin:0 auto}
+.tabbar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 5px;font-size:12px;font-weight:600;color:var(--ink2);min-height:52px}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+body.has-tabs main{padding-bottom:100px}
+
+/* Se détendre */
+.rcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.rcard b{display:block;font-size:18px}
+.rcard span{display:block;color:var(--ink2);font-size:15px;margin-top:2px}
+.pmr-card{border-radius:18px;padding:22px 20px;margin:10px 0 14px;background:var(--accent-soft);transition:background .4s,color .4s;min-height:260px}
+.pmr-card.contract{background:var(--accent);color:var(--accent-ink)}
+.pmr-phase{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.pmr-card h2{margin:6px 0 8px;font-size:26px}
+.pmr-text{font-size:19px;line-height:1.5;margin:0}
+.pmr-count{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:12px;min-height:56px}
+.groups{padding-left:22px;margin:6px 0}
+.groups li{margin:6px 0}
+.idea-list{display:flex;flex-direction:column;gap:8px}
+
+/* Fond de nature pendant la cohérence cardiaque */
+.scenery{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#2f6b62,#173a35)}
+.scenery[hidden]{display:none}
+.scenery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 3s ease}
+.scenery img.on{opacity:1}
+.scenery img.zoom{animation:drift var(--seg,60s) linear forwards}
+.scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.12) 38%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.5))}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+body.paused .scenery img{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.scenery img{transition:none}.scenery img.zoom{animation:none}}
+body.scenic{background:#173a35}
+body.scenic .top{background:rgba(8,18,16,.32);border-color:transparent;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.scenic .sos{background:rgba(255,255,255,.94);border-color:#fff;color:#a8361f}
+body.scenic main{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+body.scenic .kicker,body.scenic .muted,body.scenic .orb-text small,body.scenic .breath-time{color:rgba(255,255,255,.88)}
+body.scenic .progress{background:rgba(255,255,255,.28)}
+body.scenic .progress i{background:#fff}
+body.scenic .orb-ring{border-color:rgba(255,255,255,.5)}
+body.scenic .orb{background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.42),rgba(255,255,255,.14) 72%);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 60px rgba(255,255,255,.22)}
+body.scenic .btn{color:var(--ink);text-shadow:none}
+body.scenic .btn.primary{color:var(--accent-ink)}
+body.scenic .navbar{background:rgba(8,18,16,.32);border-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.credits{font-size:14px;color:var(--ink2)}
+.credits li{margin:4px 0}
+
+/* Mes émotions (chapitre 7) */
+.qtile.wide{grid-column:1 / -1;min-height:auto}
+.stages{display:flex;gap:6px;margin:0 0 12px}
+.stages span{flex:1;text-align:center;font-size:13px;padding:5px 2px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
+.stages span.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:700}
+.lvl{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin:10px 0 2px}
+.dots{display:inline-flex;gap:6px;vertical-align:middle;margin-left:8px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent)}
+.dots i.on{background:var(--accent)}
+.reframe{border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin:6px 0 12px;font-size:16px}
+.reframe b{display:block;margin-bottom:4px}
+.words{font-size:15px;margin:0 0 12px}
+.words div{margin:2px 0}
+.words span{display:inline-block;min-width:64px;color:var(--ink2);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.msg{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:8px 0;white-space:pre-wrap}
+
+/* Fenêtre et notification */
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#modal[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+@media (min-width:600px){#modal{align-items:center}.sheet{border-radius:20px}}
+.call{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+.call b{font-size:26px;min-width:64px;color:var(--sos)}
+.call span{font-size:15px}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="scenery" id="scenery" aria-hidden="true" hidden><img alt=""><img alt=""></div>
+<header class="top">
+  <button class="brand" data-nav="home" aria-label="Accueil">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><g transform="translate(32 32) scale(.92) translate(-32 -34)" fill="none" stroke="var(--accent-ink)" stroke-linecap="round"><path d="M30.5 30Q26 37 18 45M33.5 30Q38 37 46 45" stroke-width="3" opacity=".55"/><path d="M29.5 24Q21 35 8 49M34.5 24Q43 35 56 49" stroke-width="3.6"/><circle cx="32" cy="18" r="4.6" fill="var(--accent-ink)" stroke="none"/></g></svg>
+    Sillage
+  </button>
+  <button class="sos" data-sos>Besoin d’aide</button>
+</header>
+<main id="app"></main>
+<nav class="tabbar" id="tabbar" aria-label="Onglets" hidden><div class="tin">
+  <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</button>
+  <button data-tab="emotions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Émotions</button>
+  <button data-tab="relax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0M3 16c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/></svg>Se détendre</button>
+  <button data-tab="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM9 8h6M9 12h6M9 16h3"/></svg>Journal</button>
+  <button data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 16l4-4 3 3 7-8"/></svg>Suivi</button>
+</div></nav>
+<div id="modal" hidden></div>
+<output id="toast" aria-live="polite"></output>
+
+<script>
+"use strict";
+/* ===================================================================
+   Sillage : émotions (chap. 7), grille de restructuration cognitive (chap. 8), détente (chap. 9),
+   journal et suivi quotidien.
+   D'après l'exercice 3 (p. 145, chap. 8) de « Se relever d'un traumatisme »,
+   Pascale Brillon. Les textes ci-dessous sont reformulés, pas recopiés.
+   Toutes les données restent dans le localStorage de l'appareil.
+   =================================================================== */
+const KEY = "sillage-v1";
+const OLD_KEY = "voir-plus-juste-v1";   // nom de travail précédent : données reprises au premier lancement
+const $app = document.getElementById("app");
+const $modal = document.getElementById("modal");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const has = s => typeof s === "string" && s.trim() !== "";
+
+/* ---------- Contenu ---------- */
+const EMOTIONS = ["Peur", "Anxiété", "Tristesse", "Colère", "Culpabilité", "Honte", "Frustration", "Impuissance", "Découragement", "Solitude", "Dégoût"];
+
+const DISTORTIONS = [
+  { id: "inference", name: "Conclure sans preuve", book: "inférence arbitraire",
+    def: "Tirer une conclusion alors que les faits ne suffisent pas à la soutenir.",
+    ex: "« Il ne m’a pas dit bonjour, il doit m’en vouloir. »",
+    q: "À part mon impression, sur quoi je m’appuie ?" },
+  { id: "personnalisation", name: "Tout ramener à soi", book: "personnalisation",
+    def: "Se sentir visé ou responsable de ce qui dépend peu, ou pas du tout, de soi. Source fréquente de honte et de culpabilité.",
+    ex: "« Si j’avais insisté, ce ne serait jamais arrivé. »",
+    q: "Quelle part de la situation dépendait vraiment de moi ?" },
+  { id: "emotionnel", name: "Raisonnement émotionnel", book: "",
+    def: "Prendre ce qu’on ressent pour une preuve : « j’ai peur, donc il y a un danger ».",
+    ex: "« Je me sens nul, donc je suis nul. »",
+    q: "Est-ce un fait, ou un ressenti ?" },
+  { id: "selective", name: "Attention sélective", book: "",
+    def: "Se fixer sur un détail négatif et laisser de côté tout ce qui le contredit.",
+    ex: "« Une remarque critique en réunion : la journée est fichue. » (alors que le reste s’est bien passé)",
+    q: "Qu’est-ce que je ne regarde pas ?" },
+  { id: "surgeneralisation", name: "Surgénéralisation", book: "",
+    def: "Faire d’un ou deux cas une règle générale. Mots-signaux : toujours, jamais, tous, personne.",
+    ex: "« Ça a raté une fois, je rate toujours tout. »",
+    q: "Est-ce vrai partout, tout le temps, pour tout le monde ?" },
+  { id: "catastrophe", name: "Catastrophisation", book: "",
+    def: "Surestimer le risque qu’une chose arrive, ou la gravité de ses conséquences.",
+    ex: "« J’ai un retard de paiement, je vais tout perdre. »",
+    q: "Quelle est la probabilité réelle ? Et si ça arrivait, comment je ferais face ?" },
+  { id: "dichotomique", name: "Tout ou rien", book: "pensée dichotomique",
+    def: "Voir les choses en noir ou blanc, sans nuance entre les deux extrêmes.",
+    ex: "« Si ce n’est pas parfait, c’est un échec. »",
+    q: "Où se situe la réalité, entre les deux extrêmes ?" }
+];
+const DIST = Object.fromEntries(DISTORTIONS.map(d => [d.id, d]));
+
+const CHECKS = [
+  "Est-ce que je filtre la réalité ?",
+  "Ai-je assez de preuves pour conclure ?",
+  "Est-ce que j’exagère, ou je généralise ?",
+  "Est-ce que je pense en « tout ou rien » ?",
+  "Est-ce que je parle en certitudes plutôt qu’en probabilités ?",
+  "Est-ce que j’emploie des mots extrêmes (toujours, jamais, tout, rien) ?",
+  "Est-ce que je prends les choses trop pour moi ?",
+  "Est-ce que je juge sur un ressenti plutôt que sur des faits ?"
+];
+
+const CRITERIA = [
+  { id: "faits", label: "Elle s’appuie sur des faits vérifiables" },
+  { id: "nuance", label: "Elle est nuancée (pas de « toujours », « jamais », « tous »)" },
+  { id: "supportable", label: "L’émotion qu’elle provoque est supportable" },
+  { id: "avancer", label: "Elle m’aide à avancer plutôt qu’à me bloquer" }
+];
+
+/* Exemple fil rouge (original) */
+const EX = {
+  trigger: "J’ai envoyé un message à un ami ce matin. Il l’a lu il y a trois heures et n’a pas répondu.",
+  emotions: [{ name: "Tristesse", before: 70, after: 25 }, { name: "Anxiété", before: 60, after: 20 }],
+  behavior: "Je relis la conversation en boucle et je n’arrive à rien faire d’autre.",
+  thought: "« Il m’en veut. Je l’ennuie. Au fond, personne ne tient vraiment à moi. »",
+  evidenceFor: "D’habitude il répond vite. Mon dernier message était un peu long.",
+  evidenceAgainst: "On a bien ri ensemble samedi. Il m’a dit qu’il était débordé au travail cette semaine. Il lui arrive de répondre le lendemain.",
+  alternative: "Il a lu en passant, entre deux tâches, et compte répondre plus tard. C’est ce que je dirais à un ami qui vivrait la même chose.",
+  worst: "Au pire, il est un peu agacé par mon message. Qu’il ne tienne plus du tout à moi : très peu probable.",
+  probability: 5,
+  adapt: "S’il était agacé, je pourrais lui en parler simplement. Un malentendu ne met pas fin à une amitié.",
+  newThought: "« Je n’ai aucune preuve qu’il m’en veut. Il est sûrement occupé. Et même s’il y avait un malentendu, on pourrait en parler. »",
+  newBehavior: "Je pose le téléphone et je reprends ce que j’avais à faire."
+};
+const exEmo = (k) => EX.emotions.map(e => k === "after" ? `${e.name} ${e.before} → ${e.after}` : `${e.name} ${e.before}`).join(", ");
+
+const STEPS = [
+  { type: "text", field: "trigger", col: "1", colName: "Déclencheur",
+    title: "Que s’est-il passé ?", short: "Juste les faits : où, quand, quoi.",
+    ph: "Ce qui s’est passé…",
+    guide: "Décris la situation comme une caméra l’aurait filmée, sans l’interpréter. Le déclencheur peut venir de l’extérieur (une remarque, un bruit, une nouvelle) ou de l’intérieur (un souvenir, une image, une sensation).",
+    ask: ["Où étais-je ? Avec qui ?", "Qu’est-ce qui s’est passé juste avant que je me sente mal ?"],
+    ex: () => EX.trigger },
+  { type: "emotions", col: "3", colName: "Émotions / comportement",
+    title: "Qu’est-ce que je ressens ?", short: "Choisis tes émotions et leur force (0 = rien, 100 = extrême).",
+    guide: "On remplit la colonne 3 avant la colonne 2 : l’émotion est plus facile à repérer que la pensée, et c’est elle qui signale qu’une pensée douloureuse est là. Note aussi ce que tu fais, ou ce que tu as envie de faire.",
+    ask: ["Si je devais nommer ce que je ressens en un mot ?", "Qu’est-ce que j’ai fait, ou envie de faire : fuir, éviter, crier, me replier… ?"],
+    ex: () => `${exEmo("before")}.\n${EX.behavior}` },
+  { type: "text", field: "thought", col: "2", colName: "Pensée automatique",
+    title: "Qu’est-ce que je me dis ?", short: "La phrase qui t’a traversé l’esprit. « Je pense que… »",
+    ph: "Je pense que…",
+    guide: "Une pensée automatique surgit toute seule, très vite, et paraît évidente : on la croit sans la vérifier. Ne la confonds pas avec une émotion : « je me sens triste » est une émotion, « il m’en veut » est une pensée. Elle peut aussi prendre la forme d’une explication : « c’est arrivé parce que… ».",
+    ask: ["Qu’est-ce qui m’est passé par la tête à ce moment-là ?", "De quoi ai-je eu peur ? Quel danger j’imaginais ?", "Quelle image m’est venue ?", "Qu’est-ce que cette situation dit de moi, selon moi ?"],
+    note: "Si la pensée ne vient pas tout de suite, c’est normal au début. Persiste : elle finit par apparaître.",
+    ex: () => EX.thought },
+  { type: "two", col: "4 → 5", colName: "Questionnement",
+    title: "Preuves pour, preuves contre", short: "Traite ta pensée comme une hypothèse à vérifier.",
+    fields: [["evidenceFor", "Ce qui soutient ma pensée", "Les faits qui vont dans son sens…"], ["evidenceAgainst", "Ce qui la contredit", "Les faits qui vont dans l’autre sens…"]],
+    guide: "Ta pensée est une interprétation, pas un fait. Comme dans une enquête, cherche ce qui la soutient, puis ce qui la contredit. La deuxième partie est la plus difficile : on a naturellement tendance à ne voir que ce qui confirme nos idées.",
+    ask: ["Sur quels faits précis je m’appuie ?", "Qu’est-ce qui va dans l’autre sens ?", "Mes sources sont-elles fiables ?", "Est-ce que je donne autant de poids aux faits contre qu’aux faits pour ?"],
+    ex: () => `Pour : ${EX.evidenceFor}\nContre : ${EX.evidenceAgainst}` },
+  { type: "text", field: "alternative", col: "4 → 5", colName: "Questionnement",
+    title: "Une autre façon de voir les mêmes faits ?", short: "Quelles autres explications seraient possibles ?",
+    ph: "Une autre explication possible…",
+    guide: "La première explication qui vient n’est qu’une hypothèse parmi d’autres. Prends de la hauteur : regarde la scène de plus loin, comme le ferait quelqu’un d’extérieur.",
+    ask: ["Quelles autres explications collent aux mêmes faits ?", "Que dirais-je à un ami qui vivrait la même chose ?", "Comment aurais-je vu ça à une période où j’allais bien ?", "Qu’est-ce que cette façon de voir me coûte ? Qu’est-ce qu’elle m’apporte ?"],
+    ex: () => EX.alternative },
+  { type: "prob", col: "4 → 5", colName: "Questionnement",
+    title: "Et si c’était vrai ?", short: "Au pire, que se passerait-il ? Avec quelle probabilité ?",
+    ph: "Au pire… La probabilité réelle…",
+    guide: "Envisage calmement le pire scénario, puis estime sa probabilité réelle. Dans le feu de l’émotion, on la ressent souvent proche de 100 %. À froid, elle est souvent bien plus basse.",
+    ask: ["En mettant les choses au pire, qu’arriverait-il ?", "Quelle est la probabilité réelle que ça arrive ?", "Quel est le danger réel ?"],
+    ex: () => `${EX.worst} (≈ ${EX.probability} %)` },
+  { type: "text", field: "adapt", col: "4 → 5", colName: "Questionnement",
+    title: "Pourrais-je y faire face ?", short: "Si le pire arrivait, que pourrais-je faire ?",
+    ph: "Je pourrais…",
+    guide: "On a souvent plus de ressources qu’on ne le croit. Le but n’est pas de se dire que tout ira bien, mais de voir qu’on ne serait pas sans solution.",
+    ask: ["Que pourrais-je faire concrètement ?", "Qui pourrait m’aider ?", "Comment je m’adapterais avec le temps ?"],
+    ex: () => EX.adapt },
+  { type: "distortions", col: "6", colName: "Distorsions",
+    title: "Quelles lunettes déformantes ?", short: "Touche celles qui ont pu fabriquer ta pensée.",
+    guide: "Une distorsion n’est pas une pensée : c’est le filtre qui la fabrique. On ne la voit pas directement, on la repère à son résultat. Relis ta pensée et demande-toi quel filtre a pu la produire. Il y en a souvent plusieurs.",
+    ask: CHECKS,
+    ex: () => "« Il m’en veut » : conclure sans preuve.\n« Je l’ennuie » : tout ramener à soi.\n« Personne ne tient à moi » : surgénéralisation." },
+  { type: "newthought", col: "7", colName: "Nouvelle pensée",
+    title: "Une pensée plus juste", short: "Reformule ta pensée de façon plus nuancée et réaliste.",
+    ph: "Une pensée plus nuancée…",
+    guide: "Pas une pensée « positive » ni rassurante à tout prix : une pensée que tu peux croire, parce qu’elle tient compte de tout ce que tu viens de trouver. Appuie-toi sur tes réponses précédentes, puis vérifie-la avec les quatre critères.",
+    ask: ["Qu’est-ce que je sais maintenant que je ne voyais pas au début ?", "Comment dire ça sans « toujours », « jamais », « tous » ?"],
+    ex: () => EX.newThought },
+  { type: "after", col: "7", colName: "Nouvelles émotions",
+    title: "Et maintenant, je ressens…", short: "Réévalue tes émotions en gardant la nouvelle pensée en tête.",
+    guide: "Note ce que tu ressens vraiment, sans tricher. Même une baisse de quelques points compte. Une nouvelle pensée s’installe avec la répétition, pas en une seule fois.",
+    ask: ["Comment je me sens en relisant la nouvelle pensée ?", "Qu’est-ce que j’ai envie de faire maintenant ?"],
+    ex: () => `${exEmo("after")}.\n${EX.newBehavior}` }
+];
+
+const LESSON = [
+  { title: "À quoi sert cet exercice ?", html: `
+    <p>Quand on va mal, certaines pensées tournent en boucle et semblent évidentes : « c’est de ma faute », « c’est dangereux », « personne ne me comprend ». Elles font souffrir… et elles sont souvent déformées.</p>
+    <p>Cet exercice t’apprend à <b>attraper une de ces pensées, la vérifier, puis la remplacer par une pensée plus juste</b>. Les psychologues appellent ça la <i>restructuration cognitive</i>.</p>
+    <p>Une grille prend une dizaine de minutes. Avec l’entraînement, elle devient un réflexe.</p>
+    <p class="ref">Source : exercice 3, « Grille de restructuration cognitive finale », chapitre 8 de <i>Se relever d’un traumatisme</i> de Pascale Brillon (p. 145 de l’édition papier). Textes reformulés pour l’appli.</p>` },
+  { title: "Ce n’est pas la situation seule qui crée l’émotion", html: `
+    <p>Imagine : tu envoies un message, il est lu, et pas de réponse.</p>
+    <div class="duo"><div><b>Si tu penses</b><br>« il m’en veut »<br>→ tristesse, inquiétude</div><div><b>Si tu penses</b><br>« il est en réunion »<br>→ presque rien</div></div>
+    <p>Même situation, deux émotions très différentes. Ce qui change tout, c’est <b>l’interprétation</b> : la phrase qu’on se dit dans sa tête.</p>
+    <p>Ces phrases s’appellent des <b>pensées automatiques</b>. Elles surgissent toutes seules, très vite, et on les croit sans les vérifier. Dans les périodes difficiles, elles penchent souvent vers le danger, la faute ou la honte. C’est une réaction très humaine, pas un défaut.</p>` },
+  { title: "Une pensée n’est pas un fait", html: `
+    <p>Le corps réagit à ce qu’on croit, <b>même quand c’est faux</b>. Si on croit dur comme fer qu’un danger est là, la peur arrive, qu’il y ait un danger ou non.</p>
+    <p>C’est pour ça que se dire « calme-toi » marche si mal : tant qu’on croit la pensée, l’émotion reste.</p>
+    <p>L’idée de l’exercice : considérer ta pensée comme <b>une hypothèse</b>, et la tester. Peut-être qu’elle est juste. Peut-être qu’elle est exagérée. Tu verras bien.</p>` },
+  { title: "Ce que ce n’est pas", html: `
+    <ul>
+      <li><b>Pas de la pensée positive.</b> Coller une idée rose sur une inquiétude ne marche pas : le cerveau n’est pas dupe, et l’inquiétude reste en dessous.</li>
+      <li><b>Pas de la méthode Coué.</b> Se répéter « tout va bien, je suis calme » quand ce n’est pas le cas ne change rien.</li>
+      <li><b>Pas un « secoue-toi ».</b> Se forcer à coups de volonté ne soigne pas une souffrance.</li>
+    </ul>
+    <p>On cherche une pensée <b>plus nuancée et plus réaliste</b>, que tu trouves toi-même et à laquelle tu peux vraiment croire.</p>` },
+  { title: "La grille en 7 colonnes", html: `
+    <ol>
+      <li><b>Déclencheur</b> : ce qui s’est passé.</li>
+      <li><b>Pensée automatique</b> : ce que je me suis dit.</li>
+      <li><b>Émotions / comportement</b> : ce que j’ai ressenti (de 0 à 100) et ce que j’ai fait.</li>
+      <li><b>Questionnement</b> : quatre questions pour tester la pensée.</li>
+      <li><b>Réponses</b> : mes réponses à ces questions.</li>
+      <li><b>Distorsions</b> : les « lunettes déformantes » à l’œuvre.</li>
+      <li><b>Nouvelle pensée et émotions</b> : une pensée plus juste, et ce que je ressens alors.</li>
+    </ol>
+    <p class="tip">Conseil du livre : remplis la colonne 3 <b>avant</b> la 2. L’émotion est plus facile à repérer que la pensée, et c’est elle qui te signale qu’une pensée douloureuse est là. L’appli suit cet ordre.</p>` },
+  { title: "Les 4 questions", html: `
+    <ol>
+      <li><b>Preuves pour et contre ?</b> Qu’est-ce qui soutient ma pensée ? Qu’est-ce qui la contredit ?</li>
+      <li><b>Une autre façon de voir les mêmes faits ?</b> Quelles autres explications seraient possibles ?</li>
+      <li><b>Probabilités ?</b> Au pire, que se passerait-il, et avec quelle probabilité réelle ?</li>
+      <li><b>Pourrais-je y faire face ?</b> Si le pire arrivait, que pourrais-je faire ?</li>
+    </ol>
+    <p>Avec le temps, essaie de les connaître par cœur : tu pourras te les poser n’importe où, même sans l’appli.</p>` },
+  { title: "Les lunettes déformantes", html: `
+    <p>Nos pensées passent par des filtres dont on ne se rend pas compte, comme des lunettes teintées posées sur le nez. Ces filtres confirment ce qu’on croit déjà : on remarque ce qui va dans notre sens, on oublie le reste.</p>
+    <p>Le livre en décrit sept :</p>
+    <ul>${DISTORTIONS.map(d => `<li><b>${d.name}</b> : ${d.def}</li>`).join("")}</ul>
+    <p>Tu les retrouveras toutes, avec des exemples, dans « Mes lunettes déformantes ». L’appli te montrera aussi celles qui reviennent le plus souvent chez toi.</p>` },
+  { title: "Qu’est-ce qu’une pensée plus juste ?", html: `
+    <p>Elle remplit ces quatre critères :</p>
+    <ol>${CRITERIA.map(c => `<li>${c.label}.</li>`).join("")}</ol>
+    <p>Exemple : « je rate toujours tout » devient « j’ai raté cet entretien, et j’ai réussi d’autres choses ; je peux préparer le prochain autrement ».</p>` },
+  { title: "Avant de commencer", html: `
+    <ul>
+      <li>Commence par une situation <b>moyennement</b> difficile, pas la pire : on apprend mieux sans se noyer dans l’émotion.</li>
+      <li>Tu peux remplir la grille <b>sur le moment</b> ou <b>après coup</b>, au calme.</li>
+      <li>Repérer la pensée automatique demande de l’entraînement. Si elle ne vient pas tout de suite, c’est normal.</li>
+      <li>Pas besoin de croire la nouvelle pensée à 100 % : elle s’installe à force de répétition.</li>
+      <li>Si l’exercice remue trop de choses, fais une pause et parles-en à quelqu’un. L’auteure conseille de ne pas rester sans soutien, et de se faire accompagner par un psychologue si besoin.</li>
+    </ul>
+    <p>Pendant la grille, un exemple t’accompagne à chaque étape : un message resté sans réponse.</p>` }
+];
+
+/* ---------- État ---------- */
+const defaults = () => ({ mode: "guide", entries: [], draft: null, lessonDone: false, situations: [], logs: [], range: 30,
+  journal: [], breaths: [], breathPrefs: { dur: 300, rhythm: "55", sound: "vagues", vib: true, img: true },
+  relaxes: [], relaxPrefs: { slow: false, voice: true, sound: true }, ideas: { picked: [], custom: [] },
+  checkins: [], ckDraft: null, emoLessonDone: false });
+const blank = () => ({ id: uid(), created: Date.now(), step: 0, sit: "", trigger: "", emotions: [], behavior: "", thought: "",
+  evidenceFor: "", evidenceAgainst: "", alternative: "", worst: "", probability: null, adapt: "",
+  distortions: [], newThought: "", criteria: [], newBehavior: "" });
+
+function load() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY));
+    if (raw && typeof raw === "object") return Object.assign(defaults(), raw);
+  } catch (e) {}
+  return defaults();
+}
+let S = load();
+let storageWarned = false;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { if (!storageWarned) { storageWarned = true; toast("Impossible d’enregistrer sur cet appareil"); } }
+}
+let saveTimer = null;
+function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+window.addEventListener("pagehide", save);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(); });
+
+/* Normalise une grille venant du stockage ou d'un import */
+function normalize(x) {
+  const e = Object.assign(blank(), x && typeof x === "object" ? x : {});
+  e.id = String(e.id);
+  for (const k of ["trigger", "behavior", "thought", "evidenceFor", "evidenceAgainst", "alternative", "worst", "adapt", "newThought", "newBehavior"])
+    e[k] = typeof e[k] === "string" ? e[k] : "";
+  e.emotions = Array.isArray(e.emotions) ? e.emotions.filter(m => m && has(m.name)).map(m => ({
+    name: String(m.name).slice(0, 40), before: clamp(m.before, 50), after: m.after == null ? null : clamp(m.after, 50) })) : [];
+  e.distortions = Array.isArray(e.distortions) ? e.distortions.filter(id => DIST[id]) : [];
+  e.criteria = Array.isArray(e.criteria) ? e.criteria.filter(id => CRITERIA.some(c => c.id === id)) : [];
+  e.probability = e.probability == null || e.probability === "" ? null : clamp(e.probability, null);
+  e.created = Number(e.created) || Date.now();
+  e.sit = typeof e.sit === "string" ? cleanId(e.sit) : "";
+  return e;
+}
+function clamp(v, dflt) { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : dflt; }
+function cleanId(v) { return String(v ?? "").replace(/[^\w-]/g, "").slice(0, 40); }
+function normSit(x) {
+  if (!x || !has(x.name)) return null;
+  return { id: cleanId(x.id) || uid(), name: String(x.name).trim().slice(0, 60), created: Number(x.created) || Date.now(), archived: !!x.archived };
+}
+function normLog(x) {
+  if (!x || !/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))) return null;
+  const sit = cleanId(x.sit); if (!sit) return null;
+  return { sit, date: String(x.date), v: clamp(x.v, 50), note: typeof x.note === "string" ? x.note.slice(0, 200) : "", t: Number(x.t) || Date.now() };
+}
+function sanitize() {
+  S.entries = Array.isArray(S.entries) ? S.entries.map(normalize) : [];
+  if (S.draft) S.draft = Object.assign(normalize(S.draft), { step: Number(S.draft.step) || 0 });
+  S.situations = (Array.isArray(S.situations) ? S.situations : []).map(normSit).filter(Boolean);
+  S.logs = (Array.isArray(S.logs) ? S.logs : []).map(normLog).filter(l => l && S.situations.some(s => s.id === l.sit));
+  S.range = [14, 30, 90].includes(S.range) ? S.range : 30;
+  S.introSeen = S.introSeen === true;
+  S.journal = (Array.isArray(S.journal) ? S.journal : []).map(normJ).filter(Boolean);
+  S.breaths = (Array.isArray(S.breaths) ? S.breaths : []).filter(b => b && Number(b.t) > 0).map(b => ({ t: Number(b.t), sec: Math.max(0, Math.round(Number(b.sec) || 0)) }));
+  const bp = S.breathPrefs && typeof S.breathPrefs === "object" ? S.breathPrefs : {};
+  S.breathPrefs = { dur: bp.dur === 600 ? 600 : 300, rhythm: bp.rhythm === "46" ? "46" : "55",
+    sound: ["vagues", "cloche", "silence"].includes(bp.sound) ? bp.sound : "vagues", vib: bp.vib !== false, img: bp.img !== false };
+  S.checkins = (Array.isArray(S.checkins) ? S.checkins : []).map(normCk).filter(Boolean);
+  S.ckDraft = S.ckDraft ? normCk(S.ckDraft) : null;
+  S.emoLessonDone = S.emoLessonDone === true;
+  S.relaxes = (Array.isArray(S.relaxes) ? S.relaxes : []).filter(b => b && Number(b.t) > 0).map(b => ({ t: Number(b.t), sec: Math.max(0, Math.round(Number(b.sec) || 0)) }));
+  const rp = S.relaxPrefs && typeof S.relaxPrefs === "object" ? S.relaxPrefs : {};
+  S.relaxPrefs = { slow: rp.slow === true, voice: rp.voice !== false, sound: rp.sound !== false };
+  const id = S.ideas && typeof S.ideas === "object" ? S.ideas : {};
+  S.ideas = { picked: (Array.isArray(id.picked) ? id.picked : []).filter(x => typeof x === "string").slice(0, 100),
+    custom: (Array.isArray(id.custom) ? id.custom : []).filter(has).map(x => String(x).trim().slice(0, 120)).slice(0, 100) };
+}
+function normJ(x) {
+  if (!x || typeof x !== "object") return null;
+  const created = Number(x.created) || Date.now();
+  return { id: cleanId(x.id) || uid(), created, updated: Number(x.updated) || created,
+    text: typeof x.text === "string" ? x.text.slice(0, 50000) : "",
+    emotions: Array.isArray(x.emotions) ? x.emotions.filter(m => m && has(m.name)).map(m => ({ name: String(m.name).slice(0, 40), v: clamp(m.v, 50) })) : [] };
+}
+/* Un « point » sur ses émotions (chapitre 7) */
+function normCk(x) {
+  if (!x || typeof x !== "object") return null;
+  const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
+  const arr = (v, n, m = 80) => (Array.isArray(v) ? v : []).filter(has).map(s => String(s).slice(0, m)).slice(0, n);
+  const body = x.body == null || x.body === "" ? null : Math.round(Number(x.body));
+  return { id: cleanId(x.id) || uid(), at: Number(x.at) || Date.now(), step: Math.max(0, Math.min(4, Math.round(Number(x.step)) || 0)),
+    doing: str(x.doing, 300), zones: arr(x.zones, 20), feels: arr(x.feels, 20),
+    body: Number.isFinite(body) ? Math.max(0, Math.min(10, body)) : null,
+    emos: arr(x.emos, 20, 60), about: str(x.about, 300), accepts: arr(x.accepts, 10, 200), acceptOwn: str(x.acceptOwn, 200),
+    needs: arr(x.needs, 10), msgWhen: str(x.msgWhen, 300), msgNeed: str(x.msgNeed, 300) };
+}
+sanitize();
+/* Appli ouverte dans deux onglets : on reprend les données modifiées par l'autre onglet, pour ne pas les écraser */
+window.addEventListener("storage", e => {
+  if (e.key !== KEY) return;   // (l'ancienne clé n'est plus écrite : seules les modifications sous le nouveau nom comptent)
+  clearTimeout(saveTimer);
+  S = load(); sanitize(); render();
+});
+
+/* ---------- Dates (jour local, format AAAA-MM-JJ) ---------- */
+const pad = n => String(n).padStart(2, "0");
+const dkey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dparse = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const daysBetween = (a, b) => Math.round((dparse(b) - dparse(a)) / 864e5);
+const addDays = (k, n) => { const d = dparse(k); d.setDate(d.getDate() + n); return dkey(d); };
+const fmtDay = (k, o = { weekday: "short", day: "numeric", month: "short" }) => dparse(k).toLocaleDateString("fr-FR", o);
+const activeSits = () => S.situations.filter(s => !s.archived);
+const sitName = id => (S.situations.find(s => s.id === id) || {}).name || "";
+const logOf = (sit, date) => S.logs.find(l => l.sit === sit && l.date === date);
+
+/* ---------- Navigation ---------- */
+let view = { name: "home" };
+let ui = { help: null };
+history.replaceState(view, "");
+
+function go(v, how = "push") {
+  view = v; ui.help = null;
+  if (how === "push") history.pushState(v, ""); else history.replaceState(v, "");
+  render(); window.scrollTo(0, 0);
+}
+function back() { if (history.length > 1) history.back(); else go({ name: "home" }, "replace"); }
+
+window.addEventListener("popstate", e => {
+  const st = e.state || { name: "home" };
+  if (st.modal) { history.back(); return; }
+  const same = JSON.stringify(st) === JSON.stringify(view);
+  hideModal();
+  if (!same) { view = st; ui.help = null; render(); window.scrollTo(0, 0); }
+});
+
+/* ---------- Rendu ---------- */
+function render() {
+  if (view.name !== "breath") {                  // on quitte l'écran de respiration : la séance s'arrête
+    if (B.state === "run" || B.state === "pause") finishBreath(false);
+    B.state = "idle";
+  }
+  if (view.name !== "pmr") {                     // idem pour la relaxation musculaire
+    if (R.state === "run" || R.state === "pause") finishPMR(false);
+    R.state = "idle";
+  }
+  if (view.name !== "jentry") {                  // une page de journal laissée vide n'est pas gardée
+    const n = S.journal.length;
+    S.journal = S.journal.filter(j => has(j.text) || j.emotions.length);
+    if (S.journal.length !== n) save();
+  }
+  if (view.name === "jentry" && !S.journal.some(j => j.id === view.id)) { view = { name: "journal" }; history.replaceState(view, ""); }
+  if ((view.name === "grid" || view.name === "summary") && !S.draft) { view = { name: "home" }; history.replaceState(view, ""); }
+  if (view.name === "entry" && !S.entries.some(e => e.id === view.id)) { view = { name: "history" }; history.replaceState(view, ""); }
+  if (view.name === "checkin" && !S.ckDraft) { view = { name: "emotions" }; history.replaceState(view, ""); }
+  if (view.name === "ckentry" && !S.checkins.some(c => c.id === view.id)) { view = { name: "emotions" }; history.replaceState(view, ""); }
+  const fn = { home: renderHome, lesson: renderLesson, grid: renderGrid, summary: renderSummary, history: renderHistory,
+    entry: renderEntry, lenses: renderLenses, settings: renderSettings, today: renderToday, situations: renderSituations,
+    progress: renderProgress, breath: renderBreath, journal: renderJournal, jentry: renderJEntry,
+    relax: renderRelax, pmr: renderPMR, ideas: renderIdeas,
+    emotions: renderEmotions, elesson: renderELesson, checkin: renderCheckin, ckentry: renderCkEntry, beliefs: renderBeliefs }[view.name] || renderHome;
+  $app.innerHTML = fn();
+  const breathing = view.name === "breath" && (B.state === "run" || B.state === "pause");
+  const busy = ["grid", "summary", "lesson", "jentry", "elesson", "checkin"].includes(view.name) || breathing
+    || (view.name === "pmr" && (R.state === "run" || R.state === "pause"));
+  document.body.classList.toggle("has-nav", busy && view.name !== "jentry");
+  document.body.classList.toggle("has-tabs", !busy);
+  sceneOn(breathing && S.breathPrefs.img);
+  document.body.classList.toggle("paused", B.state === "pause");
+  const tab = { relax: "relax", breath: "relax", pmr: "relax", ideas: "relax", journal: "journal", jentry: "journal",
+    today: "today", progress: "today", situations: "today",
+    emotions: "emotions", elesson: "emotions", checkin: "emotions", ckentry: "emotions", beliefs: "emotions" }[view.name] || "home";
+  const $tabs = document.getElementById("tabbar");
+  $tabs.hidden = busy;
+  $tabs.querySelectorAll("[data-tab]").forEach(t => {
+    if (t.dataset.tab === tab) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+  });
+  $app.querySelectorAll("textarea").forEach(autosize);
+  bindCharts();
+  if (view.name === "jentry" && ui.focusJ) {
+    ui.focusJ = false;
+    const t = document.getElementById("jText");
+    if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+  }
+}
+function autosize(t) { t.style.height = "auto"; t.style.height = Math.max(96, t.scrollHeight + 2) + "px"; }
+const fmtDate = t => new Date(t).toLocaleString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const mainEmotion = e => e.emotions.length ? e.emotions.reduce((a, b) => (b.before > a.before ? b : a)) : null;
+
+/* Présentation très courte : à quoi sert l'appli, et ses limites */
+const ABOUT = `
+  <p><b>À quoi sert Sillage ?</b><br>À mettre des mots sur tes émotions, prendre du recul sur les pensées qui font souffrir, apaiser le corps (respiration, relaxation), écrire ce que tu vis et suivre ton évolution jour après jour. Les exercices viennent de <i>Se relever d’un traumatisme</i> (Pascale Brillon).</p>
+  <p style="margin-bottom:4px"><b>Ses limites</b></p>
+  <ul style="margin-top:0;padding-left:20px">
+    <li>Ce n’est ni un diagnostic ni une thérapie : elle ne remplace pas un psychologue ou un médecin. Si ça dure ou s’aggrave, parles-en à un professionnel.</li>
+    <li>Elle n’est pas faite pour l’urgence : en cas de danger ou d’idées suicidaires, appelle le 3114, le 15 ou le 112.</li>
+    <li>Tes données restent sur cet appareil, sans sauvegarde automatique : exporte-les de temps en temps.</li>
+  </ul>`;
+
+function renderHome() {
+  const d = S.draft, n = S.entries.length, guided = S.mode === "guide";
+  return `
+  <section class="hero">
+    <h1>Sillage</h1>
+    <p>Démêler une pensée qui fait souffrir, et retrouver une vision plus nuancée.</p>
+  </section>
+  ${S.introSeen ? "" : `<div class="card about">${ABOUT}<button class="btn" data-action="intro-ok">J’ai compris</button></div>`}
+  ${d ? `<div class="row" style="align-items:stretch">
+      <button class="card resume" style="flex:1;margin:0" data-action="resume"><b>Reprendre ma grille en cours</b>
+      <span>Étape ${d.step + 1} / ${STEPS.length} · commencée ${fmtDate(d.created)}</span></button>
+    </div>
+    <button class="link" data-action="discard" style="margin-bottom:6px">Supprimer la grille en cours</button>` : ""}
+  <button class="btn primary big" data-action="start">Démêler une pensée<small>Grille en 7 colonnes · environ 10 minutes</small></button>
+  <div class="quick">
+    <button class="qtile wide" data-action="ck-go"><b>Faire le point sur mes émotions</b><span>${S.ckDraft ? "Reprendre mon point en cours" : "Sentir, nommer, accepter, exprimer · 2 à 3 minutes"}</span></button>
+    <button class="qtile" data-nav="relax"><b>Se détendre</b><span>Respiration, relaxation, idées</span></button>
+    <button class="qtile" data-nav="journal"><b>Mon journal</b><span>${S.journal.length ? `${S.journal.length} page${S.journal.length > 1 ? "s" : ""}` : "Écrire ce que je ressens"}</span></button>
+  </div>
+  ${todayCard()}
+  ${guided && !S.lessonDone ? `<div class="card"><b>Première fois ?</b><p class="muted" style="margin:4px 0 8px">Cinq minutes pour comprendre la méthode avant ta première grille.</p>
+    <button class="btn" data-nav="lesson">Comprendre la méthode</button></div>` : ""}
+  <nav class="menu" aria-label="Sections">
+    <button data-nav="elesson">Comprendre mes émotions</button>
+    <button data-nav="lesson">Comprendre la méthode</button>
+    <button data-nav="history">Mes grilles<span class="count">${n}</span></button>
+    <button data-nav="progress">Mon évolution</button>
+    <button data-nav="lenses">Mes lunettes déformantes</button>
+    <button data-nav="settings">Réglages et sauvegarde</button>
+  </nav>
+  <div class="card">
+    <b>Mode</b>
+    ${modeSwitch()}
+    <p class="muted" style="margin:8px 0 0">${guided
+      ? "Guidé : explications, questions et exemple à chaque étape."
+      : "Direct : seulement l’essentiel. L’aide reste accessible à chaque étape."}</p>
+  </div>
+  <p class="foot">${S.introSeen ? `<button class="link" data-action="about" style="padding:0 0 6px">À quoi sert Sillage, et ses limites</button><br>` : ""}D’après les exercices de <i>Se relever d’un traumatisme</i>, Pascale Brillon. Tes réponses restent sur cet appareil : rien n’est envoyé.</p>`;
+}
+const modeSwitch = () => `<div class="seg" role="group" aria-label="Mode" style="margin-top:8px">
+  <button data-action="mode" data-mode="guide" aria-pressed="${S.mode === "guide"}">Guidé</button>
+  <button data-action="mode" data-mode="direct" aria-pressed="${S.mode === "direct"}">Direct</button></div>`;
+
+function renderLesson() {
+  const p = Math.max(0, Math.min(LESSON.length - 1, view.page || 0)), L = LESSON[p], last = p === LESSON.length - 1;
+  return `
+  <span class="kicker">Comprendre la méthode · ${p + 1} / ${LESSON.length}</span>
+  <div class="progress"><i style="width:${(p + 1) / LESSON.length * 100}%"></i></div>
+  <h2>${L.title}</h2>
+  <div class="prose">${L.html}</div>
+  <div class="navbar"><div class="navin">
+    <button class="btn" data-action="lesson-prev">${p ? "← Précédent" : "← Quitter"}</button>
+    ${last ? `<button class="btn primary" data-action="lesson-done">Essayer maintenant</button>`
+           : `<button class="btn primary" data-action="lesson-next">Suivant →</button>`}
+  </div></div>`;
+}
+
+function renderGrid() {
+  const d = S.draft, i = Math.max(0, Math.min(STEPS.length - 1, view.step || 0)), st = STEPS[i], guided = S.mode === "guide";
+  d.step = i;
+  if (st.type === "after") d.emotions.forEach(m => { if (m.after == null) m.after = m.before; });
+  const open = ui.help === null ? guided : ui.help;
+  return `
+  <div class="wiz-meta"><span>Étape ${i + 1} / ${STEPS.length}</span>${guided ? `<span class="col">Colonne ${st.col} · ${st.colName}</span>` : ""}</div>
+  <div class="progress"><i style="width:${(i + 1) / STEPS.length * 100}%"></i></div>
+  ${i >= 3 && has(d.thought) ? `<div class="pin"><span>Ta pensée</span>${esc(d.thought)}</div>` : ""}
+  <h2>${st.title}</h2>
+  <p class="short">${st.short}</p>
+  ${stepBody(st, d, guided)}
+  ${helpBlock(st, open)}
+  <div class="navbar"><div class="navin">
+    <button class="btn" data-action="prev">${i ? "← Retour" : "← Quitter"}</button>
+    <button class="btn primary" data-action="next">${i === STEPS.length - 1 ? "Voir le bilan" : "Suivant →"}</button>
+  </div></div>`;
+}
+
+const ta = (field, value, ph, label) => `<textarea data-field="${field}" placeholder="${esc(ph)}" aria-label="${esc(label)}">${esc(value)}</textarea>`;
+
+function stepBody(st, d, guided) {
+  switch (st.type) {
+    case "text": {
+      const sits = st.field === "trigger" ? activeSits() : [];
+      return ta(st.field, d[st.field], st.ph, st.title) + (sits.length ? `
+        <label class="lbl">Situation suivie <small class="muted">(facultatif)</small></label>
+        <div class="chips" role="group" aria-label="Situation suivie">${sits.map(s =>
+          `<button class="chip" data-action="grid-sit" data-id="${esc(s.id)}" aria-pressed="${d.sit === s.id}">${esc(s.name)}</button>`).join("")}</div>` : "");
+    }
+    case "two": return st.fields.map(([f, label, ph]) => `<label class="lbl">${label}</label>${ta(f, d[f], ph, label)}`).join("");
+    case "emotions": {
+      const names = [...EMOTIONS, ...d.emotions.map(m => m.name).filter(n => !EMOTIONS.includes(n))];
+      return `
+      <div class="chips" role="group" aria-label="Émotions">${names.map(n => {
+        const on = d.emotions.some(m => m.name === n);
+        return `<button class="chip" data-action="emo-toggle" data-name="${esc(n)}" aria-pressed="${on}">${esc(n)}</button>`;
+      }).join("")}</div>
+      <div class="addrow"><input type="text" id="emoCustom" placeholder="Autre émotion…" maxlength="40" aria-label="Autre émotion"><button class="btn" data-action="emo-add">Ajouter</button></div>
+      ${d.emotions.map((m, k) => slider(m, k, "before")).join("")}
+      ${d.emotions.some(m => m.before >= 80) ? `<div class="card tipcard">Émotion très forte ? Tu peux d’abord <button class="link" data-nav="breath" style="padding:0">respirer 5 minutes</button> : ta grille t’attendra ici.</div>` : ""}
+      <label class="lbl">Ce que je fais, ou ai envie de faire</label>
+      ${ta("behavior", d.behavior, "Fuir, éviter, me replier, crier…", "Comportement")}`;
+    }
+    case "prob": {
+      const touched = d.probability != null;
+      return `${ta("worst", d.worst, st.ph, st.title)}
+      <div class="slider"><div class="sl-head"><span>Probabilité réelle que le pire arrive</span>
+        <span class="val" id="probval">${touched ? d.probability + " %" : "—"}</span></div>
+        <input type="range" min="0" max="100" step="1" value="${touched ? d.probability : 50}" data-field="probability" class="${touched ? "" : "untouched"}" aria-label="Probabilité réelle, en pourcentage">
+        ${touched ? "" : `<small class="muted">Facultatif : glisse pour estimer.</small>`}</div>`;
+    }
+    case "distortions":
+      return `<div class="dcards">${DISTORTIONS.map(x => {
+        const on = d.distortions.includes(x.id);
+        return `<button class="dcard" data-action="dist-toggle" data-id="${x.id}" aria-pressed="${on}"><b>${x.name}</b><span>${x.def}</span>${guided ? `<span><i>${x.q}</i></span>` : ""}</button>`;
+      }).join("")}</div>`;
+    case "newthought": {
+      const bits = [["Contre", d.evidenceAgainst], ["Autre lecture", d.alternative], ["Probabilité", d.worst + (d.probability != null ? ` (≈ ${d.probability} %)` : "")], ["Faire face", d.adapt]].filter(([, v]) => has(v));
+      const dl = d.distortions.map(id => DIST[id].name);
+      return `${bits.length || dl.length ? `<div class="recap">${bits.map(([k, v]) => `<p><b>${k} :</b> ${esc(v)}</p>`).join("")}${dl.length ? `<p><b>Lunettes :</b> ${esc(dl.join(", "))}</p>` : ""}</div>` : ""}
+      ${ta("newThought", d.newThought, st.ph, st.title)}
+      <div class="checks" role="group" aria-label="Critères d’une pensée plus juste">${CRITERIA.map(c => {
+        const on = d.criteria.includes(c.id);
+        return `<button class="check" data-action="crit-toggle" data-id="${c.id}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on ? "✓" : ""}</span>${c.label}</button>`;
+      }).join("")}</div>`;
+    }
+    case "after":
+      return `${has(d.newThought) ? `<div class="newthought">${esc(d.newThought)}</div>` : ""}
+      ${d.emotions.length ? d.emotions.map((m, k) => slider(m, k, "after")).join("") : `<p class="muted">Aucune émotion choisie à l’étape 2.</p>`}
+      <label class="lbl">Ce que je fais, ou vais faire, maintenant</label>
+      ${ta("newBehavior", d.newBehavior, "Ce que je fais maintenant…", "Nouveau comportement")}`;
+  }
+  return "";
+}
+
+function slider(m, k, phase) {
+  const v = m[phase] ?? m.before;
+  return `<div class="slider"><div class="sl-head"><span>${esc(m.name)}${phase === "after" ? ` <small>(avant : ${m.before})</small>` : ""}</span>
+    <span class="val" id="emv-${phase}-${k}">${v}</span></div>
+    <input type="range" min="0" max="100" step="5" value="${v}" data-emo="${k}" data-phase="${phase}" aria-label="Intensité : ${esc(m.name)}"></div>`;
+}
+
+function helpBlock(st, open) {
+  if (!open) return `<button class="link help-toggle" data-action="help" aria-expanded="false">? Aide et exemple</button>`;
+  return `<div class="help">
+    <p>${st.guide}</p>
+    ${st.ask && st.ask.length ? `<h4>Questions pour t’aider</h4><ul>${st.ask.map(q => `<li>${q}</li>`).join("")}</ul>` : ""}
+    ${st.note ? `<p class="note">${st.note}</p>` : ""}
+    <h4>Exemple</h4><div class="example">${esc(st.ex())}</div>
+    <button class="link" data-action="help" aria-expanded="true">Masquer l’aide</button>
+  </div>`;
+}
+
+/* Avant / après : barres fines, « avant » en gris de contexte, « après » en couleur d'accent, valeurs écrites */
+function compareBlock(e) {
+  if (!e.emotions.length) return "";
+  return `<div class="cmp" role="table" aria-label="Intensité des émotions avant et après">
+    <div class="legend" aria-hidden="true"><span><i style="background:var(--before)"></i>Avant</span><span><i style="background:var(--accent)"></i>Après</span></div>
+    ${e.emotions.map(m => {
+      const a = m.after ?? m.before, diff = a - m.before;
+      return `<div class="cmp-row" role="row" title="${esc(m.name)} : ${m.before} avant, ${a} après">
+        <div class="cmp-head"><span role="cell">${esc(m.name)}</span><span role="cell">${m.before} → ${a}${diff ? ` (${diff > 0 ? "+" : "−"}${Math.abs(diff)})` : ""}</span></div>
+        <div class="bar-line"><span class="tag">avant</span><div class="track"><div class="bar-fill" style="width:${m.before}%;background:var(--before)"></div></div></div>
+        <div class="bar-line"><span class="tag">après</span><div class="track"><div class="bar-fill" style="width:${a}%;background:var(--accent)"></div></div></div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function entrySections(e) {
+  const p = (label, v) => has(v) ? `<span class="sub">${label}</span><p class="ut">${esc(v)}</p>` : "";
+  const sec = (n, title, inner) => `<div class="sec"><h3><span class="n">${n}</span>${title}</h3>${inner || `<p class="muted">—</p>`}</div>`;
+  const emo = e.emotions.map(m => `<span class="pill">${esc(m.name)} ${m.before}</span>`).join("");
+  const emoAfter = e.emotions.map(m => `<span class="pill">${esc(m.name)} ${m.before} → ${m.after ?? m.before}</span>`).join("");
+  const prob = has(e.worst) || e.probability != null ? `<span class="sub">Probabilités</span><p class="ut">${esc(e.worst)}${e.probability != null ? `${has(e.worst) ? " " : ""}(≈ ${e.probability} %)` : ""}</p>` : "";
+  return [
+    sec("1", "Déclencheur", (has(e.trigger) ? `<p class="ut">${esc(e.trigger)}</p>` : "") + (sitName(e.sit) ? `<p><span class="pill">Situation suivie : ${esc(sitName(e.sit))}</span></p>` : "")),
+    sec("2", "Pensée automatique", has(e.thought) ? `<p class="ut">${esc(e.thought)}</p>` : ""),
+    sec("3", "Émotions / comportement", (emo ? `<p>${emo}</p>` : "") + p("Comportement", e.behavior)),
+    sec("4–5", "Questionnement et réponses", p("Preuves pour", e.evidenceFor) + p("Preuves contre", e.evidenceAgainst) + p("Autre façon de voir", e.alternative) + prob + p("Pourrais-je y faire face ?", e.adapt)),
+    sec("6", "Distorsions", e.distortions.length ? `<p>${e.distortions.map(id => `<span class="pill">${DIST[id].name}</span>`).join("")}</p>` : ""),
+    sec("7", "Nouvelle pensée et émotions", (has(e.newThought) ? `<p class="ut">${esc(e.newThought)}</p>` : "") + (emoAfter ? `<p>${emoAfter}</p>` : "") + p("Comportement", e.newBehavior))
+  ].join("");
+}
+
+function renderSummary() {
+  const d = S.draft;
+  return `
+  <span class="kicker">Bilan de ta grille</span>
+  <h2>Ce que tu as fait</h2>
+  ${has(d.newThought) ? `<div class="newthought">${esc(d.newThought)}</div>` : ""}
+  ${compareBlock(d)}
+  ${entrySections(d)}
+  <div class="navbar"><div class="navin">
+    <button class="btn" data-action="edit">← Modifier</button>
+    <button class="btn primary" data-action="finish">Enregistrer la grille</button>
+  </div></div>`;
+}
+
+function renderHistory() {
+  const list = S.entries;
+  return `<h2>Mes grilles</h2>
+  ${list.length ? list.map(e => {
+    const m = mainEmotion(e);
+    return `<button class="hist" data-action="open" data-id="${esc(e.id)}">
+      <div class="d">${fmtDate(e.created)}</div>
+      <div class="t">${has(e.thought) ? esc(e.thought) : "<i>Pensée non renseignée</i>"}</div>
+      ${m ? `<div class="e">${esc(m.name)} ${m.before} → ${m.after ?? m.before}</div>` : ""}
+    </button>`;
+  }).join("") : `<p class="empty">Aucune grille pour l’instant.<br>Elles apparaîtront ici une fois enregistrées.</p>`}
+  <button class="btn" data-nav="home" style="margin-top:8px">← Accueil</button>`;
+}
+
+function renderEntry() {
+  const e = S.entries.find(x => x.id === view.id);
+  return `<span class="kicker">${fmtDate(e.created)}</span>
+  <h2>Ma grille</h2>
+  ${has(e.newThought) ? `<div class="newthought">${esc(e.newThought)}</div>` : ""}
+  ${compareBlock(e)}
+  ${entrySections(e)}
+  <div class="row" style="margin-top:14px">
+    ${navigator.share ? `<button class="btn" data-action="share" data-id="${esc(e.id)}">Partager</button>` : ""}
+    <button class="btn" data-action="copy" data-id="${esc(e.id)}">Copier le texte</button>
+    <button class="btn" data-action="rework" data-id="${esc(e.id)}">Retravailler cette pensée</button>
+  </div>
+  <div class="row" style="margin-top:10px;justify-content:space-between">
+    <button class="btn" data-nav="history">← Mes grilles</button>
+    <button class="btn danger" data-action="delete" data-id="${esc(e.id)}">Supprimer</button>
+  </div>`;
+}
+
+function renderLenses() {
+  const n = S.entries.length;
+  const counts = DISTORTIONS.map(d => ({ d, c: S.entries.filter(e => e.distortions.includes(d.id)).length })).sort((a, b) => b.c - a.c);
+  const max = Math.max(1, ...counts.map(x => x.c));
+  const withAfter = S.entries.map(mainEmotion).filter(m => m && m.after != null);
+  const avg = withAfter.length ? Math.round(withAfter.reduce((s, m) => s + (m.before - m.after), 0) / withAfter.length) : null;
+  const any = counts.some(x => x.c > 0);
+  return `<h2>Mes lunettes déformantes</h2>
+  <p class="muted">Les filtres qui déforment le plus souvent tes pensées, d’après tes grilles.</p>
+  ${n ? `<div class="tiles">
+      <div class="tile"><b>${n}</b><span>grille${n > 1 ? "s" : ""} remplie${n > 1 ? "s" : ""}</span></div>
+      <div class="tile"><b>${avg == null ? "—" : (avg > 0 ? "−" : avg < 0 ? "+" : "") + Math.abs(avg)}</b><span>points en moyenne sur l’émotion principale</span></div>
+    </div>` : ""}
+  ${any ? `<div class="card"><b>Repérées dans tes grilles</b>
+      <div class="bars" role="table" aria-label="Nombre de grilles où chaque distorsion a été repérée">
+      ${counts.map(({ d, c }) => `<div class="bar-row" role="row" title="${d.name} : repérée dans ${c} grille${c > 1 ? "s" : ""} sur ${n}">
+        <div class="bar-head"><span role="cell">${d.name}</span><span class="num" role="cell">${c}</span></div>
+        <div class="bar-fill" style="width:${c ? c / max * 100 : 0}%;background:var(--accent);${c ? "" : "min-width:0"}"></div>
+      </div>`).join("")}
+      </div></div>`
+    : `<p class="empty">Remplis ta première grille : les lunettes que tu portes le plus souvent apparaîtront ici.</p>`}
+  <h3 style="margin-top:22px">Les 7 lunettes, en détail</h3>
+  ${DISTORTIONS.map(d => `<details class="lens"><summary>${d.name}${d.book ? ` <small>(${d.book})</small>` : ""}</summary>
+    <p>${d.def}</p><p><b>Exemple :</b> ${d.ex}</p><p><b>Question à se poser :</b> ${d.q}</p></details>`).join("")}
+  <button class="btn" data-nav="home" style="margin-top:12px">← Accueil</button>`;
+}
+
+function renderSettings() {
+  return `<h2>Réglages et sauvegarde</h2>
+  <div class="card"><b>Mode</b>${modeSwitch()}
+    <p class="muted" style="margin:8px 0 0">Guidé : explications, questions et exemple à chaque étape. Direct : seulement l’essentiel ; l’aide reste accessible avec le bouton « ? ».</p></div>
+  <div class="card"><b>Sauvegarde</b>
+    <p class="muted" style="margin:4px 0 10px">Tes grilles, ton suivi et ton journal sont enregistrés uniquement dans ce navigateur. Pour les garder en sécurité ou les passer du téléphone à l’ordinateur, exporte un fichier puis importe-le de l’autre côté.</p>
+    <div class="row"><button class="btn" data-action="export">Exporter mes grilles</button>
+    <button class="btn" data-action="import">Importer un fichier</button></div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden></div>
+  <div class="card about">${ABOUT}
+    <p class="muted" style="margin:4px 0">Sources : chapitres 7 (émotions), 8 (exercice 3, p. 145, « Grille de restructuration cognitive finale ») et 9 (respiration) du livre. Les textes sont reformulés pour l’appli. Les sons de respiration sont fabriqués par l’appli elle-même, sans connexion.</p></div>
+  <div class="card"><b>Tout effacer</b>
+    <p class="muted" style="margin:4px 0 10px">Supprime tes grilles, ton suivi quotidien et ton journal de cet appareil.</p>
+    <button class="btn danger" data-action="wipe">Effacer toutes mes données</button></div>
+  <button class="btn" data-nav="home" style="margin-top:4px">← Accueil</button>`;
+}
+
+/* ---------- Suivi quotidien ---------- */
+function todayCard() {
+  const sits = activeSits(), done = sits.filter(s => logOf(s.id, dkey())).length;
+  const status = sits.length
+    ? `Aujourd’hui : ${done} / ${sits.length} situation${sits.length > 1 ? "s" : ""} notée${done > 1 ? "s" : ""}`
+    : "Suis jour après jour les situations qui te posent souci.";
+  const label = !sits.length ? "Commencer" : done < sits.length ? "Noter ma journée" : "Modifier";
+  return `<div class="card today-card"><div><b>Suivi du jour</b><span class="muted">${status}</span></div>
+    <button class="btn" data-nav="today">${label}</button></div>`;
+}
+
+function renderToday() {
+  const today = dkey(), date = view.date && view.date <= today ? view.date : today;
+  const sits = activeSits(), guided = S.mode === "guide";
+  const label = date === today ? "Aujourd’hui" : date === addDays(today, -1) ? "Hier" : fmtDay(date, { weekday: "long" });
+  return `<h2>Suivi du jour</h2>
+  <div class="daynav">
+    <button class="btn" data-action="day" data-delta="-1" aria-label="Jour précédent">‹</button>
+    <div><b>${label.charAt(0).toUpperCase() + label.slice(1)}</b><span>${fmtDay(date, { day: "numeric", month: "long", year: "numeric" })}</span></div>
+    <button class="btn" data-action="day" data-delta="1" aria-label="Jour suivant" ${date >= today ? "disabled" : ""}>›</button>
+  </div>
+  ${guided ? `<p class="muted">Pour chaque situation rencontrée ce jour-là, note à quel point elle t’a pesé, de 0 (pas du tout) à 100 (extrême). Si elle ne s’est pas présentée, laisse vide. Note aussi les jours où ça va mieux : ce sont eux qui dessinent ta progression.</p>` : ""}
+  ${sits.length ? sits.map(s => sitCard(s, date)).join("")
+    : `<p class="empty">Ajoute les situations qui te posent souci pour commencer ton suivi.<br>Par exemple : « prendre les transports », « les repas de famille », « les messages sans réponse ».</p>`}
+  <div class="addrow" style="margin-top:14px"><input type="text" id="sitNew" placeholder="Nouvelle situation à suivre…" maxlength="60" aria-label="Nouvelle situation à suivre"><button class="btn" data-action="sit-add">Ajouter</button></div>
+  ${S.situations.length ? `<div class="row" style="margin-top:6px;justify-content:space-between">
+    <button class="link" data-nav="situations">Gérer mes situations</button>
+    ${S.logs.length ? `<button class="link" data-nav="progress">Mon évolution →</button>` : ""}
+  </div>` : ""}
+  <button class="btn" data-nav="home" style="margin-top:8px">← Accueil</button>`;
+}
+
+function sitCard(s, date) {
+  const l = logOf(s.id, date), on = !!l;
+  return `<div class="slider sitcard">
+    <div class="sl-head"><span>${esc(s.name)}</span><span class="val" id="lv-${s.id}">${on ? l.v : "—"}</span></div>
+    <input type="range" min="0" max="100" step="5" value="${on ? l.v : 50}" class="${on ? "" : "untouched"}" data-log="${s.id}" data-date="${date}" aria-label="Intensité : ${esc(s.name)}">
+    <div class="scale" aria-hidden="true"><span>0 · pas du tout</span><span>100 · extrême</span></div>
+    ${on ? `<input type="text" class="note" data-lognote="${s.id}" data-date="${date}" value="${esc(l.note)}" placeholder="Une note sur ce jour (facultatif)" maxlength="200" aria-label="Note du jour : ${esc(s.name)}">`
+         : `<small class="muted">Pas encore noté · glisse pour noter</small>`}
+    <div class="row sitlinks">
+      ${on ? `<button class="link" data-action="log-clear" data-id="${s.id}" data-date="${date}">Effacer ce jour</button>` : "<span></span>"}
+      <button class="link" data-action="sit-grille" data-id="${s.id}">Faire une grille</button>
+    </div>
+  </div>`;
+}
+
+function renderSituations() {
+  return `<h2>Mes situations</h2>
+  <p class="muted">Renomme, mets en pause ou supprime les situations suivies. Une situation en pause garde son historique.</p>
+  ${S.situations.length ? S.situations.map(s => {
+    const n = S.logs.filter(l => l.sit === s.id).length;
+    return `<div class="card">
+      <input type="text" data-sitname="${s.id}" value="${esc(s.name)}" maxlength="60" aria-label="Nom de la situation">
+      <p class="muted" style="margin:6px 0">${n} jour${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}${s.archived ? " · en pause" : ""}</p>
+      <div class="row"><button class="btn" data-action="sit-archive" data-id="${s.id}">${s.archived ? "Reprendre le suivi" : "Mettre en pause"}</button>
+      <button class="btn danger" data-action="sit-delete" data-id="${s.id}">Supprimer</button></div></div>`;
+  }).join("") : `<p class="empty">Aucune situation suivie.</p>`}
+  <button class="btn" data-nav="today">← Suivi du jour</button>`;
+}
+
+/* ---------- Évolution : courbes jour après jour ---------- */
+const RANGES = [[14, "2 semaines"], [30, "1 mois"], [90, "3 mois"]];
+let charts = {};
+const mean = a => a.length ? Math.round(a.reduce((s, v) => s + v, 0) / a.length) : null;
+
+function renderProgress() {
+  charts = {};
+  const R = S.range, today = dkey(), start = addDays(today, -(R - 1)), guided = S.mode === "guide";
+  const inRange = S.logs.filter(l => l.date >= start && l.date <= today && S.situations.some(s => s.id === l.sit));
+  const sits = S.situations.filter(s => !s.archived || inRange.some(l => l.sit === s.id));
+  const byDay = {};
+  inRange.forEach(l => { (byDay[l.date] = byDay[l.date] || []).push(l); });
+  const overall = Object.keys(byDay).sort().map(date => ({
+    date, v: mean(byDay[date].map(l => l.v)), rows: byDay[date].map(l => [sitName(l.sit), l.v]) }));
+  /* Moyenne des 7 derniers jours comparée aux 7 jours d'avant (sur tout l'historique, pas seulement la période) */
+  const dayMean = d => { const ls = S.logs.filter(l => l.date === d); return ls.length ? mean(ls.map(l => l.v)) : null; };
+  const week = off => [...Array(7)].map((_, k) => dayMean(addDays(today, -(k + off)))).filter(v => v != null);
+  const w1 = mean(week(0)), w0 = mean(week(7));
+  const W = chartWidth();
+  const seg = `<div class="seg" role="group" aria-label="Période affichée">${RANGES.map(([n, l]) =>
+    `<button data-action="range" data-n="${n}" aria-pressed="${R === n}">${l}</button>`).join("")}</div>`;
+  if (!S.logs.length) return `<h2>Mon évolution</h2>
+    <p class="empty">Pas encore de données.<br>Note tes situations dans le <b>Suivi du jour</b> : ta courbe apparaîtra ici, jour après jour.</p>
+    <div class="row"><button class="btn" data-nav="home">← Accueil</button><button class="btn primary" data-nav="today">Suivi du jour</button></div>`;
+  return `<h2>Mon évolution</h2>
+  ${seg}
+  ${guided ? `<p class="muted">Plus la courbe descend, moins la situation te pèse. Les hauts et les bas d’un jour à l’autre sont normaux : regarde la tendance sur plusieurs semaines.</p>` : ""}
+  <div class="tiles">
+    <div class="tile"><b>${Object.keys(byDay).length}</b><span>jour${Object.keys(byDay).length > 1 ? "s" : ""} noté${Object.keys(byDay).length > 1 ? "s" : ""} sur les ${R} derniers</span></div>
+    <div class="tile"><b>${w1 ?? "—"}</b><span>intensité moyenne sur 7 jours${w1 != null && w0 != null ? ` (${w1 - w0 > 0 ? "+" : w1 - w0 < 0 ? "−" : "±"}${Math.abs(w1 - w0)} par rapport à la semaine d’avant)` : ""}</span></div>
+  </div>
+  ${overall.length ? `<div class="card"><b>Toutes situations</b><span class="muted cap">Moyenne du jour, de 0 à 100</span>${chartSVG("all", overall, start, R, W, 170, "Toutes situations")}</div>` : `<p class="empty">Rien de noté sur cette période.</p>`}
+  ${sits.map(s => {
+    const pts = inRange.filter(l => l.sit === s.id).sort((a, b) => a.date.localeCompare(b.date)).map(l => ({ date: l.date, v: l.v, note: l.note }));
+    const last = pts[pts.length - 1];
+    return `<div class="card"><b>${esc(s.name)}</b>
+      <span class="muted cap">${pts.length ? `Dernière valeur : ${last.v} (${fmtDay(last.date)}) · moyenne sur la période : ${mean(pts.map(p => p.v))}` : "Rien de noté sur cette période"}</span>
+      ${pts.length ? chartSVG(s.id, pts, start, R, W, 130, s.name) : ""}</div>`;
+  }).join("")}
+  ${inRange.length ? `<details class="lens"><summary>Voir les valeurs en tableau</summary>${logTable(inRange)}</details>` : ""}
+  <div class="row" style="margin-top:12px"><button class="btn" data-nav="home">← Accueil</button><button class="btn" data-nav="today">Suivi du jour</button></div>`;
+}
+
+function chartWidth() { return Math.max(240, Math.min(640, $app.clientWidth) - 32 - 34); }
+
+/* Courbe d'une seule série : trait 2 px, points de 8 px cerclés, grille fine 0/50/100, valeur finale écrite */
+function chartSVG(id, pts, start, R, W, H, name) {
+  const m = { l: 30, r: 30, t: 12, b: 24 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const x = date => m.l + daysBetween(start, date) / (R - 1) * pw;
+  const y = v => m.t + (1 - v / 100) * ph;
+  const P = pts.map(p => Object.assign({}, p, { X: x(p.date), Y: y(p.v) }));
+  charts[id] = { P, W };
+  const grid = [0, 50, 100].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${m.l - 6}" y="${y(v) + 4}" class="ax" text-anchor="end">${v}</text>`).join("");
+  const mid = addDays(start, Math.floor((R - 1) / 2)), end = addDays(start, R - 1);
+  const xl = [[start, "start"], [mid, "middle"], [end, "end"]].map(([d, a]) =>
+    `<text x="${x(d)}" y="${H - 6}" class="ax" text-anchor="${a}">${fmtDay(d, { day: "numeric", month: "short" })}</text>`).join("");
+  const path = P.length > 1 ? `<path class="ln" d="${P.map((p, i) => (i ? "L" : "M") + p.X.toFixed(1) + " " + p.Y.toFixed(1)).join(" ")}"/>` : "";
+  const dots = (P.length <= 31 ? P : P.slice(-1)).map(p => `<circle class="dt" cx="${p.X.toFixed(1)}" cy="${p.Y.toFixed(1)}" r="4"/>`).join("");
+  const last = P[P.length - 1];
+  const label = `Courbe ${name} : ${P.length} jour${P.length > 1 ? "s" : ""} noté${P.length > 1 ? "s" : ""}, dernière valeur ${last.v} le ${fmtDay(last.date)}. Utilise les flèches pour parcourir les jours.`;
+  return `<div class="chart" data-chart="${esc(id)}" tabindex="0" role="img" aria-label="${esc(label)}">
+    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}${xl}${path}${dots}
+      <text class="el" x="${(last.X + 8).toFixed(1)}" y="${(last.Y + 4).toFixed(1)}">${last.v}</text>
+      <line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" visibility="hidden"/>
+      <circle class="hd" r="5" visibility="hidden"/>
+    </svg><div class="tt" hidden></div></div>`;
+}
+
+/* Survol / toucher : un trait vertical se cale sur le jour noté le plus proche, la bulle donne la valeur */
+function bindCharts() {
+  $app.querySelectorAll(".chart").forEach(el => {
+    const c = charts[el.dataset.chart]; if (!c || !c.P.length) return;
+    const svg = el.querySelector("svg"), xh = svg.querySelector(".xh"), hd = svg.querySelector(".hd"), tt = el.querySelector(".tt");
+    let cur = -1, viaPointer = false;
+    const line = (text, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text; return d; };
+    const show = i => {
+      cur = i; const p = c.P[i], scale = svg.getBoundingClientRect().width / c.W;
+      xh.setAttribute("x1", p.X); xh.setAttribute("x2", p.X); xh.setAttribute("visibility", "visible");
+      hd.setAttribute("cx", p.X); hd.setAttribute("cy", p.Y); hd.setAttribute("visibility", "visible");
+      const head = document.createElement("div"), strong = document.createElement("strong");
+      strong.textContent = p.v; head.append(strong, document.createTextNode(fmtDay(p.date)));
+      tt.replaceChildren(head);
+      if (p.rows && p.rows.length > 1) p.rows.forEach(([n, v]) => tt.append(line(`${v} · ${n}`)));
+      if (has(p.note)) tt.append(line(p.note, "ttn"));
+      tt.hidden = false;
+      const half = tt.offsetWidth / 2, px = p.X * scale, py = p.Y * scale;
+      tt.style.left = Math.max(half, Math.min(el.clientWidth - half, px)) + "px";
+      tt.style.top = (py - tt.offsetHeight - 12 >= 0 ? py - tt.offsetHeight - 12 : py + 14) + "px";
+    };
+    const hide = () => { cur = -1; xh.setAttribute("visibility", "hidden"); hd.setAttribute("visibility", "hidden"); tt.hidden = true; };
+    const nearest = clientX => {
+      const r = svg.getBoundingClientRect(), xv = (clientX - r.left) * c.W / r.width;
+      let best = 0; c.P.forEach((p, i) => { if (Math.abs(p.X - xv) < Math.abs(c.P[best].X - xv)) best = i; });
+      return best;
+    };
+    el.addEventListener("pointerdown", e => { viaPointer = true; show(nearest(e.clientX)); });
+    el.addEventListener("pointermove", e => show(nearest(e.clientX)));
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
+    el.addEventListener("focus", () => { if (!viaPointer) show(c.P.length - 1); viaPointer = false; });
+    el.addEventListener("blur", hide);
+    el.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(Math.max(0, cur - 1)); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(Math.min(c.P.length - 1, cur + 1)); }
+      else if (e.key === "Escape") hide();
+    });
+  });
+}
+let resizeTimer = null;
+window.addEventListener("resize", () => { if (view.name !== "progress") return; clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+
+function logTable(list) {
+  const rows = [...list].sort((a, b) => b.date.localeCompare(a.date) || sitName(a.sit).localeCompare(sitName(b.sit)));
+  return `<table class="tbl"><thead><tr><th>Jour</th><th>Situation</th><th class="num">Intensité</th></tr></thead><tbody>${rows.map(l =>
+    `<tr><td>${fmtDay(l.date)}</td><td>${esc(sitName(l.sit))}${has(l.note) ? `<br><small class="muted">${esc(l.note)}</small>` : ""}</td><td class="num">${l.v}</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- Respiration : cohérence cardiaque ----------
+   Le son est fabriqué dans le navigateur (Web Audio), sans fichier ni connexion :
+   « vagues » = bruit filtré qui enfle à l'inspiration et reflue à l'expiration, plus une cloche douce ;
+   « cloche » = une cloche aiguë pour inspirer, grave pour expirer. Tout est programmé d'avance sur
+   l'horloge audio, pour rester calé même si l'écran se met en veille. */
+const B = { state: "idle", ctx: null, t0: 0, end: 0, inh: 5, exh: 5, raf: 0, phase: "", shown: "", wake: null,
+  clock0: 0, pausedTotal: 0, pauseStart: 0 };
+const fmtMS = s => `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
+
+/* Fond de nature : 5 photos, une par minute en 5 min, une toutes les 2 min en 10 min.
+   Photos de Wikimedia Commons (licences Creative Commons), redimensionnées et compressées pour l'appli. */
+const NATURE = [
+  { f: "images/nature-1.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
+  { f: "images/nature-2.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
+  { f: "images/nature-3.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
+  { f: "images/nature-4.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" },
+  { f: "images/nature-5.jpg", t: "", a: "", l: "", u: "", pos: "50% 50%" }
+];
+const SC = { idx: -1, cur: 0, tok: 0 };
+const $scenery = document.getElementById("scenery");
+function sceneOn(on) {
+  document.body.classList.toggle("scenic", on);
+  if (on) { $scenery.hidden = false; return; }
+  if ($scenery.hidden) return;
+  $scenery.hidden = true; SC.idx = -1; SC.tok++;
+  $scenery.querySelectorAll("img").forEach(i => { i.className = ""; i.onload = null; i.removeAttribute("src"); });
+}
+function sceneShow(i) {
+  if (i === SC.idx || $scenery.hidden) return;
+  SC.idx = i; const tok = ++SC.tok, n = NATURE[i];
+  const imgs = $scenery.querySelectorAll("img"), next = imgs[SC.cur ^ 1], prev = imgs[SC.cur];
+  next.onload = () => {
+    if (tok !== SC.tok) return;
+    next.style.objectPosition = n.pos;
+    next.classList.remove("zoom"); void next.offsetWidth;         // relance le lent zoom
+    next.classList.add("on", "zoom"); prev.classList.remove("on"); SC.cur ^= 1;
+    setTimeout(() => { if (!prev.classList.contains("on")) prev.classList.remove("zoom"); }, 3500);
+    if (NATURE[i + 1]) new Image().src = NATURE[i + 1].f;          // prépare la suivante
+  };
+  next.onerror = () => {};                                         // photo absente : le fond uni reste
+  next.src = n.f;
+}
+const bnow = () => B.ctx ? B.ctx.currentTime
+  : (performance.now() - B.clock0 - B.pausedTotal - (B.state === "pause" ? performance.now() - B.pauseStart : 0)) / 1000;
+
+function brownNoise(ctx) {
+  const len = Math.floor(ctx.sampleRate * 6), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  let last = 0, sum = 0, max = 0;
+  for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last; }
+  const drift = d[len - 1] - d[0];                       // boucle sans raccord audible
+  for (let i = 0; i < len; i++) { d[i] -= drift * i / len; sum += d[i]; }
+  const avg = sum / len;
+  for (let i = 0; i < len; i++) { d[i] -= avg; max = Math.max(max, Math.abs(d[i])); }
+  for (let i = 0; i < len; i++) d[i] /= max || 1;
+  return buf;
+}
+function bellBuffer(ctx, f) {
+  const sr = ctx.sampleRate, len = Math.floor(sr * 3.5), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+  const parts = [[1, 1, 1], [2, 0.4, 0.7], [3, 0.15, 0.5], [4.2, 0.08, 0.35]];   // rapport, amplitude, tenue
+  for (let i = 0; i < len; i++) {
+    const t = i / sr; let s = 0;
+    for (const [r, a, k] of parts) s += a * Math.sin(2 * Math.PI * f * r * t) * Math.exp(-t * 1.6 / k);
+    d[i] = s * Math.min(1, t / 0.01) * 0.5;
+  }
+  return buf;
+}
+function playBuf(ctx, buf, out, t) { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(out); s.start(t); }
+
+function scheduleAudio(ctx, sound, t0, n, inh, exh) {
+  const cyc = inh + exh, end = t0 + n * cyc, now = ctx.currentTime;
+  const master = ctx.createGain(); master.connect(ctx.destination);
+  master.gain.setValueAtTime(0, now);
+  master.gain.linearRampToValueAtTime(0.9, t0 + 1);
+  if (sound === "vagues") {
+    const src = ctx.createBufferSource(); src.buffer = brownNoise(ctx); src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 0.5;
+    const g = ctx.createGain();
+    src.connect(f).connect(g).connect(master);
+    f.frequency.setValueAtTime(300, now); g.gain.setValueAtTime(0.05, now);
+    for (let k = 0; k < n; k++) {
+      const ti = t0 + k * cyc, te = ti + inh;
+      g.gain.setTargetAtTime(0.5, ti, inh / 3); f.frequency.setTargetAtTime(1500, ti, inh / 3);
+      g.gain.setTargetAtTime(0.05, te, exh / 3); f.frequency.setTargetAtTime(300, te, exh / 3);
+    }
+    src.start(now); src.stop(end + 5);
+  }
+  if (sound !== "silence") {
+    const hi = bellBuffer(ctx, 523.25), lo = bellBuffer(ctx, 392);
+    const bells = ctx.createGain(); bells.gain.value = sound === "vagues" ? 0.16 : 0.35; bells.connect(master);
+    for (let k = 0; k < n; k++) { playBuf(ctx, hi, bells, t0 + k * cyc); playBuf(ctx, lo, bells, t0 + k * cyc + inh); }
+    const fin = ctx.createGain(); fin.gain.value = 0.35; fin.connect(master);
+    [0, 0.7, 1.4].forEach((dt, i) => playBuf(ctx, i < 2 ? hi : lo, fin, end + dt));
+  }
+  master.gain.setValueAtTime(0.9, end + 2);
+  master.gain.linearRampToValueAtTime(0, end + 5);
+}
+
+async function requestWake() {
+  try { if ("wakeLock" in navigator) B.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
+}
+function releaseWake() { try { if (B.wake) B.wake.release(); } catch (e) {} B.wake = null; }
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && B.state === "run" && (!B.wake || B.wake.released)) requestWake();
+});
+
+async function startBreath() {
+  const P = S.breathPrefs;
+  B.inh = P.rhythm === "46" ? 4 : 5; B.exh = P.rhythm === "46" ? 6 : 5;
+  const cyc = B.inh + B.exh, n = Math.round(P.dur / cyc);
+  let ctx = null;
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); } catch (e) {}
+  B.ctx = ctx; B.clock0 = performance.now(); B.pausedTotal = 0;
+  if (ctx && ctx.state === "suspended") { try { await ctx.resume(); } catch (e) {} }
+  B.t0 = bnow() + 3; B.end = B.t0 + n * cyc; B.phase = ""; B.shown = ""; B.state = "run";
+  $scenery.style.setProperty("--seg", `${n * cyc / NATURE.length + 3}s`);
+  if (ctx) scheduleAudio(ctx, P.sound, B.t0, n, B.inh, B.exh);
+  requestWake();
+  render(); window.scrollTo(0, 0);
+  cancelAnimationFrame(B.raf); B.raf = requestAnimationFrame(breathFrame);
+}
+
+function breathFrame() {
+  if (B.state !== "run" && B.state !== "pause") return;
+  const cyc = B.inh + B.exh, total = B.end - B.t0, el = bnow() - B.t0;
+  if (el >= total) { finishBreath(true); return; }
+  if (S.breathPrefs.img) sceneShow(Math.min(NATURE.length - 1, Math.floor(Math.max(0, el) / (total / NATURE.length))));
+  let scale = 0.45, label, secs;
+  if (el < 0) { label = "Prépare-toi"; secs = Math.ceil(-el); }
+  else {
+    const ph = el % cyc, inh = ph < B.inh, p = inh ? ph / B.inh : (ph - B.inh) / B.exh, e = (1 - Math.cos(Math.PI * p)) / 2;
+    scale = inh ? 0.45 + 0.55 * e : 1 - 0.55 * e;
+    label = inh ? "Inspire" : "Expire"; secs = Math.ceil(inh ? B.inh - ph : cyc - ph);
+  }
+  if (label !== B.phase) {
+    B.phase = label;
+    const l = document.getElementById("orbLabel"); if (l) l.textContent = label;
+    const h = document.getElementById("orbHint");          // mots à se dire intérieurement (chapitre 9)
+    if (h) h.textContent = label === "Inspire" ? "dans ta tête : « je res-pi-re… »" : label === "Expire" ? "dans ta tête : « cal-me… »" : "";
+    if (el >= 0 && B.state === "run" && S.breathPrefs.vib && navigator.vibrate) navigator.vibrate(label === "Inspire" ? 60 : [30, 90, 30]);
+  }
+  const key = `${secs}|${B.state}`;
+  if (key !== B.shown) {
+    B.shown = key;
+    const s = document.getElementById("orbSecs"); if (s) s.textContent = B.state === "pause" ? "en pause" : secs;
+    const tm = document.getElementById("bTime"); if (tm) tm.textContent = `${fmtMS(Math.max(0, total - Math.max(0, el)))} restantes`;
+  }
+  const orb = document.getElementById("orb"); if (orb) orb.style.transform = `scale(${scale.toFixed(3)})`;
+  const pr = document.getElementById("bProg"); if (pr) pr.style.width = (Math.max(0, el) / total * 100).toFixed(2) + "%";
+  B.raf = requestAnimationFrame(breathFrame);
+}
+
+function pauseBreath() {
+  if (B.state === "run") { B.state = "pause"; B.pauseStart = performance.now(); if (B.ctx) B.ctx.suspend().catch(() => {}); releaseWake(); }
+  else if (B.state === "pause") {
+    B.pausedTotal += performance.now() - B.pauseStart; B.state = "run";
+    if (B.ctx) B.ctx.resume().catch(() => {}); requestWake();
+  }
+  B.shown = ""; render();
+}
+
+function finishBreath(complete) {
+  cancelAnimationFrame(B.raf);
+  const el = Math.max(0, Math.min(bnow() - B.t0, B.end - B.t0));
+  if (el >= 30) { S.breaths.push({ t: Date.now(), sec: Math.round(el) }); save(); }
+  const c = B.ctx; B.ctx = null;
+  if (c) { if (complete) setTimeout(() => c.close().catch(() => {}), 6000); else c.close().catch(() => {}); }
+  releaseWake();
+  if (complete && S.breathPrefs.vib && navigator.vibrate) navigator.vibrate([80, 120, 80]);
+  B.lastSec = Math.round(el);
+  B.state = complete || el >= 60 ? "done" : "idle";
+  if (view.name === "breath") render();
+}
+
+const breathHelp = () => `<div class="help">
+  <p><b>Pourquoi ?</b> Quand on se sent menacé, la respiration s’accélère et remonte dans le haut de la poitrine. Respirer trop vite peut donner des vertiges, des palpitations ou une impression d’irréalité, qui renforcent encore le sentiment de danger. Ralentir la respiration aide le corps à redescendre.</p>
+  <p><b>Comment ?</b> Une main sur la poitrine, l’autre sur le ventre. Inspire par le nez en laissant le ventre se gonfler, sans forcer. Expire lentement. Relâche les épaules. Suis le cercle : il grandit quand tu inspires, il diminue quand tu expires.</p>
+  <p><b>Le rythme.</b> 5 secondes pour inspirer, 5 pour expirer : six respirations par minute. C’est le rythme de la « cohérence cardiaque », souvent pratiquée 5 minutes, jusqu’à trois fois par jour. Le rythme 4 s / 6 s allonge l’expiration, que certaines personnes trouvent plus apaisante.</p>
+  <p><b>Conseil du livre (chapitre 9).</b> Respirer lentement s’apprend : entraîne-toi d’abord au calme, au lit ou dans un fauteuil, avant de t’en servir dans les moments difficiles. Le but n’est pas de faire disparaître l’anxiété, mais de mieux la traverser : elle est désagréable, pas dangereuse. L’auteure propose de « faire l’algue dans la vague » plutôt que de se raidir.</p>
+  <p class="note">Si la tête te tourne, reprends une respiration normale quelques instants. La cohérence cardiaque elle-même n’est pas décrite dans le livre : elle applique un rythme fixe à la respiration lente et abdominale du chapitre 9.</p>
+</div>`;
+
+function renderBreath() {
+  const P = S.breathPrefs, guided = S.mode === "guide";
+  const rhythm = P.rhythm === "46" ? "inspire 4 s, expire 6 s" : "inspire 5 s, expire 5 s";
+  if (B.state === "run" || B.state === "pause") return `
+    <span class="kicker">Cohérence cardiaque · ${P.dur / 60} min · ${rhythm}</span>
+    <div class="breath-stage" aria-hidden="true"><div class="orb-ring"></div><div class="orb" id="orb"></div></div>
+    <div class="orb-text"><span id="orbLabel" aria-live="polite">${esc(B.phase || "Prépare-toi")}</span><small id="orbSecs"></small></div>
+    ${guided ? `<div class="muted" id="orbHint" style="text-align:center;min-height:24px;font-style:italic"></div>` : ""}
+    <div class="progress"><i id="bProg" style="width:0%"></i></div>
+    <div class="breath-time" id="bTime"></div>
+    <div class="navbar"><div class="navin">
+      <button class="btn" data-action="b-stop">Arrêter</button>
+      <button class="btn primary" data-action="b-pause">${B.state === "pause" ? "Reprendre" : "Pause"}</button>
+    </div></div>`;
+  if (B.state === "done") return `
+    <h2>Séance terminée</h2>
+    <p>${B.lastSec >= 60 ? `${Math.round(B.lastSec / 60)} minute${B.lastSec >= 90 ? "s" : ""} de respiration. ` : ""}Prends un instant pour remarquer ce que tu ressens maintenant, sans chercher à le changer.</p>
+    <button class="btn primary big" data-action="b-journal">Écrire dans mon journal<small>Noter comment je me sens</small></button>
+    <div class="row" style="margin-top:12px"><button class="btn" data-action="b-back">← Retour</button><button class="btn" data-action="b-again">Recommencer</button></div>`;
+  const week = S.breaths.filter(b => b.t > Date.now() - 7 * 864e5).length;
+  const open = ui.help === null ? guided : ui.help;
+  if (P.img) new Image().src = NATURE[0].f;          // la première photo est prête quand la séance démarre
+  const seg = (action, val, items) => `<div class="seg" role="group">${items.map(([v, l]) =>
+    `<button data-action="${action}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${l}</button>`).join("")}</div>`;
+  return `<h2>Respirer</h2>
+  <p class="short">Cohérence cardiaque : suis le cercle, il grandit quand tu inspires et diminue quand tu expires.</p>
+  <button class="btn primary big" data-action="b-start">Commencer<small>${P.dur / 60} minutes · ${rhythm}</small></button>
+  <div class="card">
+    <span class="opt" style="margin-top:0">Durée</span>${seg("b-dur", P.dur, [[300, "5 min"], [600, "10 min"]])}
+    <span class="opt">Rythme</span>${seg("b-rhythm", P.rhythm, [["55", "5 s / 5 s"], ["46", "4 s / 6 s"]])}
+    <span class="opt">Son</span>${seg("b-sound", P.sound, [["vagues", "Vagues"], ["cloche", "Cloche"], ["silence", "Silence"]])}
+    ${"vibrate" in navigator ? `<button class="toggle" data-action="b-vib" aria-pressed="${P.vib}">Vibrer à chaque changement<span class="switch" aria-hidden="true"></span></button>` : ""}
+    <button class="toggle" data-action="b-img" aria-pressed="${P.img}">Images de nature en fond<span class="switch" aria-hidden="true"></span></button>
+    ${P.img ? `<p class="muted" style="margin:2px 0 0">5 paysages : un par minute en 5 min, un toutes les 2 minutes en 10 min.</p>` : ""}
+  </div>
+  ${week ? `<p class="muted">${week} séance${week > 1 ? "s" : ""} ces 7 derniers jours.</p>` : ""}
+  ${open ? breathHelp() + `<button class="link" data-action="help">Masquer les explications</button>`
+         : `<button class="link" data-action="help">? Pourquoi et comment respirer</button>`}
+  ${NATURE.some(n => n.a) ? `<details class="lens"><summary>Crédits des photos</summary><ul class="credits">${NATURE.filter(n => n.a).map(n =>
+    `<li>${esc(n.t)} : ${esc(n.a)}, <a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.l)}</a></li>`).join("")}</ul>
+    <p class="credits">Photos de Wikimedia Commons, recadrées et compressées pour l’appli.</p></details>` : ""}
+  <div><button class="btn" data-action="b-back" style="margin-top:10px">← Retour</button></div>`;
+}
+
+/* ---------- Se détendre (chapitre 9 du livre) ---------- */
+const weekCount = list => list.filter(b => b.t > Date.now() - 7 * 864e5).length;
+
+function renderRelax() {
+  const guided = S.mode === "guide", nb = weekCount(S.breaths), nr = weekCount(S.relaxes);
+  const nIdeas = S.ideas.picked.length + S.ideas.custom.length;
+  return `<h2>Se détendre</h2>
+  <p class="short">Apaiser le corps, pour que les pensées s’emballent moins.</p>
+  ${guided ? `<p class="muted">Après un choc ou une longue période de stress, le corps reste souvent en alerte : muscles tendus, sommeil difficile, nerfs à fleur de peau. Le chapitre 9 du livre propose deux techniques pour l’aider à relâcher : la respiration lente et la relaxation musculaire. Elles s’apprennent : entraîne-toi d’abord au calme, régulièrement.</p>` : ""}
+  <button class="rcard" data-nav="breath"><b>Cohérence cardiaque</b><span>Respirer au rythme d’un cercle · 5 ou 10 min</span></button>
+  <button class="rcard" data-nav="pmr"><b>Relaxation musculaire</b><span>Contracter puis relâcher 7 groupes de muscles · 10 à 14 min, guidée à voix haute</span></button>
+  <button class="rcard" data-nav="ideas"><b>Mes façons de me détendre</b><span>${nIdeas ? `${nIdeas} idée${nIdeas > 1 ? "s" : ""} dans ma liste` : "Des idées d’activités pour trouver les miennes"}</span></button>
+  ${nb || nr ? `<p class="muted">Ces 7 derniers jours : ${[nb ? `${nb} séance${nb > 1 ? "s" : ""} de respiration` : "", nr ? `${nr} séance${nr > 1 ? "s" : ""} de relaxation` : ""].filter(Boolean).join(" et ")}.</p>` : ""}`;
+}
+
+/* Relaxation musculaire progressive : 7 groupes, contraction 5 à 7 s puis relâchement d'un coup, deux fois chacun */
+const PMR_GROUPS = [
+  { name: "Le bras dominant", lower: "ton bras dominant, celui de ta main d’écriture", how: "Plie le coude, serre le bras contre ton flanc et ferme fort le poing." },
+  { name: "L’autre bras", lower: "ton autre bras", how: "Plie le coude, serre le bras contre ton flanc et ferme fort le poing." },
+  { name: "Le visage", lower: "ton visage", how: "Lève les sourcils, plisse le nez, serre les dents et étire les coins de la bouche vers l’arrière." },
+  { name: "Le cou et la gorge", lower: "ton cou et ta gorge", how: "Rentre le menton vers la poitrine et, en même temps, tire la nuque vers le haut, comme si un fil la tirait en arrière." },
+  { name: "Le torse", lower: "ton torse : la poitrine, le dos et le ventre", how: "Inspire et retiens ton souffle, rapproche les omoplates et durcis le ventre.", release: "Relâche tout d’un coup, en soufflant." },
+  { name: "La jambe dominante", lower: "ta jambe dominante", how: "Lève la jambe, pointe les orteils et tourne le pied vers l’intérieur. Attention aux crampes." },
+  { name: "L’autre jambe", lower: "ton autre jambe", how: "Lève la jambe, pointe les orteils et tourne le pied vers l’intérieur. Attention aux crampes." }
+];
+function buildPMR(slow) {
+  const rel = slow ? 35 : 20, st = [];
+  st.push({ ph: "Installation", title: "Installe-toi", text: "Allonge-toi sur le dos, les bras le long du corps, les jambes allongées. Ferme les yeux si tu le souhaites.", dur: 10 });
+  st.push({ ph: "Respiration", title: "Respire", text: "Respire lentement, par le ventre. À chaque expiration, laisse partir un peu de tension.", dur: slow ? 60 : 40 });
+  PMR_GROUPS.forEach((g, k) => {
+    for (let r = 0; r < 2; r++) {
+      st.push({ ph: "Prépare", g: k, title: g.name, text: r ? `Encore une fois. ${g.how}` : `Porte ton attention sur ${g.lower}. Repère les tensions. ${g.how}`, dur: r ? 3 : 6 });
+      st.push({ ph: "Contracte", g: k, title: g.name, text: "Contracte, et tiens…", say: "Contracte, maintenant.", dur: 6, contract: true });
+      st.push({ ph: "Relâche", g: k, title: g.name,
+        text: (g.release || (r ? "Relâche." : "Relâche tout, d’un coup, comme une marionnette dont on coupe les fils.")) + (r ? " Savoure la détente qui s’installe." : " Remarque la différence."), dur: rel });
+    }
+  });
+  st.push({ ph: "Détente", title: "Savoure", text: "Reste ainsi quelques instants. Respire lentement. Relâche-toi encore un peu, si c’est possible.", dur: slow ? 120 : 90 });
+  st.push({ ph: "Réveil", title: "Reviens doucement", text: "Bouge doucement les pieds et les jambes, puis les mains et les bras, puis la tête. Ouvre les yeux quand tu le souhaites.", dur: 15 });
+  return st;
+}
+const pmrMinutes = slow => Math.round(buildPMR(slow).reduce((s, x) => s + x.dur, 0) / 60);
+
+/* Voix : lecture des consignes par la synthèse vocale du téléphone (française si disponible) */
+let frVoice = null;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  frVoice = vs.find(v => /^fr[-_]FR/i.test(v.lang) && v.localService) || vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+function say(text, onend) {
+  let done = false; const fin = () => { if (!done) { done = true; if (onend) onend(); } };
+  if (!("speechSynthesis" in window) || !S.relaxPrefs.voice || !text) { fin(); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "fr-FR"; if (frVoice) u.voice = frVoice; u.rate = 0.85; u.pitch = 0.95;
+    u.onend = fin; u.onerror = fin;
+    setTimeout(fin, Math.max(4000, text.length * 120));   // garde-fou si la fin de lecture n'est jamais signalée
+    speechSynthesis.speak(u);
+  } catch (e) { fin(); }
+}
+function hush() { try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} }
+
+const R = { state: "idle", steps: [], i: 0, tok: 0, timer: 0, tick: 0, stepStart: 0, timeDone: false, speechDone: false,
+  ctx: null, bells: null, wake: null, t0: 0, active: 0, lastSec: 0 };
+
+function pmrCue(kind) {
+  if (!S.relaxPrefs.sound || !R.ctx) return;
+  try {
+    if (!R.bells) R.bells = { hi: bellBuffer(R.ctx, 523.25), lo: bellBuffer(R.ctx, 392) };
+    const g = R.ctx.createGain(); g.gain.value = 0.3; g.connect(R.ctx.destination);
+    const t = R.ctx.currentTime + 0.02;
+    if (kind === "end") [0, 0.7, 1.4].forEach((d, i) => playBuf(R.ctx, i < 2 ? R.bells.hi : R.bells.lo, g, t + d));
+    else playBuf(R.ctx, kind === "hi" ? R.bells.hi : R.bells.lo, g, t);
+  } catch (e) {}
+}
+async function startPMR() {
+  R.steps = buildPMR(S.relaxPrefs.slow); R.i = 0; R.state = "run"; R.t0 = performance.now(); R.active = 0;
+  try { const AC = window.AudioContext || window.webkitAudioContext; R.ctx = AC ? new AC() : null; if (R.ctx && R.ctx.state === "suspended") await R.ctx.resume(); } catch (e) { R.ctx = null; }
+  try { if ("wakeLock" in navigator) R.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
+  render(); window.scrollTo(0, 0);
+  runStep();
+  clearInterval(R.tick); R.tick = setInterval(pmrTick, 250);
+}
+function runStep() {
+  const st = R.steps[R.i], tok = ++R.tok;
+  R.stepStart = performance.now(); R.timeDone = false; R.speechDone = false;
+  if (st.contract) pmrCue("hi"); else if (st.ph === "Relâche") pmrCue("lo");
+  if (st.contract && S.breathPrefs.vib && navigator.vibrate) navigator.vibrate(60);
+  say(st.say || st.text, () => { if (tok === R.tok) { R.speechDone = true; maybeNext(); } });
+  clearTimeout(R.timer);
+  R.timer = setTimeout(() => { if (tok === R.tok) { R.timeDone = true; maybeNext(); } }, st.dur * 1000);
+  paintPMR();
+}
+function maybeNext() {
+  if (R.state !== "run" || !R.timeDone || !R.speechDone) return;
+  R.active += R.steps[R.i].dur;
+  if (R.i >= R.steps.length - 1) { finishPMR(true); return; }
+  R.i++; runStep();
+}
+function pmrTick() {
+  if (R.state !== "run") return;
+  const st = R.steps[R.i], left = Math.max(0, st.dur - (performance.now() - R.stepStart) / 1000);
+  const c = document.getElementById("pCount"); if (c) c.textContent = st.contract || st.ph === "Relâche" ? Math.ceil(left) || "" : "";
+  const total = R.steps.reduce((s, x) => s + x.dur, 0), done = R.active + Math.min(st.dur, st.dur - left);
+  const p = document.getElementById("pProg"); if (p) p.style.width = (done / total * 100).toFixed(1) + "%";
+}
+function paintPMR() {
+  const st = R.steps[R.i]; if (!st) return;
+  const card = document.getElementById("pCard"); if (!card) return;
+  card.classList.toggle("contract", !!st.contract);
+  document.getElementById("pPhase").textContent = st.ph + (st.g != null ? ` · groupe ${st.g + 1} / 7` : "");
+  document.getElementById("pTitle").textContent = st.title;
+  document.getElementById("pText").textContent = st.text;
+  pmrTick();
+}
+function pausePMR() {
+  if (R.state === "run") { R.state = "pause"; R.tok++; clearTimeout(R.timer); hush(); }
+  else if (R.state === "pause") { R.state = "run"; runStep(); }     // on reprend l'étape en cours depuis son début
+  render(); paintPMR();
+}
+function finishPMR(complete) {
+  clearTimeout(R.timer); clearInterval(R.tick); R.tok++; hush();
+  const sec = Math.round((performance.now() - R.t0) / 1000);
+  if (sec >= 60) { S.relaxes.push({ t: Date.now(), sec }); save(); }
+  if (complete) pmrCue("end");
+  const c = R.ctx; R.ctx = null; R.bells = null;
+  if (c) setTimeout(() => c.close().catch(() => {}), complete ? 4000 : 0);
+  try { if (R.wake) R.wake.release(); } catch (e) {} R.wake = null;
+  R.lastSec = sec;
+  R.state = complete || sec >= 120 ? "done" : "idle";
+  if (view.name === "pmr") render();
+}
+
+function renderPMR() {
+  const P = S.relaxPrefs, guided = S.mode === "guide", canSpeak = "speechSynthesis" in window;
+  if (R.state === "run" || R.state === "pause") return `
+    <span class="kicker">Relaxation musculaire progressive</span>
+    <div class="progress"><i id="pProg" style="width:0%"></i></div>
+    <div class="pmr-card" id="pCard" aria-live="polite">
+      <div class="pmr-phase" id="pPhase"></div>
+      <h2 id="pTitle"></h2>
+      <p class="pmr-text" id="pText"></p>
+      <div class="pmr-count" id="pCount" aria-hidden="true"></div>
+    </div>
+    ${R.state === "pause" ? `<p class="muted" style="text-align:center">En pause. L’étape reprendra depuis son début.</p>` : ""}
+    <div class="navbar"><div class="navin">
+      <button class="btn" data-action="p-stop">Arrêter</button>
+      <button class="btn primary" data-action="p-pause">${R.state === "pause" ? "Reprendre" : "Pause"}</button>
+    </div></div>`;
+  if (R.state === "done") return `
+    <h2>Séance terminée</h2>
+    <p>Prends ton temps pour te relever. Remarque ce que ton corps ressent maintenant.</p>
+    <button class="btn primary big" data-action="b-journal">Écrire dans mon journal<small>Noter comment je me sens</small></button>
+    <div class="row" style="margin-top:12px"><button class="btn" data-action="b-back">← Retour</button><button class="btn" data-action="p-again">Recommencer</button></div>`;
+  const open = ui.help === null ? guided : ui.help;
+  const seg = (action, val, items) => `<div class="seg" role="group">${items.map(([v, l]) =>
+    `<button data-action="${action}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${l}</button>`).join("")}</div>`;
+  return `<h2>Relaxation musculaire</h2>
+  <p class="short">Contracter un groupe de muscles quelques secondes, puis tout relâcher d’un coup : le muscle se détend alors plus profondément que d’habitude. Sept groupes, deux fois chacun.</p>
+  <button class="btn primary big" data-action="p-start">Commencer<small>Environ ${pmrMinutes(P.slow)} minutes · ${P.voice && canSpeak ? "consignes lues à voix haute" : "consignes à l’écran"}</small></button>
+  <div class="card">
+    <span class="opt" style="margin-top:0">Rythme</span>${seg("p-slow", P.slow ? 1 : 0, [[0, `Normal · ${pmrMinutes(false)} min`], [1, `Lent · ${pmrMinutes(true)} min`]])}
+    ${canSpeak ? `<button class="toggle" data-action="p-voice" aria-pressed="${P.voice}">Lire les consignes à voix haute<span class="switch" aria-hidden="true"></span></button>` : ""}
+    <button class="toggle" data-action="p-sound" aria-pressed="${P.sound}">Cloche à chaque contraction et relâchement<span class="switch" aria-hidden="true"></span></button>
+    ${canSpeak && P.voice ? `<button class="link" data-action="p-test">Tester la voix</button>` : ""}
+  </div>
+  ${open ? `<div class="help">
+    <p><b>Avant la première fois</b>, entraîne-toi à chaque contraction, pour bien la connaître :</p>
+    <ol class="groups">${PMR_GROUPS.map(g => `<li><b>${g.name}</b> : ${g.how}</li>`).join("")}</ol>
+    <p><b>Pendant la séance.</b> Choisis un endroit calme où tu te sens en sécurité, à l’abri des interruptions (téléphone en silencieux). Allonge-toi sur le dos. Tiens chaque contraction 5 à 7 secondes, puis relâche tout d’un coup, pas lentement. Un groupe relâché reste relâché pendant que tu passes aux suivants.</p>
+    <p><b>Si c’est difficile de se laisser aller,</b> c’est normal : se détendre peut donner l’impression de baisser la garde. Va à ton rythme. Le corps réapprend peu à peu qu’il peut se relâcher sans danger.</p>
+    <p><b>Ce n’est pas une performance.</b> La relaxation s’apprend avec le temps. Le livre conseille de la pratiquer au moins cinq fois par semaine pendant trois semaines.</p>
+    <p class="note">Si une zone est blessée ou douloureuse, saute-la ou contracte-la tout doucement. En cas de crampe, relâche et étire.</p>
+    <button class="link" data-action="help">Masquer les explications</button></div>`
+    : `<button class="link" data-action="help">? Comment faire</button>`}
+  <div><button class="btn" data-action="b-back" style="margin-top:10px">← Retour</button></div>`;
+}
+
+/* D'autres façons de se détendre (p. 189), reformulées, à cocher pour composer sa propre liste */
+const IDEAS = [
+  ["Au calme", ["Prendre un bain chaud, avec une musique douce et une lumière tamisée", "Écouter ma musique préférée dans un fauteuil confortable", "Lire un livre ou feuilleter un magazine", "M’initier à la méditation", "M’accorder une pause, juste pour laisser passer le temps"]],
+  ["Dehors", ["Marcher dans un endroit où je me sens en sécurité", "Me promener au bord de l’eau", "Randonner en forêt", "Observer les oiseaux", "Faire une balade à vélo", "Aller pêcher ou faire du bateau"]],
+  ["En bougeant", ["Faire du sport ou une activité physique", "Suivre un cours de yoga ou de tai-chi"]],
+  ["Avec d’autres", ["Regarder une comédie avec des amis", "Cuisiner un bon plat avec quelqu’un"]],
+  ["Prendre soin de mon corps", ["Me faire masser", "M’offrir une journée au spa ou un bain flottant"]],
+  ["Créer", ["Jardiner, avoir les mains dans la terre", "Dessiner, peindre ou bricoler"]]
+];
+function renderIdeas() {
+  const guided = S.mode === "guide", mine = [...S.ideas.picked, ...S.ideas.custom];
+  return `<h2>Mes façons de me détendre</h2>
+  ${guided ? `<p class="muted">En plus des deux techniques, le livre propose des activités plus libres pour trouver tes propres façons de te détendre. Coche celles qui t’aident, ajoute les tiennes : tu auras ta liste sous la main dans les moments difficiles.</p>` : ""}
+  <div class="card"><b>Ma liste</b>
+    ${mine.length ? `<ul style="padding-left:20px;margin:8px 0">${S.ideas.picked.map(t => `<li>${esc(t)}</li>`).join("")}${S.ideas.custom.map((t, i) => `<li>${esc(t)} <button class="link" data-action="i-del" data-i="${i}" style="padding:0 4px" aria-label="Retirer ${esc(t)}">✕</button></li>`).join("")}</ul>`
+      : `<p class="muted" style="margin:6px 0">Vide pour l’instant : coche des idées ci-dessous ou ajoute les tiennes.</p>`}
+    <div class="addrow"><input type="text" id="ideaNew" placeholder="Ma propre idée…" maxlength="120" aria-label="Ajouter ma propre idée"><button class="btn" data-action="i-add">Ajouter</button></div>
+  </div>
+  ${IDEAS.map(([cat, items]) => `<span class="opt">${cat}</span><div class="idea-list">${items.map(t => {
+    const on = S.ideas.picked.includes(t);
+    return `<button class="check" data-action="i-pick" data-t="${esc(t)}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on ? "✓" : ""}</span>${t}</button>`;
+  }).join("")}</div>`).join("")}
+  <p class="muted" style="margin-top:16px">Le livre le précise : après un choc, ces activités suffisent rarement à elles seules, car le corps reste trop tendu. Elles complètent une pratique régulière de la respiration et de la relaxation.</p>
+  <button class="btn" data-action="b-back" style="margin-top:6px">← Retour</button>`;
+}
+
+/* ---------- Journal intime ---------- */
+const JEMOTIONS = [...EMOTIONS, "Calme", "Soulagement", "Joie", "Gratitude", "Fierté", "Espoir"];
+const PROMPTS = [
+  "Ce qui m’a pesé aujourd’hui :",
+  "Dans mon corps, je sens…",
+  "Je me sens… parce que…",
+  "Une pensée qui revient :",
+  "Ce dont j’aurais besoin :",
+  "Ce qui s’est bien passé, même petit :",
+  "Ce que je dirais à un ami qui vit la même chose :"
+];
+const fold = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae");
+
+function journalList() {
+  const q = fold(ui.jq || "").trim();
+  const list = S.journal.filter(j => !q || fold(j.text).includes(q) || j.emotions.some(m => fold(m.name).includes(q)));
+  if (!S.journal.length) return `<p class="empty">Ton journal est vide pour l’instant.</p>`;
+  if (!list.length) return `<p class="empty">Aucune page ne contient « ${esc(ui.jq)} ».</p>`;
+  return list.map(j => {
+    const lines = j.text.trim().split("\n").filter(has);
+    return `<button class="hist" data-action="j-open" data-id="${j.id}">
+      <div class="d">${fmtDate(j.created)}</div>
+      <div class="t">${lines.length ? esc(lines.slice(0, 3).join(" · ")) : "<i>Sans texte</i>"}</div>
+      ${j.emotions.length ? `<div class="e">${esc(j.emotions.map(m => `${m.name} ${m.v}`).join(", "))}</div>` : ""}
+    </button>`;
+  }).join("");
+}
+
+function renderJournal() {
+  const guided = S.mode === "guide";
+  return `<h2>Mon journal</h2>
+  ${guided ? `<p class="muted">Écrire aide à mettre des mots sur ce qui se passe en toi. Quelques repères du chapitre 7 du livre : remarque ce que ton corps ressent ; nomme l’émotion précisément et à la première personne (« je me sens en colère » plutôt que « c’est énervant ») ; laisse-la exister plutôt que de la fuir, car une émotion peut être très désagréable sans être dangereuse. Si une pensée revient souvent, passe-la à la grille.</p>` : ""}
+  <button class="btn primary big" data-action="j-new">Écrire une nouvelle page<small>${fmtDay(dkey(), { weekday: "long", day: "numeric", month: "long" })}</small></button>
+  ${S.journal.length > 3 ? `<input type="search" id="jSearch" placeholder="Rechercher dans mon journal…" value="${esc(ui.jq || "")}" aria-label="Rechercher dans mon journal">` : ""}
+  <div id="jlist">${journalList()}</div>
+  <p class="foot">Ton journal reste sur cet appareil, comme le reste. Pense à verrouiller ton téléphone.</p>
+  <button class="btn" data-nav="home">← Accueil</button>`;
+}
+
+function renderJEntry() {
+  const j = S.journal.find(x => x.id === view.id);
+  const names = [...JEMOTIONS, ...j.emotions.map(m => m.name).filter(n => !JEMOTIONS.includes(n))];
+  return `<span class="kicker">${fmtDate(j.created)}</span>
+  <textarea class="journal-ta" id="jText" data-jfield="text" placeholder="Écris ce qui te traverse, sans te censurer…" aria-label="Page du journal">${esc(j.text)}</textarea>
+  <div class="saved" id="jSaved" aria-live="polite"></div>
+  <span class="opt" style="margin-top:4px">Pistes d’écriture</span>
+  <div class="chips">${PROMPTS.map((p, i) => `<button class="chip" data-action="j-prompt" data-i="${i}">${p.replace(/[ :…]+$/, "")}</button>`).join("")}</div>
+  <details class="feel" ${j.emotions.length ? "open" : ""}><summary>Ce que je ressens (facultatif)</summary>
+    <div class="chips">${names.map(n => `<button class="chip" data-action="j-emo" data-name="${esc(n)}" aria-pressed="${j.emotions.some(m => m.name === n)}">${esc(n)}</button>`).join("")}</div>
+    ${j.emotions.map((m, k) => `<div class="slider"><div class="sl-head"><span>${esc(m.name)}</span><span class="val" id="jv-${k}">${m.v}</span></div>
+      <input type="range" min="0" max="100" step="5" value="${m.v}" data-jemo="${k}" aria-label="Intensité : ${esc(m.name)}"></div>`).join("")}
+  </details>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" data-action="j-grille">Démêler une pensée</button>
+    <button class="btn" data-action="j-copy">Copier</button>
+  </div>
+  <p class="muted" style="margin:6px 0 0">Astuce : sélectionne une phrase avant de toucher « Démêler une pensée » pour la reprendre dans la grille.</p>
+  <div class="row" style="margin-top:14px;justify-content:space-between">
+    <button class="btn primary" data-action="j-done">Terminé</button>
+    <button class="btn danger" data-action="j-del">Supprimer la page</button>
+  </div>`;
+}
+
+function journalText(j) {
+  return [fmtDate(j.created), j.emotions.length ? "Je ressens : " + j.emotions.map(m => `${m.name} ${m.v}`).join(", ") : "", "", j.text.trim()]
+    .filter((l, i) => i === 2 || l !== "").join("\n");
+}
+function newJournalPage(text = "") {
+  const j = { id: uid(), created: Date.now(), updated: Date.now(), text, emotions: [] };
+  S.journal.unshift(j); save();
+  ui.focusJ = true;
+  go({ name: "jentry", id: j.id });
+}
+let savedTimer = null;
+function markSaved() {
+  const el = document.getElementById("jSaved"); if (!el) return;
+  el.textContent = "Enregistré"; clearTimeout(savedTimer); savedTimer = setTimeout(() => { el.textContent = ""; }, 1500);
+}
+
+/* ---------- Mes émotions (chapitre 7 : « se laisser ressentir ») ----------
+   Quatre étapes : sentir, nommer, accepter, exprimer. Textes reformulés ; le vocabulaire des émotions
+   est une liste propre à l'appli, classée par famille (colère, tristesse, peur) et par intensité. */
+const FAMILIES = [
+  { id: "colere", name: "Colère", levels: [
+    ["de l’agacement", "de la contrariété", "de l’impatience", "de l’amertume"],
+    ["de la frustration", "de l’irritation", "de l’exaspération", "du ressentiment", "un sentiment d’injustice"],
+    ["de la colère", "de la révolte", "de l’indignation", "de la fureur", "de la rage"]] },
+  { id: "tristesse", name: "Tristesse", levels: [
+    ["de la mélancolie", "de la nostalgie", "de la déception", "de la lassitude"],
+    ["de la tristesse", "du chagrin", "de la solitude", "de la honte", "de la culpabilité", "un sentiment d’abandon"],
+    ["de l’abattement", "de l’accablement", "de la détresse", "du désespoir"]] },
+  { id: "peur", name: "Peur", levels: [
+    ["de l’inquiétude", "de l’appréhension", "de la méfiance", "un malaise"],
+    ["de l’anxiété", "de la nervosité", "du stress", "de l’impuissance", "un sentiment de vulnérabilité"],
+    ["de l’angoisse", "de la panique", "de l’effroi", "de la terreur"]] },
+  { id: "autre", name: "Autre", levels: [
+    ["du calme", "du soulagement", "de l’apaisement", "de la joie", "de l’espoir", "de la gratitude", "de la fierté",
+     "de la tendresse", "de l’ennui", "de la confusion", "de la fatigue", "un vide"]] }
+];
+const LEVELS = ["Léger", "Moyen", "Fort"];
+const WORD_LEVEL = new Map(FAMILIES.flatMap(f => f.levels.flatMap((ws, li) => ws.map(w => [w, f.id === "autre" ? -1 : li]))));
+const emoLabel = w => { const s = w.replace(/^(de la |de l’|du |des |un |une )/, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+const listFr = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
+function emoSentence(c) {
+  if (!c.emos.length) return "Je ressens…";
+  const known = c.emos.filter(w => WORD_LEVEL.has(w)), own = c.emos.filter(w => !WORD_LEVEL.has(w));
+  return (known.length ? `Je ressens ${listFr(known)}` : "Je ressens")
+    + (own.length ? `${known.length ? ", et aussi" : ""} : ${own.join(", ")}` : "") + ".";
+}
+const BODY_ZONES = ["Tête", "Mâchoire, visage", "Gorge", "Nuque, épaules", "Poitrine, cœur", "Ventre, estomac", "Dos", "Bras, mains", "Jambes", "Tout le corps"];
+const BODY_FEELS = ["Serrement, nœud", "Tension, crispation", "Lourdeur", "Oppression", "Une boule", "Chaleur", "Froid", "Tremblements",
+  "Agitation", "Cœur qui s’accélère", "Picotements", "Yeux qui piquent", "Nausée", "Fatigue", "Engourdissement, vide"];
+const ACCEPTS = [
+  "J’ai le droit de ressentir ça.",
+  "C’est une réaction humaine, pas une faiblesse.",
+  "C’est désagréable, mais pas dangereux. Ça finira par redescendre.",
+  "Cette émotion me dit que quelque chose compte pour moi.",
+  "Je peux me parler avec la même gentillesse qu’à une personne que j’aime."
+];
+const NEEDS = ["En parler à quelqu’un de confiance", "L’écrire dans mon journal", "Laisser sortir (pleurer, soupirer…)", "Bouger, marcher",
+  "Respirer lentement", "Me reposer", "Démêler la pensée qui va avec", "Rien de plus pour l’instant"];
+const BELIEFS = [
+  { s: "On s’écoute trop", b: "On s’écoute trop, de nos jours.",
+    r: "Être à l’écoute de ses émotions, ce n’est ni imposer ses états d’âme aux autres, ni leur demander de tout prendre en charge, ni décider uniquement sous le coup de l’émotion. C’est comprendre ses réactions et ses besoins pour mieux agir. Et ça, c’est sain." },
+  { s: "D’autres vivent pire", b: "Je n’ai pas le droit de me sentir comme ça : d’autres vivent bien pire.",
+    r: "La souffrance ne se compare pas. Ce que vivent d’autres personnes n’efface pas ce que tu as vécu, ni le fait que ça te touche. Sinon, personne n’aurait jamais le droit d’être triste. Ton émotion est légitime." },
+  { s: "Jouer la victime", b: "Montrer mes émotions, c’est avoir l’air d’une victime.",
+    r: "Pleurer une vraie blessure n’a rien à voir avec se complaire dans la plainte. Il ne s’agit pas de chercher la pitié, ni d’en faire une identité pour toujours, mais de comprendre ce que tu vis pour faire de meilleurs choix. C’est même une façon de prendre soin de toi de manière responsable." },
+  { s: "Un homme ne pleure pas", b: "Un homme, ça ne pleure pas et ça ne se montre pas vulnérable.",
+    r: "La vieille image du « roc » que rien n’atteint recule. Les hommes sont des êtres humains et vivent toute la palette des émotions. Voir quelqu’un pleurer touche la plupart des gens, et très peu y voient encore une faiblesse." },
+  { s: "Ça ne devrait pas m’affecter autant", b: "Je n’aurais jamais cru que ça m’affecterait autant. Je m’en veux.",
+    r: "Un événement traumatique peut bouleverser le sommeil, la concentration, l’humeur, les relations et la confiance en la vie. Personne n’est à l’abri. Te le reprocher n’aide pas à guérir ; reconnaître ce que ça t’a fait, et l’accepter, si. Regarde-toi avec la gentillesse que tu aurais pour quelqu’un que tu aimes." },
+  { s: "Je vais sombrer", b: "Si je regarde ma tristesse en face, je vais sombrer dans la dépression.",
+    r: "Nier la tristesse ne la fait pas diminuer. Reconnaître ce qui est là, ce n’est pas ressasser ni s’y complaire. Nommer sa tristesse, c’est déjà partir de quelque part pour aller mieux, avec indulgence." },
+  { s: "Je vais perdre le contrôle", b: "Si je parle de ma colère, je vais perdre le contrôle.",
+    r: "Parler de sa colère ne mène pas à la violence. Ressentir une émotion, la nommer et l’accepter, c’est très différent de la faire subir aux autres. Le premier est sain ; seul le second pose problème." },
+  { s: "Pas de colère contre l’agresseur", b: "Je n’arrive pas à ressentir de la colère contre la personne qui m’a fait du mal.",
+    r: "Certaines personnes refusent leur colère par peur de ressembler à leur agresseur. Pourtant, la colère, la révolte et même des idées de vengeance font souvent partie d’un cheminement normal après une agression. Les ressentir ne veut pas dire passer à l’acte : c’est justement ce qui te distingue de l’agresseur." },
+  { s: "Avoir peur, c’est être faible", b: "Avouer que j’ai eu peur, et que j’ai encore peur, c’est être faible.",
+    r: "Face à une menace pour sa vie ou son intégrité, la peur est normale. Aucun métier, aucun genre n’en protège. Ta peur était fondée. Et le courage, ce n’est pas de ne jamais avoir peur : c’est d’agir malgré elle." }
+];
+const beliefList = () => BELIEFS.map(x => `<details class="lens"><summary>« ${x.b} »</summary><p>${x.r}</p></details>`).join("");
+
+const EMO_LESSON = [
+  { title: "Quand les émotions débordent… ou se figent", html: `
+    <p>Après un choc, deux réactions opposées sont fréquentes, parfois en même temps :</p>
+    <div class="duo"><div><b>Tout déborde</b><br>Tristesse, colère, injustice, culpabilité, honte, peur… plusieurs émotions à la fois, parfois contradictoires.</div><div><b>Tout se fige</b><br>Une sorte d’engourdissement : plus grand-chose ne touche, même la tendresse pour les proches semble éteinte.</div></div>
+    <p>Ni l’une ni l’autre ne veut dire que quelque chose cloche chez toi. Ce sont des réactions humaines à un bouleversement.</p>
+    <p>Le chapitre 7 du livre propose de retrouver un rapport plus sain à ses émotions, en quatre étapes.</p>
+    <p class="ref">Source : chapitre 7, « Les émotions en prennent un coup : se laisser ressentir », de <i>Se relever d’un traumatisme</i> de Pascale Brillon (inventaire des émotions p. 103 de l’édition papier). Textes reformulés pour l’appli.</p>` },
+  { title: "Quatre étapes", html: `
+    <ol>
+      <li><b>Sentir</b> : écouter ce que ton corps ressent.</li>
+      <li><b>Nommer</b> : trouver l’émotion précise, et la dire au « je ».</li>
+      <li><b>Accepter</b> : te donner le droit de ressentir, sans te juger.</li>
+      <li><b>Exprimer</b> : partager ce que tu vis ou le laisser sortir, en te respectant et en respectant les autres.</li>
+    </ol>
+    <p>Le but n’est pas de ne plus rien ressentir, ni de te laisser emporter. C’est de mieux reconnaître ce qui se passe en toi, pour mieux en prendre soin.</p>` },
+  { title: "1. Sentir : écouter son corps", html: `
+    <p>Avant d’avoir un nom, une émotion se manifeste souvent dans le corps : une gorge serrée, un ventre noué, des mâchoires crispées, des yeux qui piquent, un cœur qui s’emballe.</p>
+    <p>Se reconnecter à ces sensations n’est pas toujours facile. Si tu as pris l’habitude de t’en couper, ou si elles sont trop douloureuses, ton esprit peut les éviter sans même que tu t’en rendes compte. Ça se réapprend.</p>
+    <p class="tip">Une émotion peut être très désagréable, mais elle n’est pas dangereuse. La repousser sans cesse ne la fait pas disparaître : elle continue d’agir en dessous, sans bruit.</p>
+    <p>Essaie plutôt de t’y intéresser, avec curiosité : laisse la sensation prendre sa place et observe-la. Elle te parle de quelque chose de réel.</p>` },
+  { title: "S’entraîner : faire le point trois fois par jour", html: `
+    <p>Le livre propose un exercice simple pour prendre l’habitude d’écouter ton corps :</p>
+    <ol>
+      <li>Choisis d’avance <b>trois moments</b> dans ta journée, par exemple au réveil, à midi et le soir.</li>
+      <li>À ces moments, note <b>ce que tu es en train de faire</b>.</li>
+      <li>Prends le temps de sentir : <b>où</b> sont les sensations dans ton corps, et <b>comment</b> se manifestent-elles ?</li>
+      <li>Évalue à quel point c’est <b>désagréable</b>, de 0 (pas du tout) à 10 (extrêmement).</li>
+    </ol>
+    <p>C’est ce que fait « Faire le point » dans l’appli, en y ajoutant les trois autres étapes.</p>` },
+  { title: "2. Nommer : le mot juste, au « je »", html: `
+    <p>Une fois la sensation repérée, cherche l’émotion qu’elle traduit. Pense d’abord aux grandes familles : <b>colère</b>, <b>tristesse</b> ou <b>peur</b> ? Puis à son intensité : légère, moyenne ou forte ?</p>
+    <p>Le mot précis compte : « agacement » et « rage » sont de la même famille, mais ne disent pas du tout la même chose.</p>
+    <p>Et dis-le à la première personne. Le « on », le « tu » ou le « ça » mettent l’émotion à distance :</p>
+    <div class="duo"><div><b>À distance</b><br>« C’est usant. »<br>« On n’a plus envie de rien. »</div><div><b>Au « je »</b><br>« Je ressens de la lassitude. »<br>« Je me sens triste le matin. »</div></div>
+    <p>Ces émotions sont les tiennes. Les nommer ainsi est plus précis, et plus proche de ce que tu vis.</p>` },
+  { title: "3. Accepter : les émotions servent à quelque chose", html: `
+    <p>Beaucoup de gens s’épuisent à se reprocher ce qu’ils ressentent. Ajouter du blâme à la douleur ne fait qu’augmenter la détresse, et isole davantage.</p>
+    <p>Les émotions ne sont pas des faiblesses inutiles. Elles :</p>
+    <ul>
+      <li>montrent ce qui compte pour nous, et nous préparent à agir ;</li>
+      <li>nous protègent face à ce qui semble dangereux ;</li>
+      <li>éclairent nos décisions ;</li>
+      <li>nous poussent vers ce qui nous fait du bien ;</li>
+      <li>nous renseignent sur nos besoins et sur la façon dont nous lisons la situation ;</li>
+      <li>montrent aux autres ce que nous vivons.</li>
+    </ul>
+    <p class="tip">Et si tu t’accordais la même indulgence qu’à une personne que tu aimes, qui traverserait la même chose ?</p>` },
+  { title: "Les idées qui bloquent", html: `
+    <p>Certaines croyances empêchent d’accueillir ses émotions. En reconnais-tu une ? Touche-la pour voir une autre façon de la regarder.</p>
+    ${beliefList()}` },
+  { title: "4. Exprimer, avec respect", html: `
+    <p>Une émotion peut s’exprimer de trois façons :</p>
+    <ul>
+      <li><b>Par le corps</b> : pleurer, soupirer, rougir…</li>
+      <li><b>Par les mots</b> : « je suis triste », « ça m’a fait de la peine ».</li>
+      <li><b>Par les actes</b> : écrire une lettre, aller marcher, s’isoler un moment… en choisissant des gestes qui ne font de mal ni à toi, ni aux autres.</li>
+    </ul>
+    <p>Pour en parler, commence par <b>« je »</b> plutôt que par <b>« tu »</b> :</p>
+    <div class="duo"><div><b>Reproche</b><br>« Tu ne penses qu’à toi. »</div><div><b>Message en « je »</b><br>« J’ai eu de la peine hier soir. J’aurais eu besoin de toi. »</div></div>
+    <p>Avoir le droit de ressentir ne veut pas dire tout exprimer n’importe où, n’importe quand, à n’importe qui. Choisis le moment, la personne et la manière. Partager avec des proches de confiance aide souvent à rompre l’isolement.</p>` },
+  { title: "À toi", html: `
+    <p>Pour t’entraîner, utilise <b>« Faire le point »</b> : cinq petites étapes, deux ou trois minutes, à refaire plusieurs fois par jour.</p>
+    <ol><li>Ce que je fais</li><li>Ce que sent mon corps</li><li>Ce que je ressens</li><li>Je me donne le droit</li><li>De quoi ai-je besoin ?</li></ol>
+    <p>Si une pensée douloureuse revient souvent, passe-la ensuite à la grille (« Démêler une pensée ») : c’est le chapitre suivant du livre.</p>
+    <p>Si ce travail remue trop de choses, fais une pause et parles-en à quelqu’un, ou à un professionnel.</p>` }
+];
+
+const STAGES = ["Sentir", "Nommer", "Accepter", "Exprimer"];
+const CK_STEPS = [
+  { stage: 0, title: "Ce que je fais", short: "Où es-tu, et que fais-tu en ce moment ?",
+    guide: "Le livre propose de faire le point à des moments choisis d’avance, trois fois par jour. Commence simplement par la situation : c’est le décor de ce que tu vas ressentir." },
+  { stage: 0, title: "Ce que sent mon corps", short: "Où ressens-tu quelque chose, et comment ?",
+    guide: "Prends deux ou trois respirations, puis parcours ton corps de la tête aux pieds. Les sensations sont souvent le premier signe d’une émotion. Observe-les avec curiosité, sans chercher à les changer. Si tu ne sens pas grand-chose, c’est fréquent après une période difficile : ça s’apprend avec l’entraînement." },
+  { stage: 1, title: "Ce que je ressens", short: "Quelle émotion se cache derrière ces sensations ?",
+    guide: "Commence par la famille : colère, tristesse ou peur ? Puis choisis le mot le plus juste, du plus léger au plus fort. Plusieurs émotions peuvent se mêler : c’est normal. Remarque la phrase en « je » qui se construit : ces émotions t’appartiennent." },
+  { stage: 2, title: "Je me donne le droit", short: "Choisis une phrase qui t’aide à accueillir ce que tu ressens.",
+    guide: "Inutile d’ajouter du reproche à la douleur : se blâmer de ressentir augmente la détresse. Parle-toi comme tu parlerais à une personne que tu aimes et qui vivrait la même chose." },
+  { stage: 3, title: "De quoi ai-je besoin ?", short: "Comment prendre soin de ce que tu ressens ?",
+    guide: "Une émotion peut s’exprimer par les larmes, par les mots ou par des gestes. L’important est de le faire dans le respect de toi et des autres : le bon moment, la bonne personne, la bonne manière. Pour en parler, commence par « je » plutôt que par « tu »." }
+];
+const blankCk = () => normCk({ id: uid(), at: Date.now() });
+const ckToday = () => S.checkins.filter(c => dkey(new Date(c.at)) === dkey()).length;
+const ckBody = c => [c.zones.join(", "), c.feels.join(", ").toLowerCase()].filter(Boolean).join(" : ");
+function ckMessage(c) {
+  const known = c.emos.filter(w => WORD_LEVEL.has(w)), own = c.emos.filter(w => !WORD_LEVEL.has(w)).map(w => w.toLowerCase());
+  const feel = listFr([...known, ...own]) || "…";
+  const when = c.msgWhen.trim().replace(/[\s.!…]+$/, "");
+  return `Je ressens ${feel}${when ? ` ${when}` : ""}.${has(c.msgNeed) ? ` ${c.msgNeed.trim()}` : ""}`;
+}
+function ckText(c) {
+  const L = [`Faire le point — ${fmtDate(c.at)}`];
+  if (has(c.doing)) L.push(`Je faisais : ${c.doing.trim()}`);
+  if (ckBody(c) || c.body != null) L.push(`Mon corps : ${ckBody(c) || "…"}${c.body != null ? ` (désagréable : ${c.body}/10)` : ""}`);
+  if (c.emos.length) L.push(emoSentence(c) + (has(c.about) ? ` (${c.about.trim()})` : ""));
+  const acc = [...c.accepts, ...(has(c.acceptOwn) ? [c.acceptOwn.trim()] : [])];
+  if (acc.length) L.push(`Je me dis : ${acc.join(" ")}`);
+  if (c.needs.length) L.push(`Ce dont j’ai besoin : ${c.needs.join(", ").toLowerCase()}`);
+  if (has(c.msgWhen) || has(c.msgNeed)) L.push(`Mon message : « ${ckMessage(c)} »`);
+  return L.join("\n");
+}
+
+function renderEmotions() {
+  const guided = S.mode === "guide", n = ckToday(), d = S.ckDraft;
+  const list = ui.ckAll ? S.checkins : S.checkins.slice(0, 8);
+  return `<h2>Mes émotions</h2>
+  <p class="short">Sentir, nommer, accepter, exprimer.</p>
+  ${guided ? `<p class="muted">Après un moment difficile, les émotions peuvent déborder ou au contraire se figer. Le chapitre 7 du livre propose de les écouter plutôt que de les fuir : elles sont parfois très désagréables, mais pas dangereuses, et elles disent quelque chose d’important.</p>` : ""}
+  ${d ? `<button class="card resume" data-action="ck-resume"><b>Reprendre mon point en cours</b><span>Étape ${d.step + 1} / ${CK_STEPS.length} · commencé ${fmtDate(d.at)}</span></button>
+    <button class="link" data-action="ck-discard" style="margin-bottom:6px">Supprimer le point en cours</button>` : ""}
+  <button class="btn primary big" data-action="ck-start">Faire le point<small>5 petites étapes · 2 à 3 minutes</small></button>
+  <div class="card"><b>Aujourd’hui</b><span class="dots" role="img" aria-label="${n} point${n > 1 ? "s" : ""} sur 3 aujourd’hui">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>
+    <p class="muted" style="margin:6px 0 0">${n >= 3 ? "Trois points aujourd’hui : bel entraînement." : "Le livre conseille de faire le point trois fois par jour, à des moments choisis d’avance : par exemple au réveil, à midi et le soir."}</p></div>
+  ${guided && !S.emoLessonDone ? `<div class="card"><b>Première fois ?</b><p class="muted" style="margin:4px 0 8px">Cinq minutes pour comprendre comment fonctionnent les émotions, et comment les accueillir.</p>
+    <button class="btn" data-nav="elesson">Comprendre mes émotions</button></div>` : ""}
+  <button class="rcard" data-nav="elesson"><b>Comprendre mes émotions</b><span>Le module en ${EMO_LESSON.length} pages${S.emoLessonDone ? " · lu ✓" : " · environ 5 minutes"}</span></button>
+  <button class="rcard" data-nav="beliefs"><b>Les idées qui bloquent</b><span>${BELIEFS.length} croyances qui empêchent d’accueillir ses émotions, et une autre façon de les voir</span></button>
+  <details class="lens"><summary>Trouver le mot juste</summary>${FAMILIES.filter(f => f.id !== "autre").map(f => `<p style="margin:10px 0 4px"><b>${f.name}</b></p>
+    <div class="words">${f.levels.map((ws, li) => `<div><span>${LEVELS[li]}</span>${ws.map(emoLabel).join(", ")}</div>`).join("")}</div>`).join("")}</details>
+  <h3 style="margin:22px 0 4px">Mes derniers points</h3>
+  ${list.length ? list.map(c => `<button class="hist" data-action="ck-open" data-id="${c.id}">
+      <div class="d">${fmtDate(c.at)}</div>
+      <div class="t">${c.emos.length ? esc(c.emos.map(emoLabel).join(", ")) : "<i>Émotion non nommée</i>"}</div>
+      ${ckBody(c) || c.body != null ? `<div class="e">${esc(ckBody(c))}${c.body != null ? `${ckBody(c) ? " · " : ""}désagréable : ${c.body}/10` : ""}</div>` : ""}
+    </button>`).join("")
+    + (!ui.ckAll && S.checkins.length > list.length ? `<button class="link" data-action="ck-all">Voir les ${S.checkins.length} points</button>` : "")
+    : `<p class="empty">Aucun point pour l’instant.</p>`}
+  <button class="btn" data-nav="home" style="margin-top:10px">← Accueil</button>`;
+}
+
+function renderELesson() {
+  const p = Math.max(0, Math.min(EMO_LESSON.length - 1, view.page || 0)), L = EMO_LESSON[p], last = p === EMO_LESSON.length - 1;
+  return `
+  <span class="kicker">Comprendre mes émotions · ${p + 1} / ${EMO_LESSON.length}</span>
+  <div class="progress"><i style="width:${(p + 1) / EMO_LESSON.length * 100}%"></i></div>
+  <h2>${L.title}</h2>
+  <div class="prose">${L.html}</div>
+  <div class="navbar"><div class="navin">
+    <button class="btn" data-action="el-prev">${p ? "← Précédent" : "← Quitter"}</button>
+    ${last ? `<button class="btn primary" data-action="el-done">Faire le point</button>`
+           : `<button class="btn primary" data-action="el-next">Suivant →</button>`}
+  </div></div>`;
+}
+
+function renderBeliefs() {
+  return `<h2>Les idées qui bloquent</h2>
+  <p class="short">Des croyances fréquentes qui empêchent d’accueillir ce qu’on ressent.</p>
+  ${S.mode === "guide" ? `<p class="muted">Touche une idée pour voir une autre façon de la regarder. Il ne s’agit pas de te convaincre de force, juste d’ouvrir une porte.</p>` : ""}
+  ${beliefList()}
+  <p class="foot">D’après le chapitre 7 de <i>Se relever d’un traumatisme</i> (Pascale Brillon), reformulé.</p>
+  <button class="btn" data-action="b-back">← Retour</button>`;
+}
+
+function renderCheckin() {
+  const c = S.ckDraft, i = Math.max(0, Math.min(CK_STEPS.length - 1, view.step || 0)), st = CK_STEPS[i], guided = S.mode === "guide";
+  c.step = i;
+  return `
+  <div class="wiz-meta"><span>Faire le point · étape ${i + 1} / ${CK_STEPS.length}</span></div>
+  <div class="stages" aria-hidden="true">${STAGES.map((s, k) => `<span class="${k === st.stage ? "on" : ""}">${s}</span>`).join("")}</div>
+  <h2>${st.title}</h2>
+  <p class="short">${st.short}</p>
+  ${guided ? `<p class="muted">${st.guide}</p>` : ""}
+  ${ckStepBody(i, c)}
+  <div class="navbar"><div class="navin">
+    <button class="btn" data-action="ck-prev">${i ? "← Retour" : "← Quitter"}</button>
+    <button class="btn primary" data-action="ck-next">${i === CK_STEPS.length - 1 ? "Enregistrer" : "Suivant →"}</button>
+  </div></div>`;
+}
+const ckChips = (action, items, sel, label) => `<div class="chips" role="group" aria-label="${esc(label)}">${items.map(v =>
+  `<button class="chip" data-action="${action}" data-v="${esc(v)}" aria-pressed="${sel.includes(v)}">${esc(v)}</button>`).join("")}</div>`;
+function ckStepBody(i, c) {
+  if (i === 0) return `<input type="text" data-ck="doing" value="${esc(c.doing)}" maxlength="300" placeholder="Par exemple : dans le bus, je rentre du travail" aria-label="Ce que je fais">
+    <p class="muted" style="margin:8px 0 0">${fmtDate(c.at)}</p>`;
+  if (i === 1) return `<label class="lbl">Où ?</label>${ckChips("ck-zone", BODY_ZONES, c.zones, "Où dans le corps")}
+    <label class="lbl">Comment ?</label>${ckChips("ck-feel", BODY_FEELS, c.feels, "Quelles sensations")}
+    <div class="slider"><div class="sl-head"><span>À quel point c’est désagréable ?</span><span class="val" id="ckBodyV">${c.body ?? "–"}</span></div>
+      <input type="range" min="0" max="10" step="1" value="${c.body ?? 5}" data-ckbody class="${c.body == null ? "untouched" : ""}" aria-label="À quel point c’est désagréable, de 0 à 10">
+      <div class="scale"><span>0 · pas du tout</span><span>10 · extrêmement</span></div></div>`;
+  if (i === 2) {
+    const fam = FAMILIES.find(f => f.id === ui.fam) || FAMILIES.find(f => f.levels.flat().some(w => c.emos.includes(w))) || FAMILIES[0];
+    const own = c.emos.filter(w => !WORD_LEVEL.has(w));
+    return `<div class="seg" role="group" aria-label="Famille d’émotions">${FAMILIES.map(f =>
+      `<button data-action="ck-fam" data-v="${f.id}" aria-pressed="${f === fam}">${f.name}</button>`).join("")}</div>
+    ${fam.levels.map((ws, li) => `${fam.levels.length > 1 ? `<span class="lvl">${LEVELS[li]}</span>` : `<span class="lvl">Autres émotions</span>`}
+      <div class="chips" role="group" aria-label="${fam.name} ${fam.levels.length > 1 ? LEVELS[li] : ""}">${ws.map(w =>
+        `<button class="chip" data-action="ck-emo" data-v="${esc(w)}" aria-pressed="${c.emos.includes(w)}">${esc(emoLabel(w))}</button>`).join("")}</div>`).join("")}
+    ${own.length ? `<span class="lvl">Mes mots</span><div class="chips">${own.map(w =>
+      `<button class="chip" data-action="ck-emo" data-v="${esc(w)}" aria-pressed="true">${esc(w)}</button>`).join("")}</div>` : ""}
+    <div class="addrow" style="margin-top:6px"><input type="text" id="ckEmoNew" placeholder="Un autre mot…" maxlength="40" aria-label="Ajouter un autre mot"><button class="btn" data-action="ck-emo-add">Ajouter</button></div>
+    <div class="pin" style="margin-top:12px"><span>Ma phrase</span><b>${esc(emoSentence(c))}</b></div>
+    <label class="lbl">Quand ? À propos de quoi ? <small class="muted">(facultatif)</small></label>
+    <input type="text" data-ck="about" value="${esc(c.about)}" maxlength="300" placeholder="Par exemple : quand je repense à ce rendez-vous" aria-label="Quand, à propos de quoi">`;
+  }
+  if (i === 3) {
+    const k = ui.belief;
+    return `<div class="idea-list">${ACCEPTS.map(a => {
+      const on = c.accepts.includes(a);
+      return `<button class="check" data-action="ck-acc" data-v="${esc(a)}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on ? "✓" : ""}</span>${esc(a)}</button>`;
+    }).join("")}</div>
+    <label class="lbl">Ma propre phrase <small class="muted">(facultatif)</small></label>
+    <input type="text" data-ck="acceptOwn" value="${esc(c.acceptOwn)}" maxlength="200" placeholder="Ce que j’ai besoin de me dire…" aria-label="Ma propre phrase">
+    <label class="lbl">Une idée t’empêche d’accueillir ce que tu ressens ?</label>
+    <div class="chips" role="group" aria-label="Idées qui bloquent">${BELIEFS.map((x, j) =>
+      `<button class="chip" data-action="ck-belief" data-i="${j}" aria-pressed="${k === j}">${esc(x.s)}</button>`).join("")}</div>
+    ${k != null && BELIEFS[k] ? `<div class="reframe"><b>« ${BELIEFS[k].b} »</b>${BELIEFS[k].r}</div>` : ""}`;
+  }
+  const open = has(c.msgWhen) || has(c.msgNeed);
+  return `${ckChips("ck-need", NEEDS, c.needs, "Ce dont j’ai besoin")}
+    <details class="feel" ${open ? "open" : ""}><summary>Préparer un message en « je » <small class="muted">(facultatif)</small></summary>
+      <p class="muted" style="margin:0 0 6px">Pour dire à quelqu’un ce que tu ressens, sans reproche.</p>
+      <label class="lbl" style="margin-top:6px">Quand…</label>
+      <input type="text" data-ck="msgWhen" value="${esc(c.msgWhen)}" maxlength="300" placeholder="quand tu annules au dernier moment" aria-label="Quand (les faits, sans reproche)">
+      <label class="lbl">Ce dont j’aurais besoin</label>
+      <input type="text" data-ck="msgNeed" value="${esc(c.msgNeed)}" maxlength="300" placeholder="J’aimerais qu’on en parle." aria-label="Ce dont j’aurais besoin">
+      <div class="msg" id="ckMsg">${esc(ckMessage(c))}</div>
+      <button class="btn" data-action="ck-copy-msg" style="margin-bottom:12px">Copier le message</button>
+    </details>`;
+}
+
+function renderCkEntry() {
+  const c = S.checkins.find(x => x.id === view.id);
+  const acc = [...c.accepts, ...(has(c.acceptOwn) ? [c.acceptOwn.trim()] : [])];
+  const sec = (title, body) => body ? `<div class="sec"><h3>${title}</h3>${body}</div>` : "";
+  return `<span class="kicker">${fmtDate(c.at)}</span>
+  <h2>Mon point</h2>
+  ${sec("Ce que je faisais", has(c.doing) ? `<p style="margin:0">${esc(c.doing)}</p>` : "")}
+  ${sec("Mon corps", ckBody(c) || c.body != null ? `<p style="margin:0">${esc(ckBody(c))}${c.body != null ? `${ckBody(c) ? "<br>" : ""}<span class="muted">Désagréable : ${c.body} / 10</span>` : ""}</p>` : "")}
+  ${sec("Ce que je ressens", c.emos.length ? `<p style="margin:0"><b>${esc(emoSentence(c))}</b>${has(c.about) ? `<br><span class="muted">${esc(c.about)}</span>` : ""}</p>` : "")}
+  ${sec("Je me dis", acc.length ? acc.map(a => `<p style="margin:0 0 4px">${esc(a)}</p>`).join("") : "")}
+  ${sec("Ce dont j’ai besoin", c.needs.length ? `<div>${c.needs.map(n => `<span class="pill">${esc(n)}</span>`).join("")}</div>` : "")}
+  ${has(c.msgWhen) || has(c.msgNeed) ? sec("Mon message", `<div class="msg">${esc(ckMessage(c))}</div>`) : ""}
+  <div class="row" style="margin-top:14px">
+    ${c.needs.includes("Respirer lentement") ? `<button class="btn primary" data-nav="breath">Respirer</button>` : ""}
+    <button class="btn" data-action="ck-journal" data-id="${c.id}">Écrire dans mon journal</button>
+    <button class="btn" data-action="ck-grille" data-id="${c.id}">Démêler une pensée</button>
+    <button class="btn" data-action="ck-copy" data-id="${c.id}">Copier</button>
+  </div>
+  <div class="row" style="margin-top:14px;justify-content:space-between">
+    <button class="btn" data-nav="emotions">← Mes émotions</button>
+    <button class="btn danger" data-action="ck-del" data-id="${c.id}">Supprimer</button>
+  </div>`;
+}
+
+/* ---------- Texte d'une grille (copie / partage) ---------- */
+function entryText(e) {
+  const L = [`Grille Sillage — ${fmtDate(e.created)}`, ""];
+  const add = (label, v) => { if (has(v)) L.push(`${label} : ${v.trim()}`); };
+  add("Situation suivie", sitName(e.sit));
+  add("1. Déclencheur", e.trigger);
+  add("2. Pensée automatique", e.thought);
+  if (e.emotions.length) L.push("3. Émotions : " + e.emotions.map(m => `${m.name} ${m.before}`).join(", "));
+  add("   Comportement", e.behavior);
+  L.push("4-5. Questionnement");
+  add("   Preuves pour", e.evidenceFor);
+  add("   Preuves contre", e.evidenceAgainst);
+  add("   Autre façon de voir", e.alternative);
+  add("   Probabilités", e.worst + (e.probability != null ? ` (≈ ${e.probability} %)` : ""));
+  add("   Pourrais-je y faire face ?", e.adapt);
+  if (e.distortions.length) L.push("6. Distorsions : " + e.distortions.map(id => DIST[id].name).join(", "));
+  add("7. Nouvelle pensée", e.newThought);
+  if (e.emotions.length) L.push("   Émotions après : " + e.emotions.map(m => `${m.name} ${m.before} → ${m.after ?? m.before}`).join(", "));
+  add("   Comportement", e.newBehavior);
+  return L.join("\n");
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (err) {
+    const x = document.createElement("textarea"); x.value = t; document.body.appendChild(x); x.select();
+    try { document.execCommand("copy"); } catch (e) {} x.remove();
+  }
+  toast("Texte copié");
+}
+
+/* ---------- Import / export ---------- */
+function exportData() {
+  const data = { app: "sillage", version: 1, exported: new Date().toISOString(), entries: S.entries, situations: S.situations, logs: S.logs, journal: S.journal, breaths: S.breaths, relaxes: S.relaxes, ideas: S.ideas, checkins: S.checkins };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `sillage-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function importFile(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      const list = Array.isArray(data) ? data : data && Array.isArray(data.entries) ? data.entries : null;
+      if (!list) throw new Error("format");
+      const ids = new Set(S.entries.map(e => e.id));
+      const fresh = list.filter(x => x && x.id != null && !ids.has(String(x.id))).map(normalize);
+      S.entries = [...S.entries, ...fresh].sort((a, b) => b.created - a.created);
+      const sids = new Set(S.situations.map(s => s.id));
+      const newSits = (Array.isArray(data.situations) ? data.situations : []).map(normSit).filter(s => s && !sids.has(s.id));
+      S.situations.push(...newSits);
+      const newLogs = (Array.isArray(data.logs) ? data.logs : []).map(normLog)
+        .filter(l => l && S.situations.some(s => s.id === l.sit) && !logOf(l.sit, l.date));
+      S.logs.push(...newLogs);
+      const jids = new Set(S.journal.map(j => j.id));
+      const newJ = (Array.isArray(data.journal) ? data.journal : []).map(normJ)
+        .filter(j => j && !jids.has(j.id) && (has(j.text) || j.emotions.length));
+      S.journal = [...S.journal, ...newJ].sort((a, b) => b.created - a.created);
+      const bts = new Set(S.breaths.map(x => x.t));
+      S.breaths.push(...(Array.isArray(data.breaths) ? data.breaths : [])
+        .filter(x => x && Number(x.t) > 0 && !bts.has(Number(x.t)))
+        .map(x => ({ t: Number(x.t), sec: Math.max(0, Math.round(Number(x.sec) || 0)) })));
+      const rts = new Set(S.relaxes.map(x => x.t));
+      S.relaxes.push(...(Array.isArray(data.relaxes) ? data.relaxes : [])
+        .filter(x => x && Number(x.t) > 0 && !rts.has(Number(x.t)))
+        .map(x => ({ t: Number(x.t), sec: Math.max(0, Math.round(Number(x.sec) || 0)) })));
+      if (data.ideas && typeof data.ideas === "object") {
+        for (const k of ["picked", "custom"]) (Array.isArray(data.ideas[k]) ? data.ideas[k] : [])
+          .filter(has).map(x => String(x).trim().slice(0, 120))
+          .forEach(x => { if (!S.ideas[k].includes(x)) S.ideas[k].push(x); });
+      }
+      const cids = new Set(S.checkins.map(c => c.id));
+      const newCk = (Array.isArray(data.checkins) ? data.checkins : []).map(normCk).filter(c => c && !cids.has(c.id));
+      newCk.forEach(c => delete c.step);
+      S.checkins = [...S.checkins, ...newCk].sort((a, b) => b.at - a.at);
+      save(); render();
+      const parts = [];
+      if (newCk.length) parts.push(`${newCk.length} point${newCk.length > 1 ? "s" : ""} sur mes émotions`);
+      if (newJ.length) parts.push(`${newJ.length} page${newJ.length > 1 ? "s" : ""} de journal`);
+      if (fresh.length) parts.push(`${fresh.length} grille${fresh.length > 1 ? "s" : ""}`);
+      if (newSits.length) parts.push(`${newSits.length} situation${newSits.length > 1 ? "s" : ""}`);
+      if (newLogs.length) parts.push(`${newLogs.length} jour${newLogs.length > 1 ? "s" : ""} de suivi`);
+      toast(parts.length ? `Importé : ${parts.join(", ")}` : "Rien de nouveau dans ce fichier");
+    } catch (e) { toast("Ce fichier n’est pas une sauvegarde valide"); }
+  };
+  r.readAsText(file);
+}
+
+/* ---------- Fenêtres (aide urgente, présentation) ---------- */
+function openSheet(html) {
+  history.pushState(Object.assign({}, view, { modal: true }), "");
+  $modal.innerHTML = html; $modal.hidden = false;
+  const c = $modal.querySelector("[data-close]"); if (c) c.focus();
+}
+function openAbout() {
+  openSheet(`<div class="sheet about" role="dialog" aria-modal="true" aria-label="À quoi sert Sillage, et ses limites">${ABOUT}
+    <button class="btn" data-close style="width:100%">Fermer</button></div>`);
+}
+function openSOS() {
+  openSheet(`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sosT">
+    <h2 id="sosT">Besoin d’aide maintenant</h2>
+    <p>Si tu te sens en danger, ou si tu as des idées suicidaires, appelle. Tu n’as pas à traverser ça sans aide.</p>
+    <a class="call" href="tel:3114"><b>3114</b><span>Prévention du suicide<br>Gratuit, 24 h/24, 7 j/7</span></a>
+    <a class="call" href="tel:15"><b>15</b><span>SAMU<br>Urgence médicale</span></a>
+    <a class="call" href="tel:112"><b>112</b><span>Numéro d’urgence européen</span></a>
+    <p class="muted">Quand l’émotion est trop forte pour réfléchir, la grille peut attendre. Parler à quelqu’un passe en premier.</p>
+    <button class="btn" data-breathe style="width:100%;margin-bottom:8px">Respirer 5 minutes</button>
+    <button class="btn" data-close style="width:100%">Fermer</button>
+  </div>`);
+}
+function hideModal() { $modal.hidden = true; $modal.innerHTML = ""; }
+function closeModal() { if (history.state && history.state.modal) history.back(); else hideModal(); }
+$modal.addEventListener("click", e => {
+  if (e.target.closest("[data-breathe]")) {        // remplace l'entrée « fenêtre » de l'historique par l'écran Respirer
+    hideModal(); S.breathPrefs.dur = 300; save();
+    view = { name: "breath" }; ui.help = null; history.replaceState(view, ""); render(); window.scrollTo(0, 0);
+    return;
+  }
+  if (e.target === $modal || e.target.closest("[data-close]")) closeModal();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$modal.hidden) closeModal(); });
+
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2200);
+}
+
+/* ---------- Événements ---------- */
+document.querySelector(".top").addEventListener("click", e => {
+  if (e.target.closest("[data-sos]")) openSOS();
+  else if (e.target.closest("[data-nav]") && view.name !== "home") go({ name: "home" });
+});
+
+function addCustomEmotion() {
+  const inp = document.getElementById("emoCustom"); if (!inp) return;
+  const name = inp.value.trim().slice(0, 40); if (!name) return;
+  const n = name.charAt(0).toUpperCase() + name.slice(1);
+  if (!S.draft.emotions.some(m => m.name.toLowerCase() === n.toLowerCase())) S.draft.emotions.push({ name: n, before: 50, after: null });
+  save(); render();
+}
+const toggleIn = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
+
+$app.addEventListener("click", e => {
+  const b = e.target.closest("[data-action],[data-nav]"); if (!b) return;
+  if (b.dataset.nav) { go({ name: b.dataset.nav, page: 0 }); return; }
+  const d = S.draft, id = b.dataset.id;
+  switch (b.dataset.action) {
+    case "start":
+      if (d && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) return;
+      S.draft = blank(); save(); go({ name: "grid", step: 0 }); break;
+    case "resume": go({ name: "grid", step: d.step || 0 }); break;
+    case "discard":
+      if (confirm("Supprimer la grille en cours ?")) { S.draft = null; save(); render(); } break;
+    case "next":
+      save();
+      if (view.step < STEPS.length - 1) go({ name: "grid", step: view.step + 1 }, "replace");
+      else go({ name: "summary" }, "replace");
+      break;
+    case "prev":
+      save();
+      if (view.step > 0) go({ name: "grid", step: view.step - 1 }, "replace"); else back();
+      break;
+    case "help": ui.help = !(ui.help === null ? S.mode === "guide" : ui.help); render(); break;
+    case "emo-toggle": {
+      const n = b.dataset.name, k = d.emotions.findIndex(m => m.name === n);
+      if (k >= 0) d.emotions.splice(k, 1); else d.emotions.push({ name: n, before: 50, after: null });
+      save(); render(); break;
+    }
+    case "emo-add": addCustomEmotion(); break;
+    case "dist-toggle": toggleIn(d.distortions, id); save(); render(); break;
+    case "crit-toggle": toggleIn(d.criteria, id); save(); render(); break;
+    case "edit": go({ name: "grid", step: STEPS.length - 1 }, "replace"); break;
+    case "finish": {
+      const entry = normalize(d); delete entry.step; entry.done = Date.now();
+      S.entries.unshift(entry); S.draft = null; save();
+      go({ name: "entry", id: entry.id }, "replace"); toast("Grille enregistrée"); break;
+    }
+    case "open": go({ name: "entry", id }); break;
+    case "copy": copyText(entryText(S.entries.find(x => x.id === id))); break;
+    case "share": {
+      const text = entryText(S.entries.find(x => x.id === id));
+      navigator.share({ title: "Ma grille", text }).catch(() => {}); break;
+    }
+    case "rework": {
+      const src = S.entries.find(x => x.id === id);
+      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer ?")) return;
+      S.draft = Object.assign(blank(), { thought: src.thought }); save();
+      go({ name: "grid", step: 0 }); break;
+    }
+    case "delete":
+      if (!confirm("Supprimer définitivement cette grille ?")) return;
+      S.entries = S.entries.filter(x => x.id !== id); save(); go({ name: "history" }, "replace"); toast("Grille supprimée"); break;
+    case "mode": S.mode = b.dataset.mode === "direct" ? "direct" : "guide"; save(); render(); break;
+    case "lesson-next": go({ name: "lesson", page: (view.page || 0) + 1 }, "replace"); break;
+    case "lesson-prev": if (view.page > 0) go({ name: "lesson", page: view.page - 1 }, "replace"); else back(); break;
+    case "lesson-done":
+      S.lessonDone = true;
+      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) { save(); go({ name: "grid", step: S.draft.step || 0 }, "replace"); return; }
+      S.draft = blank(); save(); go({ name: "grid", step: 0 }, "replace"); break;
+    case "export": exportData(); break;
+    case "import": document.getElementById("importFile").click(); break;
+    case "wipe":
+      if (!confirm("Effacer tes grilles, tes points sur tes émotions, ton suivi quotidien et ton journal ? C’est définitif.")) return;
+      S = Object.assign(defaults(), { mode: S.mode, lessonDone: S.lessonDone, emoLessonDone: S.emoLessonDone, range: S.range, breathPrefs: S.breathPrefs, relaxPrefs: S.relaxPrefs, introSeen: S.introSeen }); save(); render(); toast("Données effacées"); break;
+    /* Suivi quotidien */
+    case "grid-sit": d.sit = d.sit === id ? "" : id; save(); render(); break;
+    case "sit-add": addSituation(); break;
+    case "sit-archive": { const s = S.situations.find(x => x.id === id); if (s) { s.archived = !s.archived; save(); render(); } break; }
+    case "sit-delete": {
+      const s = S.situations.find(x => x.id === id); if (!s) return;
+      const n = S.logs.filter(l => l.sit === id).length;
+      if (!confirm(`Supprimer « ${s.name} »${n ? ` et ses ${n} jour${n > 1 ? "s" : ""} de suivi` : ""} ? C’est définitif.`)) return;
+      S.situations = S.situations.filter(x => x.id !== id); S.logs = S.logs.filter(l => l.sit !== id);
+      save(); render(); break;
+    }
+    case "sit-grille":
+      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) return;
+      S.draft = Object.assign(blank(), { sit: id }); save(); go({ name: "grid", step: 0 }); break;
+    case "day": {
+      const today = dkey(), cur = view.date && view.date <= today ? view.date : today;
+      const next = addDays(cur, Number(b.dataset.delta));
+      if (next <= today) go({ name: "today", date: next }, "replace");
+      break;
+    }
+    case "log-clear": S.logs = S.logs.filter(l => !(l.sit === id && l.date === b.dataset.date)); save(); render(); break;
+    case "range": S.range = [14, 30, 90].includes(Number(b.dataset.n)) ? Number(b.dataset.n) : 30; save(); render(); break;
+    case "intro-ok": S.introSeen = true; save(); render(); break;
+    case "about": openAbout(); break;
+    /* Respiration */
+    case "b-dur": S.breathPrefs.dur = Number(b.dataset.v) === 600 ? 600 : 300; save(); render(); break;
+    case "b-rhythm": S.breathPrefs.rhythm = b.dataset.v === "46" ? "46" : "55"; save(); render(); break;
+    case "b-sound": S.breathPrefs.sound = ["vagues", "cloche", "silence"].includes(b.dataset.v) ? b.dataset.v : "vagues"; save(); render(); break;
+    case "b-vib": S.breathPrefs.vib = !S.breathPrefs.vib; save(); render(); if (S.breathPrefs.vib && navigator.vibrate) navigator.vibrate(40); break;
+    case "b-img": S.breathPrefs.img = !S.breathPrefs.img; save(); render(); break;
+    /* Mes émotions : module et « Faire le point » */
+    case "el-next": go({ name: "elesson", page: (view.page || 0) + 1 }, "replace"); break;
+    case "el-prev": if (view.page > 0) go({ name: "elesson", page: view.page - 1 }, "replace"); else back(); break;
+    case "el-done":
+      S.emoLessonDone = true;
+      if (!S.ckDraft) { S.ckDraft = blankCk(); ui.fam = null; ui.belief = null; }
+      save(); go({ name: "checkin", step: S.ckDraft.step }, "replace"); break;
+    case "ck-go":
+      if (!S.ckDraft) { S.ckDraft = blankCk(); ui.fam = null; ui.belief = null; save(); }
+      go({ name: "checkin", step: S.ckDraft.step }); break;
+    case "ck-start":
+      if (S.ckDraft && !confirm("Un point est déjà en cours. Le remplacer par un nouveau ?")) return;
+      S.ckDraft = blankCk(); ui.fam = null; ui.belief = null; save(); go({ name: "checkin", step: 0 }); break;
+    case "ck-resume": go({ name: "checkin", step: S.ckDraft.step }); break;
+    case "ck-discard": if (confirm("Supprimer le point en cours ?")) { S.ckDraft = null; save(); render(); } break;
+    case "ck-prev": save(); if (view.step > 0) go({ name: "checkin", step: view.step - 1 }, "replace"); else back(); break;
+    case "ck-next": {
+      const c = S.ckDraft;
+      if (view.step < CK_STEPS.length - 1) { save(); go({ name: "checkin", step: view.step + 1 }, "replace"); break; }
+      const done = normCk(c); delete done.step;
+      S.checkins.unshift(done); S.ckDraft = null; save();
+      go({ name: "ckentry", id: done.id }, "replace"); toast("Point enregistré"); break;
+    }
+    case "ck-zone": toggleIn(S.ckDraft.zones, b.dataset.v); save(); render(); break;
+    case "ck-feel": toggleIn(S.ckDraft.feels, b.dataset.v); save(); render(); break;
+    case "ck-fam": ui.fam = b.dataset.v; render(); break;
+    case "ck-emo": toggleIn(S.ckDraft.emos, b.dataset.v); save(); render(); break;
+    case "ck-emo-add": addCkEmo(); break;
+    case "ck-acc": toggleIn(S.ckDraft.accepts, b.dataset.v); save(); render(); break;
+    case "ck-belief": { const j = Number(b.dataset.i); ui.belief = ui.belief === j ? null : j; render(); break; }
+    case "ck-need": toggleIn(S.ckDraft.needs, b.dataset.v); save(); render(); break;
+    case "ck-copy-msg": copyText(ckMessage(S.ckDraft)); break;
+    case "ck-all": ui.ckAll = true; render(); break;
+    case "ck-open": go({ name: "ckentry", id }); break;
+    case "ck-copy": { const c = S.checkins.find(x => x.id === id); if (c) copyText(ckText(c)); break; }
+    case "ck-journal": { const c = S.checkins.find(x => x.id === id); if (c) newJournalPage(ckText(c) + "\n\n"); break; }
+    case "ck-grille": {
+      const c = S.checkins.find(x => x.id === id); if (!c) return;
+      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) return;
+      const emotions = [];
+      c.emos.forEach(w => {
+        const name = (WORD_LEVEL.has(w) ? emoLabel(w) : w.charAt(0).toUpperCase() + w.slice(1)).slice(0, 40);
+        if (!emotions.some(m => m.name.toLowerCase() === name.toLowerCase()))
+          emotions.push({ name, before: [30, 55, 80][WORD_LEVEL.get(w)] ?? 50, after: null });
+      });
+      S.draft = Object.assign(blank(), { trigger: [c.doing, c.about].filter(has).map(s => s.trim()).join(" — "), emotions: emotions.slice(0, 8) });
+      save(); go({ name: "grid", step: 0 }); break;
+    }
+    case "ck-del":
+      if (!confirm("Supprimer définitivement ce point ?")) return;
+      S.checkins = S.checkins.filter(x => x.id !== id); save(); go({ name: "emotions" }, "replace"); toast("Point supprimé"); break;
+    case "b-start": startBreath(); break;
+    case "b-pause": pauseBreath(); break;
+    case "b-stop": finishBreath(false); break;
+    case "b-again": B.state = "idle"; render(); break;
+    case "b-back": back(); break;
+    case "b-journal": newJournalPage(view.name === "pmr" ? "Après la relaxation, je me sens… " : "Après la respiration, je me sens… "); break;
+    /* Relaxation musculaire */
+    case "p-start": startPMR(); break;
+    case "p-pause": pausePMR(); break;
+    case "p-stop": finishPMR(false); break;
+    case "p-again": R.state = "idle"; render(); break;
+    case "p-slow": S.relaxPrefs.slow = b.dataset.v === "1"; save(); render(); break;
+    case "p-voice": S.relaxPrefs.voice = !S.relaxPrefs.voice; save(); render(); break;
+    case "p-sound": S.relaxPrefs.sound = !S.relaxPrefs.sound; save(); render(); break;
+    case "p-test": say("Bonjour. Je lirai les consignes lentement, pour que tu puisses fermer les yeux."); break;
+    /* Idées de détente */
+    case "i-pick": toggleIn(S.ideas.picked, b.dataset.t); save(); render(); break;
+    case "i-add": addIdea(); break;
+    case "i-del": S.ideas.custom.splice(Number(b.dataset.i), 1); save(); render(); break;
+    /* Journal */
+    case "j-new": newJournalPage(); break;
+    case "j-open": go({ name: "jentry", id }); break;
+    case "j-done": save(); back(); break;
+    case "j-prompt": {
+      const j = S.journal.find(x => x.id === view.id); if (!j) return;
+      j.text = (has(j.text) ? j.text.replace(/\s+$/, "") + "\n\n" : "") + PROMPTS[Number(b.dataset.i)] + " ";
+      j.updated = Date.now(); save(); ui.focusJ = true; render(); break;
+    }
+    case "j-emo": {
+      const j = S.journal.find(x => x.id === view.id); if (!j) return;
+      const k = j.emotions.findIndex(m => m.name === b.dataset.name);
+      if (k >= 0) j.emotions.splice(k, 1); else j.emotions.push({ name: b.dataset.name, v: 50 });
+      save(); render(); break;
+    }
+    case "j-copy": { const j = S.journal.find(x => x.id === view.id); if (j) copyText(journalText(j)); break; }
+    case "j-grille": {
+      const ta = document.getElementById("jText");
+      const sel = ta ? ta.value.slice(ta.selectionStart, ta.selectionEnd).trim().slice(0, 500) : "";
+      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) return;
+      S.draft = Object.assign(blank(), { thought: sel }); save();
+      go({ name: "grid", step: 0 }); break;
+    }
+    case "j-del": {
+      const j = S.journal.find(x => x.id === view.id); if (!j) return;
+      if ((has(j.text) || j.emotions.length) && !confirm("Supprimer définitivement cette page du journal ?")) return;
+      S.journal = S.journal.filter(x => x.id !== j.id); save(); go({ name: "journal" }, "replace"); toast("Page supprimée"); break;
+    }
+  }
+});
+
+function addCkEmo() {
+  const inp = document.getElementById("ckEmoNew"); if (!inp || !S.ckDraft) return;
+  const w = inp.value.trim().slice(0, 40); if (!w) { inp.focus(); return; }
+  if (!S.ckDraft.emos.some(x => emoLabel(x).toLowerCase() === w.toLowerCase())) S.ckDraft.emos.push(w);
+  save(); render();
+}
+function addIdea() {
+  const inp = document.getElementById("ideaNew"); if (!inp) return;
+  const t = inp.value.trim().slice(0, 120); if (!t) { inp.focus(); return; }
+  if (![...S.ideas.custom, ...S.ideas.picked].some(x => x.toLowerCase() === t.toLowerCase())) S.ideas.custom.push(t);
+  save(); render();
+}
+document.getElementById("tabbar").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  if (view.name !== b.dataset.tab) go({ name: b.dataset.tab });
+});
+
+function addSituation() {
+  const inp = document.getElementById("sitNew"); if (!inp) return;
+  const name = inp.value.trim().slice(0, 60); if (!name) { inp.focus(); return; }
+  if (S.situations.some(s => s.name.toLowerCase() === name.toLowerCase())) { toast("Cette situation est déjà suivie"); return; }
+  S.situations.push({ id: uid(), name, created: Date.now(), archived: false });
+  save(); render();
+}
+
+$app.addEventListener("input", e => {
+  const t = e.target, d = S.draft;
+  if (t.tagName === "TEXTAREA") autosize(t);
+  if (t.dataset.log !== undefined) {               // intensité du jour pour une situation
+    const sit = t.dataset.log, date = t.dataset.date;
+    let l = logOf(sit, date);
+    if (!l) { l = { sit, date, v: 50, note: "", t: Date.now() }; S.logs.push(l); t.classList.remove("untouched"); }
+    l.v = Number(t.value); l.t = Date.now();
+    const o = document.getElementById("lv-" + sit); if (o) o.textContent = t.value;
+    saveSoon(); return;
+  }
+  if (t.dataset.lognote !== undefined) {
+    const l = logOf(t.dataset.lognote, t.dataset.date); if (l) { l.note = t.value.slice(0, 200); saveSoon(); }
+    return;
+  }
+  if (t.dataset.sitname !== undefined) {
+    const s = S.situations.find(x => x.id === t.dataset.sitname);
+    if (s && has(t.value)) { s.name = t.value.trim().slice(0, 60); saveSoon(); }
+    return;
+  }
+  if (t.dataset.jfield !== undefined) {           // page du journal : enregistrement au fil de la frappe
+    const j = S.journal.find(x => x.id === view.id);
+    if (j) { j.text = t.value; j.updated = Date.now(); saveSoon(); markSaved(); }
+    return;
+  }
+  if (t.dataset.jemo !== undefined) {
+    const j = S.journal.find(x => x.id === view.id), m = j && j.emotions[Number(t.dataset.jemo)];
+    if (m) { m.v = Number(t.value); const o = document.getElementById("jv-" + t.dataset.jemo); if (o) o.textContent = t.value; saveSoon(); }
+    return;
+  }
+  if (t.id === "jSearch") { ui.jq = t.value; const l = document.getElementById("jlist"); if (l) l.innerHTML = journalList(); return; }
+  if (t.dataset.ck !== undefined) {               // « Faire le point » : champs texte
+    const k = t.dataset.ck, c = S.ckDraft;
+    if (!c || !["doing", "about", "acceptOwn", "msgWhen", "msgNeed"].includes(k)) return;
+    c[k] = t.value; saveSoon();
+    if (k === "msgWhen" || k === "msgNeed") { const o = document.getElementById("ckMsg"); if (o) o.textContent = ckMessage(c); }
+    return;
+  }
+  if (t.dataset.ckbody !== undefined) {
+    if (!S.ckDraft) return;
+    S.ckDraft.body = Number(t.value); t.classList.remove("untouched");
+    const o = document.getElementById("ckBodyV"); if (o) o.textContent = t.value;
+    saveSoon(); return;
+  }
+  if (!d) return;
+  if (t.dataset.field) {
+    if (t.type === "range") {
+      d[t.dataset.field] = Number(t.value);
+      t.classList.remove("untouched");
+      const o = document.getElementById("probval"); if (o) o.textContent = t.value + " %";
+    } else d[t.dataset.field] = t.value;
+    saveSoon(); return;
+  }
+  if (t.dataset.emo !== undefined) {
+    const m = d.emotions[Number(t.dataset.emo)]; if (!m) return;
+    m[t.dataset.phase] = Number(t.value);
+    const o = document.getElementById(`emv-${t.dataset.phase}-${t.dataset.emo}`); if (o) o.textContent = t.value;
+    saveSoon();
+  }
+});
+$app.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "emoCustom") { e.preventDefault(); addCustomEmotion(); }
+  else if (e.target.id === "sitNew") { e.preventDefault(); addSituation(); }
+  else if (e.target.id === "ideaNew") { e.preventDefault(); addIdea(); }
+  else if (e.target.id === "ckEmoNew") { e.preventDefault(); addCkEmo(); }
+});
+$app.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "importFile") { importFile(t.files[0]); t.value = ""; }
+  /* Premier réglage d'une situation ce jour-là : on réaffiche la carte pour faire apparaître la note */
+  else if (t.dataset.log !== undefined && !t.closest(".sitcard").querySelector("[data-lognote]")) { save(); render(); }
+  /* Étape 2 : affiche ou retire la suggestion de respirer quand une émotion passe le seuil de 80 */
+  else if (t.dataset.emo !== undefined && t.dataset.phase === "before" && S.draft) {
+    if (S.draft.emotions.some(m => m.before >= 80) !== !!document.querySelector(".tipcard")) { save(); render(); }
+  }
+});
+
+render();
+
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
