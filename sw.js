@@ -2,7 +2,7 @@
    Changer VERSION à chaque publication pour forcer le renouvellement du cache,
    et APP_VERSION dans index.html avec la même valeur (sans « sillage- ») : le bouton « Mise à jour » les compare.
    Aucune requête vers l'extérieur : tout est servi depuis le même site. */
-const VERSION = "sillage-2026-12-05f";
+const VERSION = "sillage-2026-12-05g";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./icons/badge-96.png"];
 /* Photos de la cohérence cardiaque : mises en cache une à une, sans bloquer l'installation si l'une manque */

@@ -364,7 +364,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const has = s => typeof s === "string" && s.trim() !== "";
 const APP_URL = "https://julio-ctrl-v.github.io/Sillage/";
 /* Version de cette page : la même que VERSION dans sw.js (« sillage-… »). Changer les deux à chaque publication. */
-const APP_VERSION = "2026-12-05f";
+const APP_VERSION = "2026-12-05g";
 let installPrompt = null;           // proposition d'installation gardée pour le bouton « Installer »
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 
@@ -2328,11 +2328,13 @@ function remindSummary() {
   const r = S.remind, n = r.times.length * r.days.length, nx = nextSlot();
   return `${n} rappel${n > 1 ? "s" : ""} par semaine${nx ? ` · prochain : ${fmtNext(nx)}` : ""}`;
 }
+/* État des notifications, affiché en clair dans les réglages (et rappelé après un essai) */
+const ALLOW_HOW = "Pour les autoriser : appui long sur l’icône Sillage → « Infos sur l’appli » → Notifications → activer. Si tu utilises Sillage dans Chrome sans l’avoir installée : touche l’icône à gauche de l’adresse → Autorisations → Notifications.";
 function permNote() {
-  if (!("Notification" in window)) return `<p class="warn">Ce navigateur ne peut pas afficher de notifications. Sur iPhone, installe d’abord Sillage sur l’écran d’accueil (iOS 16.4 ou plus récent). En attendant, l’accueil te signale l’heure du petit point quand tu ouvres l’appli.</p>`;
-  if (Notification.permission === "denied") return `<p class="warn">Les notifications sont bloquées pour Sillage. Pour les autoriser : appui long sur l’icône Sillage → « Infos sur l’appli » → Notifications. Dans Chrome : touche l’icône à gauche de l’adresse → Autorisations.</p>`;
-  if (Notification.permission === "default") return `<p class="muted" style="margin:6px 0 0">Ton téléphone va te demander l’autorisation d’afficher des notifications : accepte-la.</p>`;
-  return "";
+  if (!("Notification" in window)) return `<p class="warn"><b>Notifications indisponibles ici.</b> Ça arrive quand Sillage est ouverte dans l’aperçu d’une messagerie ou dans un navigateur intégré à une autre appli. Ouvre-la depuis son icône sur l’écran d’accueil, ou dans Chrome. (Sur iPhone : installe d’abord Sillage sur l’écran d’accueil.)</p>`;
+  if (Notification.permission === "denied") return `<p class="warn"><b>Notifications bloquées pour Sillage.</b> ${ALLOW_HOW}</p>`;
+  if (Notification.permission === "default") return `<p class="warn"><b>Notifications pas encore autorisées.</b> Touche « M’envoyer un essai » et choisis « Autoriser » quand le téléphone le demande. Si rien ne s’affiche : ${ALLOW_HOW.replace(/^Pour les autoriser : /, "")}</p>`;
+  return `<p class="muted" style="margin:6px 0 0">Notifications autorisées ✓</p>`;
 }
 function remindCard() {
   const r = S.remind; r.times.sort();
@@ -2786,7 +2788,8 @@ $app.addEventListener("click", e => {
       askNotif().then(async p => {
         render();
         if (p === "granted") toast(await notifyPoint(true) ? "Essai envoyé : regarde tes notifications" : "La notification n’a pas pu s’afficher");
-        else toast(p === "denied" ? "Notifications bloquées : lis l’explication au-dessus" : "Ce navigateur ne gère pas les notifications");
+        else toast(p === "denied" ? "Notifications bloquées : lis l’explication en rouge"
+          : p === "default" ? "Autorisation pas encore donnée : lis l’explication en rouge" : "Notifications indisponibles ici : lis l’explication en rouge");
       });
       break;
     case "r-agenda": openAgenda(); break;
