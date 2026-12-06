@@ -41,7 +41,7 @@ h2{font-size:24px;margin:6px 0 4px}
   padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{background:none;border:0;padding:4px 0;font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
 .brand svg{width:26px;height:26px}
-.sos{background:none;border:1.5px solid var(--sos);color:var(--sos);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.sos{background:none;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500}
 
 main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
 body.has-nav main{padding-bottom:120px}
@@ -56,9 +56,6 @@ body.has-nav main{padding-bottom:120px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 
 /* Accueil */
-.hero{margin:8px 0 18px}
-.hero h1{font-size:30px;margin:0 0 6px}
-.hero p{margin:0;color:var(--ink2)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .resume{display:block;width:100%;text-align:left;border-left:4px solid var(--accent)}
 .resume b{display:block}
@@ -83,7 +80,7 @@ body.has-nav main{padding-bottom:120px}
 .pin{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px;white-space:pre-wrap}
 .pin span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
 label.lbl{display:block;font-weight:600;margin:14px 0 6px}
-textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit}
+textarea,input[type=text],input[type=url]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit}
 textarea{min-height:96px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--accent);height:32px}
 input[type=range].untouched{opacity:.55}
@@ -168,9 +165,6 @@ details.lens p{margin:0 0 10px}
 .empty{color:var(--ink2);text-align:center;padding:28px 10px}
 
 /* Suivi quotidien et évolution */
-.today-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.today-card span{display:block}
-.today-card .btn{flex:none}
 .daynav{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
 .daynav div{flex:1;text-align:center}
 .daynav div span{display:block;font-size:14px;color:var(--ink2)}
@@ -202,6 +196,7 @@ details.lens p{margin:0 0 10px}
 
 /* Accès rapides */
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.quick.solo{grid-template-columns:1fr;margin-top:4px}
 .qtile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:88px}
 .qtile b{display:block;font-size:18px}
 .qtile span{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
@@ -242,12 +237,10 @@ body.has-tabs main{padding-bottom:100px}
 .rcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
 .rcard b{display:block;font-size:18px}
 .rcard span{display:block;color:var(--ink2);font-size:15px;margin-top:2px}
-.pmr-card{border-radius:18px;padding:22px 20px;margin:10px 0 14px;background:var(--accent-soft);transition:background .4s,color .4s;min-height:260px}
-.pmr-card.contract{background:var(--accent);color:var(--accent-ink)}
-.pmr-phase{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
-.pmr-card h2{margin:6px 0 8px;font-size:26px}
-.pmr-text{font-size:19px;line-height:1.5;margin:0}
-.pmr-count{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:12px;min-height:56px}
+a.rcard,a.btn{color:inherit;text-decoration:none}
+.vrow{display:flex;align-items:center;gap:6px}
+.vrow .rcard{flex:1;margin:6px 0}
+.vrow .link{flex:none;padding:8px 4px;font-size:15px;color:var(--ink2)}
 .groups{padding-left:22px;margin:6px 0}
 .groups li{margin:6px 0}
 .idea-list{display:flex;flex-direction:column;gap:8px}
@@ -264,7 +257,7 @@ body.paused .scenery img{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.scenery img{transition:none}.scenery img.zoom{animation:none}}
 body.scenic{background:#173a35}
 body.scenic .top{background:rgba(8,18,16,.32);border-color:transparent;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-body.scenic .sos{background:rgba(255,255,255,.94);border-color:#fff;color:#a8361f}
+body.scenic .sos{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.45);color:#fff}
 body.scenic main{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 body.scenic .kicker,body.scenic .muted,body.scenic .orb-text small,body.scenic .breath-time{color:rgba(255,255,255,.88)}
 body.scenic .progress{background:rgba(255,255,255,.28)}
@@ -316,6 +309,26 @@ input[type=time]{border:1px solid var(--line);background:var(--card);color:var(-
 .update-card span{display:block}
 .update-card .btn{flex:none}
 .tbl .del{padding:0 4px;font-size:18px;line-height:1}
+/* Première fois, bouton « ? » et guide */
+.firsttime{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0 10px;margin:0 0 10px;color:var(--ink2);font-size:15px}
+.firsttime b{color:var(--accent);font-weight:600}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.info-b{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:700;font-size:15px;line-height:1;padding:0;position:relative}
+.info-b::after{content:"";position:absolute;inset:-8px}
+.info-b[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.info-b.demo{width:22px;height:22px;font-size:13px;vertical-align:1px}
+.wiz-meta .info-b{margin-top:-4px}
+.infobox{background:var(--surface);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0 12px;font-size:15px}
+.ginfo{display:flex;gap:12px;align-items:flex-start}
+.ginfo p{margin:2px 0 0;font-size:15px;color:var(--ink2)}
+.ginfo .link{padding:6px 0 0}
+/* Dictée */
+.mic{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin:4px 0 0 auto;background:none;border:0;color:var(--accent);font-weight:600;font-size:14px;padding:6px 2px;min-height:36px}
+.mic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mic.on{color:var(--sos)}
+.mic.on svg{animation:micpulse 1.2s ease-in-out infinite}
+@keyframes micpulse{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.mic.on svg{animation:none}}
 /* Icônes de catégorie */
 .qi{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--tc) 14%,transparent);flex:none;font-style:normal}
 .qi svg{width:21px;height:21px;fill:none;stroke:var(--tc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -323,7 +336,6 @@ input[type=time]{border:1px solid var(--line);background:var(--card);color:var(-
 .qtile.wide{display:flex;align-items:center;gap:12px}
 .qtile.wide .qi{margin:0}
 .qtile .qt{margin:0;color:inherit;font-size:inherit}
-.today-card .qi{margin-right:-2px}
 /* Familles d'émotions et lexique */
 .fams{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
 .fam{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 2px;font-size:14px;font-weight:600;color:var(--ink2);min-width:0}
@@ -395,7 +407,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const has = s => typeof s === "string" && s.trim() !== "";
 const APP_URL = "https://julio-ctrl-v.github.io/Sillage/";
 /* Version de cette page : la même que VERSION dans sw.js (« sillage-… »). Changer les deux à chaque publication. */
-const APP_VERSION = "2026-12-05h";
+const APP_VERSION = "2026-12-06a";
 let installPrompt = null;           // proposition d'installation gardée pour le bouton « Installer »
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 
@@ -593,11 +605,11 @@ const LESSON = [
 /* ---------- État ---------- */
 const defaults = () => ({ mode: "guide", entries: [], draft: null, lessonDone: false, situations: [], logs: [], range: 30,
   journal: [], breaths: [], breathPrefs: { dur: 300, rhythm: "55", sound: "vagues", vib: true, img: true },
-  relaxes: [], relaxPrefs: { slow: false, voice: true, sound: true }, ideas: { picked: [], custom: [] },
-  checkins: [], ckDraft: null, emoLessonDone: false, moods: [], remind: defaultRemind() });
-/* Rappels du petit point : heures (HH:MM, triées), jours (0 = dimanche … 6 = samedi), son.
+  relaxes: [], videos: [], ideas: { picked: [], custom: [] },
+  checkins: [], ckDraft: null, emoLessonDone: false, moods: [], remind: defaultRemind(), guideSeen: false, dictOk: false });
+/* Rappels du petit point : heures (HH:MM, triées), jours (0 = dimanche … 6 = samedi), son, vibration.
    lastSlot = dernier rappel déjà signalé ; skipAt = dernier « Passer » (le rappel en cours est alors considéré comme vu). */
-function defaultRemind() { return { on: false, times: ["09:00", "13:00", "20:00"], days: [1, 2, 3, 4, 5, 6, 0], sound: true, lastSlot: 0, skipAt: 0 }; }
+function defaultRemind() { return { on: false, times: ["09:00", "13:00", "20:00"], days: [1, 2, 3, 4, 5, 6, 0], sound: true, vib: true, lastSlot: 0, skipAt: 0 }; }
 const blank = () => ({ id: uid(), created: Date.now(), step: 0, sit: "", trigger: "", emotions: [], behavior: "", thought: "",
   evidenceFor: "", evidenceAgainst: "", alternative: "", worst: "", probability: null, adapt: "",
   distortions: [], newThought: "", criteria: [], newBehavior: "" });
@@ -668,13 +680,24 @@ function sanitize() {
   const times = [...new Set((Array.isArray(rm.times) ? rm.times : []).map(String).filter(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)))].sort().slice(0, 6);
   const days = [...new Set((Array.isArray(rm.days) ? rm.days : []).map(Number).filter(d => Number.isInteger(d) && d >= 0 && d <= 6))];
   S.remind = { on: rm.on === true, times: times.length ? times : dr.times, days: days.length ? days : dr.days, sound: rm.sound !== false,
-    lastSlot: Number(rm.lastSlot) || 0, skipAt: Number(rm.skipAt) || 0 };
+    vib: rm.vib !== false, lastSlot: Number(rm.lastSlot) || 0, skipAt: Number(rm.skipAt) || 0 };
   S.relaxes = (Array.isArray(S.relaxes) ? S.relaxes : []).filter(b => b && Number(b.t) > 0).map(b => ({ t: Number(b.t), sec: Math.max(0, Math.round(Number(b.sec) || 0)) }));
-  const rp = S.relaxPrefs && typeof S.relaxPrefs === "object" ? S.relaxPrefs : {};
-  S.relaxPrefs = { slow: rp.slow === true, voice: rp.voice !== false, sound: rp.sound !== false };
+  delete S.relaxPrefs;                             // réglages de l'ancienne relaxation lue par la voix de synthèse (retirée)
+  S.videos = (Array.isArray(S.videos) ? S.videos : []).map(normVideo).filter(Boolean).slice(0, 12);
+  S.guideSeen = S.guideSeen === true;
+  S.dictOk = S.dictOk === true;
   const id = S.ideas && typeof S.ideas === "object" ? S.ideas : {};
   S.ideas = { picked: (Array.isArray(id.picked) ? id.picked : []).filter(x => typeof x === "string").slice(0, 100),
     custom: (Array.isArray(id.custom) ? id.custom : []).filter(has).map(x => String(x).trim().slice(0, 120)).slice(0, 100) };
+}
+/* Vidéo de relaxation choisie par l'utilisateur : un titre et un lien web (https) */
+function normVideo(x) {
+  if (!x || typeof x !== "object") return null;
+  const url = cleanUrl(x.url); if (!url) return null;
+  return { id: cleanId(x.id) || uid(), title: typeof x.title === "string" && has(x.title) ? x.title.trim().slice(0, 80) : "Ma séance", url };
+}
+function cleanUrl(u) {
+  try { const x = new URL(String(u || "").trim()); return x.protocol === "https:" || x.protocol === "http:" ? x.href.slice(0, 500) : ""; } catch (e) { return ""; }
 }
 function normJ(x) {
   if (!x || typeof x !== "object") return null;
@@ -728,18 +751,38 @@ let ui = { help: null };
 history.replaceState(view, "");
 
 function go(v, how = "push") {
-  view = v; ui.help = null; ui.lexScrolled = false;
+  view = v; ui.help = null; ui.info = null; ui.lexScrolled = false;
   if (how === "push") history.pushState(v, ""); else history.replaceState(v, "");
   render(); window.scrollTo(0, 0);
 }
 function back() { if (history.length > 1) history.back(); else go({ name: "home" }, "replace"); }
 
+/* Exercices en plusieurs étapes (grille, « Faire le point », leçons, petit point) : chaque étape est une entrée
+   d'historique, pour que la touche Retour du téléphone ramène à l'étape d'avant. « d » compte les entrées empilées
+   depuis le début de l'exercice ; à la fin, on les retire toutes d'un coup (sinon Retour repasserait par chaque étape). */
+let afterPop = null;
+function stepTo(v) { go(Object.assign(v, { d: (view.d || 0) + 1 })); }
+function stepBack(v) { if (view.d > 0) history.back(); else go(Object.assign(v, { d: 0 }), "replace"); }
+/* Fin de l'exercice : on revient à l'écran d'où il a été lancé, puis on affiche « v » à sa place (v = null : on y reste) */
+function leaveSteps(v, msg) {
+  const n = view.d || 0;
+  if (n > 0) { afterPop = { v, msg }; history.go(-n); return; }
+  go(v || { name: "home" }, "replace"); if (msg) toast(msg);
+}
+
 window.addEventListener("popstate", e => {
   const st = e.state || { name: "home" };
+  if (afterPop) {
+    const a = afterPop; afterPop = null; hideModal();
+    view = a.v || st; ui.help = null; ui.info = null; ui.lexScrolled = false;
+    if (a.v) history.replaceState(view, "");
+    render(); window.scrollTo(0, 0); if (a.msg) toast(a.msg);
+    return;
+  }
   if (st.modal) { history.back(); return; }
   const same = JSON.stringify(st) === JSON.stringify(view);
   hideModal();
-  if (!same) { view = st; ui.help = null; render(); window.scrollTo(0, 0); }
+  if (!same) { view = st; ui.help = null; ui.info = null; render(); window.scrollTo(0, 0); }
 });
 
 /* ---------- Rendu ---------- */
@@ -748,10 +791,7 @@ function render() {
     if (B.state === "run" || B.state === "pause") finishBreath(false);
     B.state = "idle";
   }
-  if (view.name !== "pmr") {                     // idem pour la relaxation musculaire
-    if (R.state === "run" || R.state === "pause") finishPMR(false);
-    R.state = "idle";
-  }
+  if (view.name === "pmr") view = { name: "videos" };   // ancien écran (relaxation lue par une voix de synthèse, retirée)
   if (view.name !== "jentry") {                  // une page de journal laissée vide n'est pas gardée
     const n = S.journal.length;
     S.journal = S.journal.filter(j => has(j.text) || j.emotions.length);
@@ -765,18 +805,17 @@ function render() {
   const fn = { home: renderHome, lesson: renderLesson, grid: renderGrid, summary: renderSummary, history: renderHistory,
     entry: renderEntry, lenses: renderLenses, settings: renderSettings, today: renderToday, situations: renderSituations,
     progress: renderProgress, breath: renderBreath, journal: renderJournal, jentry: renderJEntry,
-    relax: renderRelax, pmr: renderPMR, ideas: renderIdeas,
+    relax: renderRelax, videos: renderVideos, ideas: renderIdeas,
     emotions: renderEmotions, elesson: renderELesson, checkin: renderCheckin, ckentry: renderCkEntry, beliefs: renderBeliefs,
-    point: renderPoint, lexicon: renderLexicon }[view.name] || renderHome;
+    point: renderPoint, lexicon: renderLexicon, guide: renderGuide }[view.name] || renderHome;
   $app.innerHTML = fn();
   const breathing = view.name === "breath" && (B.state === "run" || B.state === "pause");
-  const busy = ["grid", "summary", "lesson", "jentry", "elesson", "checkin", "point"].includes(view.name) || breathing
-    || (view.name === "pmr" && (R.state === "run" || R.state === "pause"));
+  const busy = ["grid", "summary", "lesson", "jentry", "elesson", "checkin", "point"].includes(view.name) || breathing;
   document.body.classList.toggle("has-nav", busy && view.name !== "jentry");
   document.body.classList.toggle("has-tabs", !busy);
   sceneOn(breathing && S.breathPrefs.img);
   document.body.classList.toggle("paused", B.state === "pause");
-  const tab = { relax: "relax", breath: "relax", pmr: "relax", ideas: "relax", journal: "journal", jentry: "journal",
+  const tab = { relax: "relax", breath: "relax", videos: "relax", ideas: "relax", journal: "journal", jentry: "journal",
     today: "today", progress: "today", situations: "today",
     emotions: "emotions", elesson: "emotions", checkin: "emotions", ckentry: "emotions", beliefs: "emotions", lexicon: "emotions" }[view.name] || "home";
   const $tabs = document.getElementById("tabbar");
@@ -785,6 +824,8 @@ function render() {
     if (t.dataset.tab === tab) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
   });
   $app.querySelectorAll("textarea").forEach(autosize);
+  if (dict && !dict.el.isConnected) stopDict(true);   // le champ dicté a disparu de l'écran
+  addMics();
   bindCharts();
   if (view.name === "point") bindGauge();
   if (view.name === "lexicon" && view.fam && !ui.lexScrolled) {
@@ -807,55 +848,160 @@ const ABOUT = `
   <ul style="margin-top:0;padding-left:20px">
     <li>Ce n’est ni un diagnostic ni une thérapie : elle ne remplace pas un psychologue ou un médecin. Si ça dure ou s’aggrave, parles-en à un professionnel.</li>
     <li>Elle n’est pas faite pour l’urgence : en cas de danger ou d’idées suicidaires, appelle le 3114, le 15 ou le 112.</li>
-    <li>Tes données restent sur cet appareil, sans sauvegarde automatique : exporte-les de temps en temps.</li>
+    <li>Tes données restent sur cet appareil, sans sauvegarde automatique : exporte-les de temps en temps. Seule exception : si tu utilises la dictée vocale, ta voix passe par la reconnaissance vocale du téléphone (Google) pour devenir du texte.</li>
   </ul>`;
 
+/* Accueil : le petit point en premier, puis la grille et ce qui s'y rattache. Ce qui a son onglet en bas
+   (émotions, détente, journal, suivi) n'est pas répété ici. */
 function renderHome() {
-  const d = S.draft, n = S.entries.length, guided = S.mode === "guide";
+  const d = S.draft, n = S.entries.length;
   return `
-  <section class="hero">
-    <h1>Sillage</h1>
-    <p>Démêler une pensée qui fait souffrir, et retrouver une vision plus nuancée.</p>
-  </section>
+  ${S.guideSeen ? "" : `<button class="firsttime" data-nav="guide"><b>Première fois ?</b> Découvrir l’appli →</button>`}
   ${S.introSeen ? "" : `<div class="card about">${ABOUT}<button class="btn" data-action="intro-ok">J’ai compris</button></div>`}
   ${updateReady ? `<div class="card update-card"><div><b>Nouvelle version disponible</b><span class="muted">Quelques secondes, tes données restent là.</span></div>
     <button class="btn primary" data-action="update-now">Mettre à jour</button></div>` : ""}
-  ${d ? `<div class="row" style="align-items:stretch">
-      <button class="card resume" style="flex:1;margin:0" data-action="resume"><b>Reprendre ma grille en cours</b>
+  <div class="quick solo">${pointTile()}</div>
+  ${d ? `<button class="card resume" data-action="resume"><b>Reprendre ma grille en cours</b>
       <span>Étape ${d.step + 1} / ${STEPS.length} · commencée ${fmtDate(d.created)}</span></button>
-    </div>
     <button class="link" data-action="discard" style="margin-bottom:6px">Supprimer la grille en cours</button>` : ""}
   <button class="btn primary big" data-action="start">Démêler une pensée<small>Grille en 7 colonnes · environ 10 minutes</small></button>
-  <div class="quick">
-    ${pointTile()}
-    <button class="qtile wide" data-action="ck-go">${catIcon("emo", "emo")}<span class="qt"><b>Faire le point sur mes émotions</b><span>${S.ckDraft ? "Reprendre mon point en cours" : "Sentir, nommer, accepter, exprimer · 2 à 3 minutes"}</span></span></button>
-    <button class="qtile" data-nav="relax">${catIcon("relax", "relax")}<b>Se détendre</b><span>Respiration, relaxation, idées</span></button>
-    <button class="qtile" data-nav="journal">${catIcon("journal", "journal")}<b>Mon journal</b><span>${S.journal.length ? `${S.journal.length} page${S.journal.length > 1 ? "s" : ""}` : "Écrire ce que je ressens"}</span></button>
-  </div>
-  ${todayCard()}
+  <nav class="menu" aria-label="Démêler une pensée">
+    <button data-nav="history">Mes grilles<span class="count">${n}</span></button>
+    <button data-nav="lenses">Mes lunettes déformantes</button>
+    <button data-nav="lesson">Comprendre la méthode</button>
+  </nav>
   ${isStandalone() || S.installHidden ? "" : `<div class="card install-card"><b>Installer Sillage sur ton téléphone</b>
     <p class="muted" style="margin:4px 0 8px">Une icône sur l’écran d’accueil, et l’appli marche même sans connexion.</p>
     <div class="row"><button class="btn primary" data-action="install">${installPrompt ? "Installer" : "Comment faire ?"}</button>
     <button class="btn" data-action="install-hide">Plus tard</button></div></div>`}
-  ${guided && !S.lessonDone ? `<div class="card"><b>Première fois ?</b><p class="muted" style="margin:4px 0 8px">Cinq minutes pour comprendre la méthode avant ta première grille.</p>
-    <button class="btn" data-nav="lesson">Comprendre la méthode</button></div>` : ""}
-  <nav class="menu" aria-label="Sections">
-    <button data-nav="elesson">Comprendre mes émotions</button>
-    <button data-nav="lexicon">Lexique des émotions</button>
-    <button data-nav="lesson">Comprendre la méthode</button>
-    <button data-nav="history">Mes grilles<span class="count">${n}</span></button>
-    <button data-nav="progress">Mon évolution</button>
-    <button data-nav="lenses">Mes lunettes déformantes</button>
+  <nav class="menu" aria-label="Aide et réglages">
+    <button data-nav="guide">Guide de l’appli</button>
     <button data-nav="settings">Réglages et sauvegarde</button>
   </nav>
-  <div class="card">
-    <b>Mode</b>
-    ${modeSwitch()}
-    <p class="muted" style="margin:8px 0 0">${guided
-      ? "Guidé : explications, questions et exemple à chaque étape."
-      : "Direct : seulement l’essentiel. L’aide reste accessible à chaque étape."}</p>
-  </div>
-  <p class="foot">${S.introSeen ? `<button class="link" data-action="about" style="padding:0 0 6px">À quoi sert Sillage, et ses limites</button><br>` : ""}Tes réponses restent sur cet appareil : rien n’est envoyé.</p>`;
+  <p class="foot">${S.introSeen ? `<button class="link" data-action="about" style="padding:0 0 6px">À quoi sert Sillage, et ses limites</button><br>` : ""}Tes réponses restent sur cet appareil.</p>`;
+}
+
+/* ---------- Guide : à quoi sert chaque module, en deux phrases ----------
+   Le même texte s'affiche dans le guide et sous le bouton « ? » de chaque écran. */
+const MODULES = [
+  { k: "point", t: "Comment je me sens ?", icon: "gauge", cat: "emo", go: "pt-go",
+    x: "En quelques secondes, tu notes l’intensité de tes émotions de 1 (calme) à 10 (le plus fort). Tu peux ajouter l’émotion et la situation, ou simplement passer. Des rappels peuvent te le proposer à heures fixes ; tes notes forment une courbe dans « Mon évolution »." },
+  { k: "grille", t: "Démêler une pensée", icon: "grid", cat: "home", go: "start",
+    x: "Quand une pensée fait souffrir, tu l’examines par écrit en 7 colonnes : la situation, tes émotions, la pensée, les arguments pour et contre, puis une pensée plus nuancée. Le but n’est pas de penser « positif », mais plus juste. Environ 10 minutes." },
+  { k: "history", t: "Mes grilles", icon: "grid", cat: "home", nav: "history",
+    x: "Toutes tes grilles terminées : pour les relire, les copier ou retravailler une ancienne pensée." },
+  { k: "lenses", t: "Mes lunettes déformantes", icon: "grid", cat: "home", nav: "lenses",
+    x: "Les pièges de pensée que tu repères le plus souvent dans tes grilles (tout ou rien, généralisation…), expliqués avec un exemple. Les connaître aide à les voir venir." },
+  { k: "emotions", t: "Mes émotions", icon: "emo", cat: "emo", nav: "emotions",
+    x: "Apprendre à sentir, nommer, accepter et exprimer ce que tu ressens : une courte leçon, « Faire le point » en 5 petites étapes quand ça bouge à l’intérieur, et les idées qui empêchent d’accueillir ses émotions." },
+  { k: "lexicon", t: "Lexique des émotions", icon: "emo", cat: "emo", nav: "lexicon",
+    x: "Les émotions rangées en 8 familles, de la plus légère à la plus forte, avec une définition pour chaque mot : pour trouver le mot juste. Chaque famille dit aussi à quoi sert l’émotion, ce qu’elle fait dans le corps et ce qui peut aider." },
+  { k: "relax", t: "Se détendre", icon: "relax", cat: "relax", nav: "relax",
+    x: "Apaiser le corps quand la tension monte : la cohérence cardiaque (respiration guidée), une relaxation guidée par une vraie voix que tu choisis, et des idées d’activités." },
+  { k: "breath", t: "Cohérence cardiaque", icon: "relax", cat: "relax", nav: "breath",
+    x: "Respirer lentement, environ six fois par minute, en suivant un cercle qui grandit quand tu inspires et diminue quand tu expires. 5 minutes aident souvent le corps à se calmer." },
+  { k: "videos", t: "Relaxation guidée", icon: "relax", cat: "relax", nav: "videos",
+    x: "Tes séances de relaxation ou de yoga nidra, guidées par une vraie voix : tu les choisis toi-même sur YouTube et tu les ranges ici pour les lancer en un geste." },
+  { k: "ideas", t: "Idées pour me détendre", icon: "relax", cat: "relax", nav: "ideas",
+    x: "Une liste d’activités apaisantes : coche celles qui te font du bien, ajoute les tiennes, et retrouve-les quand tu ne sais plus quoi faire pour souffler." },
+  { k: "journal", t: "Mon journal", icon: "journal", cat: "journal", nav: "journal",
+    x: "Un espace pour écrire librement ce que tu vis et ressens. Des débuts de phrases aident à démarrer, et une phrase peut devenir une grille si une pensée fait souffrir." },
+  { k: "today", t: "Suivi du jour", icon: "track", cat: "track", nav: "today",
+    x: "Chaque jour, tu notes de 0 à 100 à quel point les situations difficiles que tu as choisies t’ont pesé. Au fil des semaines, les courbes montrent ce qui change." },
+  { k: "progress", t: "Mon évolution", icon: "track", cat: "track", nav: "progress",
+    x: "Les courbes de tes notes jour après jour : l’intensité de tes émotions (petits points) et le poids des situations suivies." }
+];
+const MOD = Object.fromEntries(MODULES.map(m => [m.k, m]));
+const infoBtn = k => `<button class="info-b" data-action="info" data-v="${k}" aria-expanded="${ui.info === k}" aria-label="À quoi sert « ${esc(MOD[k].t)} » ?">?</button>`;
+const infoBox = k => ui.info === k ? `<div class="infobox">${MOD[k].x}</div>` : "";
+/* Titre d'écran avec son bouton « ? » */
+const modHead = (k, title = MOD[k].t) => `<div class="mhead"><h2>${title}</h2>${infoBtn(k)}</div>${infoBox(k)}`;
+
+function renderGuide() {
+  if (!S.guideSeen) { S.guideSeen = true; save(); }
+  return `<h2>Guide de l’appli</h2>
+  <p class="short">Ce que fait chaque partie de Sillage. Le même texte s’affiche quand tu touches <span class="info-b demo" aria-hidden="true">?</span> en haut d’un écran.</p>
+  ${MODULES.map(m => `<div class="card ginfo">${catIcon(m.icon, m.cat)}<div><b>${m.t}</b><p>${m.x}</p>
+    <button class="link" ${m.go ? `data-action="${m.go}"` : `data-nav="${m.nav}"`}>Ouvrir →</button></div></div>`).join("")}
+  <div class="card"><b>Pour aller plus loin</b>
+    <p class="muted" style="margin:4px 0 6px">Deux courtes leçons, environ 5 minutes chacune.</p>
+    <div class="row"><button class="btn" data-nav="lesson">Comprendre la méthode</button><button class="btn" data-nav="elesson">Comprendre mes émotions</button></div></div>
+  <div class="card"><b>Écrire sans taper</b>
+    <p class="muted" style="margin:4px 0 0">${SR ? "Sous chaque zone de texte, le bouton « Dicter » transforme ta voix en texte. " : ""}Le micro du clavier du téléphone fonctionne aussi partout.</p></div>
+  <button class="btn" data-action="b-back" style="margin-top:6px">← Retour</button>`;
+}
+
+/* ---------- Dictée vocale ----------
+   Reconnaissance vocale du navigateur (dans Chrome, c'est le service de Google : la voix y est envoyée, le texte
+   revient dans le champ). Un bouton « Dicter » sous chaque zone de texte ; le texte s'insère à l'endroit du curseur. */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const MIC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>`;
+let dict = null;                                   // séance en cours : { r, el, btn }
+function addMics() {
+  if (!SR) return;
+  $app.querySelectorAll("textarea, input[data-dict]").forEach(el => {
+    const nx = el.nextElementSibling;
+    if (nx && nx.classList.contains("mic")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "mic"; b.innerHTML = MIC + "<span>Dicter</span>";
+    el.after(b);
+  });
+  paintMics();
+}
+function paintMics() {
+  $app.querySelectorAll(".mic").forEach(b => {
+    const on = !!dict && dict.btn === b;
+    b.classList.toggle("on", on);
+    b.lastChild.textContent = on ? "J’écoute… toucher pour arrêter" : "Dicter";
+    b.setAttribute("aria-pressed", on);
+  });
+}
+function startDict(el, btn) {
+  if (!SR || !el) return;
+  if (!S.dictOk) {
+    if (!confirm("La dictée utilise la reconnaissance vocale de ton téléphone (le service de Google) : ta voix lui est envoyée pour être transformée en texte. Le texte, lui, reste dans Sillage.\n\nUtiliser la dictée ?")) return;
+    S.dictOk = true; save();
+  }
+  if (dict) stopDict();
+  const r = new SR(), a = el.selectionStart ?? el.value.length, z = el.selectionEnd ?? a;
+  const s = { r, el, btn, pre: el.value.slice(0, a), post: el.value.slice(z), fin: "" };
+  r.lang = "fr-FR"; r.interimResults = true;
+  r.continuous = !/Android/i.test(navigator.userAgent);   // sur Android, le mode continu répète le texte : une phrase à la fois
+  r.onresult = ev => {
+    let interim = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const t = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) s.fin += t; else interim += t;
+    }
+    dictWrite(s, interim);
+  };
+  r.onerror = ev => {
+    const m = { "not-allowed": "Micro refusé : autorise-le pour Sillage dans les réglages du téléphone", "service-not-allowed": "Dictée indisponible sur cet appareil",
+      "no-speech": "Je n’ai rien entendu : réessaie en parlant près du téléphone", network: "La dictée a besoin d’une connexion internet", "audio-capture": "Aucun micro trouvé" }[ev.error];
+    if (m) toast(m);
+  };
+  r.onend = () => { if (dict === s) { dict = null; paintMics(); } };
+  try { r.start(); } catch (e) { toast("La dictée n’a pas pu démarrer"); return; }
+  dict = s; paintMics();
+}
+function stopDict(discard) {
+  if (!dict) return;
+  const s = dict; dict = null;
+  try { if (discard) s.r.abort(); else s.r.stop(); } catch (e) {}
+  paintMics();
+}
+/* Texte dicté inséré à la place du curseur : espaces autour, majuscule en début de phrase */
+function dictWrite(s, interim) {
+  const el = s.el; if (!el.isConnected) return;
+  let add = (s.fin + interim).trim();
+  if (!add) return;
+  if (!s.pre.trim() || /[.!?…]\s*$/.test(s.pre)) add = add.charAt(0).toUpperCase() + add.slice(1);
+  const before = s.pre && !/\s$/.test(s.pre) ? " " : "", after = s.post && !/^[\s.,;:!?…)]/.test(s.post) ? " " : "";
+  const max = Number(el.getAttribute("maxlength")) || 1e6;
+  el.value = (s.pre + before + add + after + s.post).slice(0, max);
+  const pos = Math.min(el.value.length, (s.pre + before + add).length);
+  try { el.setSelectionRange(pos, pos); } catch (e) {}
+  el.dispatchEvent(new Event("input", { bubbles: true }));   // enregistrement comme si le texte avait été tapé
 }
 const modeSwitch = () => `<div class="seg" role="group" aria-label="Mode" style="margin-top:8px">
   <button data-action="mode" data-mode="guide" aria-pressed="${S.mode === "guide"}">Guidé</button>
@@ -881,7 +1027,8 @@ function renderGrid() {
   if (st.type === "after") d.emotions.forEach(m => { if (m.after == null) m.after = m.before; });
   const open = ui.help === null ? guided : ui.help;
   return `
-  <div class="wiz-meta"><span>Étape ${i + 1} / ${STEPS.length}</span>${guided ? `<span class="col">Colonne ${st.col} · ${st.colName}</span>` : ""}</div>
+  <div class="wiz-meta"><span>Démêler une pensée · étape ${i + 1} / ${STEPS.length}${guided ? `<br><span class="col">Colonne ${st.col} · ${st.colName}</span>` : ""}</span>${infoBtn("grille")}</div>
+  ${infoBox("grille")}
   <div class="progress"><i style="width:${(i + 1) / STEPS.length * 100}%"></i></div>
   ${i >= 3 && has(d.thought) ? `<div class="pin"><span>Ta pensée</span>${esc(d.thought)}</div>` : ""}
   <h2>${st.title}</h2>
@@ -1017,7 +1164,7 @@ function renderSummary() {
 
 function renderHistory() {
   const list = S.entries;
-  return `<h2>Mes grilles</h2>
+  return `${modHead("history")}
   ${list.length ? list.map(e => {
     const m = mainEmotion(e);
     return `<button class="hist" data-action="open" data-id="${esc(e.id)}">
@@ -1054,7 +1201,7 @@ function renderLenses() {
   const withAfter = S.entries.map(mainEmotion).filter(m => m && m.after != null);
   const avg = withAfter.length ? Math.round(withAfter.reduce((s, m) => s + (m.before - m.after), 0) / withAfter.length) : null;
   const any = counts.some(x => x.c > 0);
-  return `<h2>Mes lunettes déformantes</h2>
+  return `${modHead("lenses")}
   <p class="muted">Les filtres qui déforment le plus souvent tes pensées, d’après tes grilles.</p>
   ${n ? `<div class="tiles">
       <div class="tile"><b>${n}</b><span>grille${n > 1 ? "s" : ""} remplie${n > 1 ? "s" : ""}</span></div>
@@ -1105,25 +1252,16 @@ const ICONS = { home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
   relax: "M3 10c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0M3 16c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0",
   journal: "M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM9 8h6M9 12h6M9 16h3",
   track: "M4 20h16M5 16l4-4 3 3 7-8",
+  grid: "M4 5h16v14H4zM4 10h16M10 10v9",
   gauge: "M4 17a8 8 0 0 1 16 0M12 17l3.8-4.6" };
 const catIcon = (icon, cat) => `<i class="qi" style="--tc:var(--c-${cat})" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ICONS[icon]}"/></svg></i>`;
 
 /* ---------- Suivi quotidien ---------- */
-function todayCard() {
-  const sits = activeSits(), done = sits.filter(s => logOf(s.id, dkey())).length;
-  const status = sits.length
-    ? `Aujourd’hui : ${done} / ${sits.length} situation${sits.length > 1 ? "s" : ""} notée${done > 1 ? "s" : ""}`
-    : "Suis jour après jour les situations qui te posent souci.";
-  const label = !sits.length ? "Commencer" : done < sits.length ? "Noter ma journée" : "Modifier";
-  return `<div class="card today-card">${catIcon("track", "track")}<div style="flex:1"><b>Suivi du jour</b><span class="muted">${status}</span></div>
-    <button class="btn" data-nav="today">${label}</button></div>`;
-}
-
 function renderToday() {
   const today = dkey(), date = view.date && view.date <= today ? view.date : today;
   const sits = activeSits(), guided = S.mode === "guide";
   const label = date === today ? "Aujourd’hui" : date === addDays(today, -1) ? "Hier" : fmtDay(date, { weekday: "long" });
-  return `<h2>Suivi du jour</h2>
+  return `${modHead("today")}
   <div class="daynav">
     <button class="btn" data-action="day" data-delta="-1" aria-label="Jour précédent">‹</button>
     <div><b>${label.charAt(0).toUpperCase() + label.slice(1)}</b><span>${fmtDay(date, { day: "numeric", month: "long", year: "numeric" })}</span></div>
@@ -1190,16 +1328,16 @@ function renderProgress() {
   const W = chartWidth();
   const seg = `<div class="seg" role="group" aria-label="Période affichée">${RANGES.map(([n, l]) =>
     `<button data-action="range" data-n="${n}" aria-pressed="${R === n}">${l}</button>`).join("")}</div>`;
-  if (!S.logs.length && !S.moods.length) return `<h2>Mon évolution</h2>
+  if (!S.logs.length && !S.moods.length) return `${modHead("progress")}
     <p class="empty">Pas encore de données.<br>Fais un <b>petit point</b> (une note de 1 à 10) ou note tes situations dans le <b>Suivi du jour</b> : tes courbes apparaîtront ici, jour après jour.</p>
     <div class="row"><button class="btn" data-nav="home">← Accueil</button><button class="btn primary" data-action="pt-go">Petit point</button><button class="btn" data-nav="today">Suivi du jour</button></div>`;
   const mood = moodSection(start, R, W, today);
-  if (!S.logs.length) return `<h2>Mon évolution</h2>
+  if (!S.logs.length) return `${modHead("progress")}
     ${seg}${mood}
     <div class="card"><b>Mes situations</b><p class="muted" style="margin:4px 0 8px">Tu peux aussi suivre, jour après jour, les situations qui te posent souci.</p>
       <button class="btn" data-nav="today">Suivi du jour</button></div>
     <button class="btn" data-nav="home" style="margin-top:4px">← Accueil</button>`;
-  return `<h2>Mon évolution</h2>
+  return `${modHead("progress")}
   ${seg}
   ${mood}
   <h3 style="margin:22px 0 4px">Mes situations</h3>
@@ -1510,7 +1648,7 @@ function renderBreath() {
   if (P.img) new Image().src = NATURE[0].f;          // la première photo est prête quand la séance démarre
   const seg = (action, val, items) => `<div class="seg" role="group">${items.map(([v, l]) =>
     `<button data-action="${action}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${l}</button>`).join("")}</div>`;
-  return `<h2>Respirer</h2>
+  return `${modHead("breath", "Respirer")}
   <p class="short">Cohérence cardiaque : suis le cercle, il grandit quand tu inspires et diminue quand tu expires.</p>
   <button class="btn primary big" data-action="b-start">Commencer<small>${P.dur / 60} minutes · ${rhythm}</small></button>
   <div class="card">
@@ -1534,181 +1672,51 @@ function renderBreath() {
 const weekCount = list => list.filter(b => b.t > Date.now() - 7 * 864e5).length;
 
 function renderRelax() {
-  const guided = S.mode === "guide", nb = weekCount(S.breaths), nr = weekCount(S.relaxes);
+  const guided = S.mode === "guide", nb = weekCount(S.breaths), nv = S.videos.length;
   const nIdeas = S.ideas.picked.length + S.ideas.custom.length;
-  return `<h2>Se détendre</h2>
+  return `${modHead("relax")}
   <p class="short">Apaiser le corps, pour que les pensées s’emballent moins.</p>
-  ${guided ? `<p class="muted">Après un choc ou une longue période de stress, le corps reste souvent en alerte : muscles tendus, sommeil difficile, nerfs à fleur de peau. Deux techniques l’aident à relâcher : la respiration lente et la relaxation musculaire. Elles s’apprennent : entraîne-toi d’abord au calme, régulièrement.</p>` : ""}
+  ${guided ? `<p class="muted">Après un choc ou une longue période de stress, le corps reste souvent en alerte : muscles tendus, sommeil difficile, nerfs à fleur de peau. La respiration lente et la relaxation l’aident à relâcher. Elles s’apprennent : entraîne-toi d’abord au calme, régulièrement.</p>` : ""}
   <button class="rcard" data-nav="breath"><b>Cohérence cardiaque</b><span>Respirer au rythme d’un cercle · 5 ou 10 min</span></button>
-  <button class="rcard" data-nav="pmr"><b>Relaxation musculaire</b><span>Contracter puis relâcher 7 groupes de muscles · 10 à 14 min, guidée à voix haute</span></button>
-  <button class="rcard" data-nav="ideas"><b>Mes façons de me détendre</b><span>${nIdeas ? `${nIdeas} idée${nIdeas > 1 ? "s" : ""} dans ma liste` : "Des idées d’activités pour trouver les miennes"}</span></button>
-  ${nb || nr ? `<p class="muted">Ces 7 derniers jours : ${[nb ? `${nb} séance${nb > 1 ? "s" : ""} de respiration` : "", nr ? `${nr} séance${nr > 1 ? "s" : ""} de relaxation` : ""].filter(Boolean).join(" et ")}.</p>` : ""}`;
+  <button class="rcard" data-nav="videos"><b>Relaxation guidée</b><span>${nv ? `${nv} séance${nv > 1 ? "s" : ""} dans ma liste` : "Une vraie voix pour te guider (yoga nidra, relaxation…), choisie par toi"}</span></button>
+  <button class="rcard" data-nav="ideas"><b>Idées pour me détendre</b><span>${nIdeas ? `${nIdeas} idée${nIdeas > 1 ? "s" : ""} dans ma liste` : "Des activités apaisantes, pour trouver les miennes"}</span></button>
+  ${nb ? `<p class="muted">Ces 7 derniers jours : ${nb} séance${nb > 1 ? "s" : ""} de respiration.</p>` : ""}`;
 }
 
-/* Relaxation musculaire progressive : 7 groupes, contraction 5 à 7 s puis relâchement d'un coup, deux fois chacun */
-const PMR_GROUPS = [
-  { name: "Le bras dominant", lower: "ton bras dominant, celui de ta main d’écriture", how: "Plie le coude, serre le bras contre ton flanc et ferme fort le poing." },
-  { name: "L’autre bras", lower: "ton autre bras", how: "Plie le coude, serre le bras contre ton flanc et ferme fort le poing." },
-  { name: "Le visage", lower: "ton visage", how: "Lève les sourcils, plisse le nez, serre les dents et étire les coins de la bouche vers l’arrière." },
-  { name: "Le cou et la gorge", lower: "ton cou et ta gorge", how: "Rentre le menton vers la poitrine et, en même temps, tire la nuque vers le haut, comme si un fil la tirait en arrière." },
-  { name: "Le torse", lower: "ton torse : la poitrine, le dos et le ventre", how: "Inspire et retiens ton souffle, rapproche les omoplates et durcis le ventre.", release: "Relâche tout d’un coup, en soufflant." },
-  { name: "La jambe dominante", lower: "ta jambe dominante", how: "Lève la jambe, pointe les orteils et tourne le pied vers l’intérieur. Attention aux crampes." },
-  { name: "L’autre jambe", lower: "ton autre jambe", how: "Lève la jambe, pointe les orteils et tourne le pied vers l’intérieur. Attention aux crampes." }
-];
-function buildPMR(slow) {
-  const rel = slow ? 35 : 20, st = [];
-  st.push({ ph: "Installation", title: "Installe-toi", text: "Allonge-toi sur le dos, les bras le long du corps, les jambes allongées. Ferme les yeux si tu le souhaites.", dur: 10 });
-  st.push({ ph: "Respiration", title: "Respire", text: "Respire lentement, par le ventre. À chaque expiration, laisse partir un peu de tension.", dur: slow ? 60 : 40 });
-  PMR_GROUPS.forEach((g, k) => {
-    for (let r = 0; r < 2; r++) {
-      st.push({ ph: "Prépare", g: k, title: g.name, text: r ? `Encore une fois. ${g.how}` : `Porte ton attention sur ${g.lower}. Repère les tensions. ${g.how}`, dur: r ? 3 : 6 });
-      st.push({ ph: "Contracte", g: k, title: g.name, text: "Contracte, et tiens…", say: "Contracte, maintenant.", dur: 6, contract: true });
-      st.push({ ph: "Relâche", g: k, title: g.name,
-        text: (g.release || (r ? "Relâche." : "Relâche tout, d’un coup, comme une marionnette dont on coupe les fils.")) + (r ? " Savoure la détente qui s’installe." : " Remarque la différence."), dur: rel });
-    }
-  });
-  st.push({ ph: "Détente", title: "Savoure", text: "Reste ainsi quelques instants. Respire lentement. Relâche-toi encore un peu, si c’est possible.", dur: slow ? 120 : 90 });
-  st.push({ ph: "Réveil", title: "Reviens doucement", text: "Bouge doucement les pieds et les jambes, puis les mains et les bras, puis la tête. Ouvre les yeux quand tu le souhaites.", dur: 15 });
-  return st;
-}
-const pmrMinutes = slow => Math.round(buildPMR(slow).reduce((s, x) => s + x.dur, 0) / 60);
-
-/* Voix : lecture des consignes par la synthèse vocale du téléphone (française si disponible) */
-let frVoice = null;
-function pickVoice() {
-  if (!("speechSynthesis" in window)) return;
-  const vs = speechSynthesis.getVoices();
-  frVoice = vs.find(v => /^fr[-_]FR/i.test(v.lang) && v.localService) || vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
-}
-if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.addEventListener("voiceschanged", pickVoice); }
-function say(text, onend) {
-  let done = false; const fin = () => { if (!done) { done = true; if (onend) onend(); } };
-  if (!("speechSynthesis" in window) || !S.relaxPrefs.voice || !text) { fin(); return; }
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "fr-FR"; if (frVoice) u.voice = frVoice; u.rate = 0.85; u.pitch = 0.95;
-    u.onend = fin; u.onerror = fin;
-    setTimeout(fin, Math.max(4000, text.length * 120));   // garde-fou si la fin de lecture n'est jamais signalée
-    speechSynthesis.speak(u);
-  } catch (e) { fin(); }
-}
-function hush() { try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} }
-
-const R = { state: "idle", steps: [], i: 0, tok: 0, timer: 0, tick: 0, stepStart: 0, timeDone: false, speechDone: false,
-  ctx: null, bells: null, wake: null, t0: 0, active: 0, lastSec: 0 };
-
-function pmrCue(kind) {
-  if (!S.relaxPrefs.sound || !R.ctx) return;
-  try {
-    if (!R.bells) R.bells = { hi: bellBuffer(R.ctx, 523.25), lo: bellBuffer(R.ctx, 392) };
-    const g = R.ctx.createGain(); g.gain.value = 0.3; g.connect(R.ctx.destination);
-    const t = R.ctx.currentTime + 0.02;
-    if (kind === "end") [0, 0.7, 1.4].forEach((d, i) => playBuf(R.ctx, i < 2 ? R.bells.hi : R.bells.lo, g, t + d));
-    else playBuf(R.ctx, kind === "hi" ? R.bells.hi : R.bells.lo, g, t);
-  } catch (e) {}
-}
-async function startPMR() {
-  R.steps = buildPMR(S.relaxPrefs.slow); R.i = 0; R.state = "run"; R.t0 = performance.now(); R.active = 0;
-  try { const AC = window.AudioContext || window.webkitAudioContext; R.ctx = AC ? new AC() : null; if (R.ctx && R.ctx.state === "suspended") await R.ctx.resume(); } catch (e) { R.ctx = null; }
-  try { if ("wakeLock" in navigator) R.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
-  render(); window.scrollTo(0, 0);
-  runStep();
-  clearInterval(R.tick); R.tick = setInterval(pmrTick, 250);
-}
-function runStep() {
-  const st = R.steps[R.i], tok = ++R.tok;
-  R.stepStart = performance.now(); R.timeDone = false; R.speechDone = false;
-  if (st.contract) pmrCue("hi"); else if (st.ph === "Relâche") pmrCue("lo");
-  if (st.contract && S.breathPrefs.vib && navigator.vibrate) navigator.vibrate(60);
-  say(st.say || st.text, () => { if (tok === R.tok) { R.speechDone = true; maybeNext(); } });
-  clearTimeout(R.timer);
-  R.timer = setTimeout(() => { if (tok === R.tok) { R.timeDone = true; maybeNext(); } }, st.dur * 1000);
-  paintPMR();
-}
-function maybeNext() {
-  if (R.state !== "run" || !R.timeDone || !R.speechDone) return;
-  R.active += R.steps[R.i].dur;
-  if (R.i >= R.steps.length - 1) { finishPMR(true); return; }
-  R.i++; runStep();
-}
-function pmrTick() {
-  if (R.state !== "run") return;
-  const st = R.steps[R.i], left = Math.max(0, st.dur - (performance.now() - R.stepStart) / 1000);
-  const c = document.getElementById("pCount"); if (c) c.textContent = st.contract || st.ph === "Relâche" ? Math.ceil(left) || "" : "";
-  const total = R.steps.reduce((s, x) => s + x.dur, 0), done = R.active + Math.min(st.dur, st.dur - left);
-  const p = document.getElementById("pProg"); if (p) p.style.width = (done / total * 100).toFixed(1) + "%";
-}
-function paintPMR() {
-  const st = R.steps[R.i]; if (!st) return;
-  const card = document.getElementById("pCard"); if (!card) return;
-  card.classList.toggle("contract", !!st.contract);
-  document.getElementById("pPhase").textContent = st.ph + (st.g != null ? ` · groupe ${st.g + 1} / 7` : "");
-  document.getElementById("pTitle").textContent = st.title;
-  document.getElementById("pText").textContent = st.text;
-  pmrTick();
-}
-function pausePMR() {
-  if (R.state === "run") { R.state = "pause"; R.tok++; clearTimeout(R.timer); hush(); }
-  else if (R.state === "pause") { R.state = "run"; runStep(); }     // on reprend l'étape en cours depuis son début
-  render(); paintPMR();
-}
-function finishPMR(complete) {
-  clearTimeout(R.timer); clearInterval(R.tick); R.tok++; hush();
-  const sec = Math.round((performance.now() - R.t0) / 1000);
-  if (sec >= 60) { S.relaxes.push({ t: Date.now(), sec }); save(); }
-  if (complete) pmrCue("end");
-  const c = R.ctx; R.ctx = null; R.bells = null;
-  if (c) setTimeout(() => c.close().catch(() => {}), complete ? 4000 : 0);
-  try { if (R.wake) R.wake.release(); } catch (e) {} R.wake = null;
-  R.lastSec = sec;
-  R.state = complete || sec >= 120 ? "done" : "idle";
-  if (view.name === "pmr") render();
-}
-
-function renderPMR() {
-  const P = S.relaxPrefs, guided = S.mode === "guide", canSpeak = "speechSynthesis" in window;
-  if (R.state === "run" || R.state === "pause") return `
-    <span class="kicker">Relaxation musculaire progressive</span>
-    <div class="progress"><i id="pProg" style="width:0%"></i></div>
-    <div class="pmr-card" id="pCard" aria-live="polite">
-      <div class="pmr-phase" id="pPhase"></div>
-      <h2 id="pTitle"></h2>
-      <p class="pmr-text" id="pText"></p>
-      <div class="pmr-count" id="pCount" aria-hidden="true"></div>
-    </div>
-    ${R.state === "pause" ? `<p class="muted" style="text-align:center">En pause. L’étape reprendra depuis son début.</p>` : ""}
-    <div class="navbar"><div class="navin">
-      <button class="btn" data-action="p-stop">Arrêter</button>
-      <button class="btn primary" data-action="p-pause">${R.state === "pause" ? "Reprendre" : "Pause"}</button>
-    </div></div>`;
-  if (R.state === "done") return `
-    <h2>Séance terminée</h2>
-    <p>Prends ton temps pour te relever. Remarque ce que ton corps ressent maintenant.</p>
-    <button class="btn primary big" data-action="b-journal">Écrire dans mon journal<small>Noter comment je me sens</small></button>
-    <div class="row" style="margin-top:12px"><button class="btn" data-action="b-back">← Retour</button><button class="btn" data-action="p-again">Recommencer</button></div>`;
-  const open = ui.help === null ? guided : ui.help;
-  const seg = (action, val, items) => `<div class="seg" role="group">${items.map(([v, l]) =>
-    `<button data-action="${action}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${l}</button>`).join("")}</div>`;
-  return `<h2>Relaxation musculaire</h2>
-  <p class="short">Contracter un groupe de muscles quelques secondes, puis tout relâcher d’un coup : le muscle se détend alors plus profondément que d’habitude. Sept groupes, deux fois chacun.</p>
-  <button class="btn primary big" data-action="p-start">Commencer<small>Environ ${pmrMinutes(P.slow)} minutes · ${P.voice && canSpeak ? "consignes lues à voix haute" : "consignes à l’écran"}</small></button>
-  <div class="card">
-    <span class="opt" style="margin-top:0">Rythme</span>${seg("p-slow", P.slow ? 1 : 0, [[0, `Normal · ${pmrMinutes(false)} min`], [1, `Lent · ${pmrMinutes(true)} min`]])}
-    ${canSpeak ? `<button class="toggle" data-action="p-voice" aria-pressed="${P.voice}">Lire les consignes à voix haute<span class="switch" aria-hidden="true"></span></button>` : ""}
-    <button class="toggle" data-action="p-sound" aria-pressed="${P.sound}">Cloche à chaque contraction et relâchement<span class="switch" aria-hidden="true"></span></button>
-    ${canSpeak && P.voice ? `<button class="link" data-action="p-test">Tester la voix</button>` : ""}
+/* Relaxation guidée : des vidéos choisies par l'utilisateur, pour une vraie voix humaine. Elles s'ouvrent dans YouTube
+   (ou le navigateur) : rien n'est chargé depuis l'extérieur tant qu'on ne touche pas une séance. */
+const YT_SEARCH = "https://www.youtube.com/results?search_query=" + encodeURIComponent("yoga nidra en français");
+const hostOf = u => { try { return new URL(u).hostname.replace(/^(www|m)\./, ""); } catch (e) { return ""; } };
+function renderVideos() {
+  const V = S.videos;
+  return `${modHead("videos")}
+  <p class="short">Une séance guidée par une vraie voix : yoga nidra, relaxation, scan du corps… Tu la choisis toi-même, tu la ranges ici.</p>
+  ${V.length ? V.map(v => `<div class="vrow"><a class="rcard" href="${esc(v.url)}" target="_blank" rel="noopener"><b>▶ ${esc(v.title)}</b><span>${esc(hostOf(v.url))}</span></a>
+    <button class="link" data-action="v-del" data-id="${v.id}" aria-label="Retirer ${esc(v.title)}">Retirer</button></div>`).join("")
+    : `<p class="empty">Aucune séance pour l’instant : ajoute la première ci-dessous.</p>`}
+  <div class="card"><b>Ajouter une séance</b>
+    <ol class="groups"><li>Touche « Chercher sur YouTube » et choisis une vidéo dont la voix te fait du bien.</li>
+      <li>Sous la vidéo, touche <b>Partager</b> puis <b>Copier le lien</b>.</li>
+      <li>Reviens ici, colle le lien et donne un nom à la séance.</li></ol>
+    <a class="btn" href="${YT_SEARCH}" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:6px">Chercher sur YouTube</a>
+    <label class="lbl" for="vUrl">Lien de la vidéo</label>
+    <div class="addrow"><input type="url" id="vUrl" placeholder="https://youtu.be/…" inputmode="url" autocomplete="off" aria-label="Lien de la vidéo">
+      ${navigator.clipboard && navigator.clipboard.readText ? `<button class="btn" data-action="v-paste">Coller</button>` : ""}</div>
+    <label class="lbl" for="vTitle">Nom <small class="muted">(facultatif)</small></label>
+    <input type="text" id="vTitle" maxlength="80" placeholder="Par exemple : yoga nidra du soir, 20 min">
+    <button class="btn primary" data-action="v-add" style="margin-top:12px">Ajouter à ma liste</button>
   </div>
-  ${open ? `<div class="help">
-    <p><b>Avant la première fois</b>, entraîne-toi à chaque contraction, pour bien la connaître :</p>
-    <ol class="groups">${PMR_GROUPS.map(g => `<li><b>${g.name}</b> : ${g.how}</li>`).join("")}</ol>
-    <p><b>Pendant la séance.</b> Choisis un endroit calme où tu te sens en sécurité, à l’abri des interruptions (téléphone en silencieux). Allonge-toi sur le dos. Tiens chaque contraction 5 à 7 secondes, puis relâche tout d’un coup, pas lentement. Un groupe relâché reste relâché pendant que tu passes aux suivants.</p>
-    <p><b>Si c’est difficile de se laisser aller,</b> c’est normal : se détendre peut donner l’impression de baisser la garde. Va à ton rythme. Le corps réapprend peu à peu qu’il peut se relâcher sans danger.</p>
-    <p><b>Ce n’est pas une performance.</b> La relaxation s’apprend avec le temps. L’idéal : la pratiquer au moins cinq fois par semaine pendant trois semaines.</p>
-    <p class="note">Si une zone est blessée ou douloureuse, saute-la ou contracte-la tout doucement. En cas de crampe, relâche et étire.</p>
-    <button class="link" data-action="help">Masquer les explications</button></div>`
-    : `<button class="link" data-action="help">? Comment faire</button>`}
-  <div><button class="btn" data-action="b-back" style="margin-top:10px">← Retour</button></div>`;
+  <p class="muted">Installe-toi au calme, téléphone en silencieux, allongé ou bien assis. Si une séance remue trop de choses, arrête-la : tu peux toujours revenir à la respiration.</p>
+  <button class="btn" data-action="b-back">← Retour</button>`;
+}
+function addVideo() {
+  const u = document.getElementById("vUrl"), t = document.getElementById("vTitle"); if (!u) return;
+  const url = cleanUrl((u.value.match(/https?:\/\/\S+/) || [""])[0]);
+  if (!url) { toast("Colle d’abord le lien de la vidéo (il commence par https://)"); u.focus(); return; }
+  if (S.videos.some(v => v.url === url)) { toast("Cette séance est déjà dans ta liste"); return; }
+  if (S.videos.length >= 12) { toast("12 séances au maximum : retire d’abord une séance"); return; }
+  S.videos.push(normVideo({ url, title: t && has(t.value) ? t.value : `Séance ${S.videos.length + 1}` }));
+  save(); render(); toast("Séance ajoutée");
 }
 
 /* D'autres façons de se détendre, à cocher pour composer sa propre liste */
@@ -1722,8 +1730,8 @@ const IDEAS = [
 ];
 function renderIdeas() {
   const guided = S.mode === "guide", mine = [...S.ideas.picked, ...S.ideas.custom];
-  return `<h2>Mes façons de me détendre</h2>
-  ${guided ? `<p class="muted">En plus des deux techniques, voici des activités plus libres pour trouver tes propres façons de te détendre. Coche celles qui t’aident, ajoute les tiennes : tu auras ta liste sous la main dans les moments difficiles.</p>` : ""}
+  return `${modHead("ideas")}
+  ${guided ? `<p class="muted">Des activités plus libres, pour trouver tes propres façons de te détendre. Coche celles qui t’aident, ajoute les tiennes : tu auras ta liste sous la main dans les moments difficiles.</p>` : ""}
   <div class="card"><b>Ma liste</b>
     ${mine.length ? `<ul style="padding-left:20px;margin:8px 0">${S.ideas.picked.map(t => `<li>${esc(t)}</li>`).join("")}${S.ideas.custom.map((t, i) => `<li>${esc(t)} <button class="link" data-action="i-del" data-i="${i}" style="padding:0 4px" aria-label="Retirer ${esc(t)}">✕</button></li>`).join("")}</ul>`
       : `<p class="muted" style="margin:6px 0">Vide pour l’instant : coche des idées ci-dessous ou ajoute les tiennes.</p>`}
@@ -1767,7 +1775,7 @@ function journalList() {
 
 function renderJournal() {
   const guided = S.mode === "guide";
-  return `<h2>Mon journal</h2>
+  return `${modHead("journal")}
   ${guided ? `<p class="muted">Écrire aide à mettre des mots sur ce qui se passe en toi. Quelques repères : remarque ce que ton corps ressent ; nomme l’émotion précisément et à la première personne (« je me sens en colère » plutôt que « c’est énervant ») ; laisse-la exister plutôt que de la fuir, car une émotion peut être très désagréable sans être dangereuse. Si une pensée revient souvent, passe-la à la grille.</p>` : ""}
   <button class="btn primary big" data-action="j-new">Écrire une nouvelle page<small>${fmtDay(dkey(), { weekday: "long", day: "numeric", month: "long" })}</small></button>
   ${S.journal.length > 3 ? `<input type="search" id="jSearch" placeholder="Rechercher dans mon journal…" value="${esc(ui.jq || "")}" aria-label="Rechercher dans mon journal">` : ""}
@@ -1804,11 +1812,11 @@ function journalText(j) {
   return [fmtDate(j.created), j.emotions.length ? "Je ressens : " + j.emotions.map(m => `${m.name} ${m.v}`).join(", ") : "", "", j.text.trim()]
     .filter((l, i) => i === 2 || l !== "").join("\n");
 }
-function newJournalPage(text = "") {
+function newJournalPage(text = "", how = "push") {
   const j = { id: uid(), created: Date.now(), updated: Date.now(), text, emotions: [] };
   S.journal.unshift(j); save();
   ui.focusJ = true;
-  go({ name: "jentry", id: j.id });
+  go({ name: "jentry", id: j.id }, how);
 }
 let savedTimer = null;
 function markSaved() {
@@ -1950,7 +1958,7 @@ function emoPicker(o) {
 
 /* Écran « Lexique des émotions » : les familles à déplier, ou une recherche dans tous les mots et définitions */
 function renderLexicon() {
-  return `<h2>Lexique des émotions</h2>
+  return `${modHead("lexicon")}
   <p class="short">Mettre le mot juste sur ce qu’on ressent aide à le comprendre, et souvent à l’apaiser.</p>
   ${S.mode === "guide" ? `<p class="muted">Huit familles, chacune de la plus légère à la plus forte. Aucune émotion n’est « mauvaise » : chacune signale quelque chose. Plusieurs peuvent se mêler, c’est normal.</p>` : ""}
   <input type="search" id="lexSearch" value="${esc(ui.lq || "")}" placeholder="Chercher un mot : vide, rage, honte…" aria-label="Chercher dans le lexique">
@@ -2119,7 +2127,8 @@ function ckText(c) {
 function renderEmotions() {
   const guided = S.mode === "guide", n = ckToday(), d = S.ckDraft;
   const list = ui.ckAll ? S.checkins : S.checkins.slice(0, 8);
-  return `<h2>Mes émotions</h2>
+  return `${S.emoLessonDone ? "" : `<button class="firsttime" data-nav="elesson"><b>Première fois ?</b> Comprendre mes émotions →</button>`}
+  ${modHead("emotions")}
   <p class="short">Sentir, nommer, accepter, exprimer.</p>
   ${guided ? `<p class="muted">Après un moment difficile, les émotions peuvent déborder ou au contraire se figer. Mieux vaut les écouter plutôt que les fuir : elles sont parfois très désagréables, mais pas dangereuses, et elles disent quelque chose d’important.</p>` : ""}
   ${d ? `<button class="card resume" data-action="ck-resume"><b>Reprendre mon point en cours</b><span>Étape ${d.step + 1} / ${CK_STEPS.length} · commencé ${fmtDate(d.at)}</span></button>
@@ -2128,8 +2137,6 @@ function renderEmotions() {
   <button class="rcard" data-action="pt-go"><b>Petit point</b><span>L’intensité de mes émotions, de 1 à 10 · 10 secondes${moodsOn(dkey()).length ? ` · aujourd’hui : ${moodsOn(dkey()).reverse().map(m => m.v).join(" · ")}` : ""}</span></button>
   <div class="card"><b>Aujourd’hui</b><span class="dots" role="img" aria-label="${n} point${n > 1 ? "s" : ""} sur 3 aujourd’hui">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>
     <p class="muted" style="margin:6px 0 0">${n >= 3 ? "Trois points aujourd’hui : bel entraînement." : "L’idéal : faire le point trois fois par jour, à des moments choisis d’avance : par exemple au réveil, à midi et le soir."}</p></div>
-  ${guided && !S.emoLessonDone ? `<div class="card"><b>Première fois ?</b><p class="muted" style="margin:4px 0 8px">Cinq minutes pour comprendre comment fonctionnent les émotions, et comment les accueillir.</p>
-    <button class="btn" data-nav="elesson">Comprendre mes émotions</button></div>` : ""}
   <button class="rcard" data-nav="elesson"><b>Comprendre mes émotions</b><span>Le module en ${EMO_LESSON.length} pages${S.emoLessonDone ? " · lu ✓" : " · environ 5 minutes"}</span></button>
   <button class="rcard" data-nav="beliefs"><b>Les idées qui bloquent</b><span>${BELIEFS.length} croyances qui empêchent d’accueillir ses émotions, et une autre façon de les voir</span></button>
   <button class="rcard" data-nav="lexicon"><b>Lexique des émotions</b><span>Huit familles, plus de 100 mots expliqués, pour trouver le mot juste</span></button>
@@ -2159,7 +2166,7 @@ function renderELesson() {
 }
 
 function renderBeliefs() {
-  return `<h2>Les idées qui bloquent</h2>
+  return `${modHead("emotions", "Les idées qui bloquent")}
   <p class="short">Des croyances fréquentes qui empêchent d’accueillir ce qu’on ressent.</p>
   ${S.mode === "guide" ? `<p class="muted">Touche une idée pour voir une autre façon de la regarder. Il ne s’agit pas de te convaincre de force, juste d’ouvrir une porte.</p>` : ""}
   ${beliefList()}
@@ -2170,7 +2177,7 @@ function renderCheckin() {
   const c = S.ckDraft, i = Math.max(0, Math.min(CK_STEPS.length - 1, view.step || 0)), st = CK_STEPS[i], guided = S.mode === "guide";
   c.step = i;
   return `
-  <div class="wiz-meta"><span>Faire le point · étape ${i + 1} / ${CK_STEPS.length}</span></div>
+  <div class="wiz-meta"><span>Faire le point · étape ${i + 1} / ${CK_STEPS.length}</span>${infoBtn("emotions")}</div>${infoBox("emotions")}
   <div class="stages" aria-hidden="true">${STAGES.map((s, k) => `<span class="${k === st.stage ? "on" : ""}">${s}</span>`).join("")}</div>
   <h2>${st.title}</h2>
   <p class="short">${st.short}</p>
@@ -2184,7 +2191,7 @@ function renderCheckin() {
 const ckChips = (action, items, sel, label) => `<div class="chips" role="group" aria-label="${esc(label)}">${items.map(v =>
   `<button class="chip" data-action="${action}" data-v="${esc(v)}" aria-pressed="${sel.includes(v)}">${esc(v)}</button>`).join("")}</div>`;
 function ckStepBody(i, c) {
-  if (i === 0) return `<input type="text" data-ck="doing" value="${esc(c.doing)}" maxlength="300" placeholder="Par exemple : dans le bus, je rentre du travail" aria-label="Ce que je fais">
+  if (i === 0) return `<input type="text" data-dict data-ck="doing" value="${esc(c.doing)}" maxlength="300" placeholder="Par exemple : dans le bus, je rentre du travail" aria-label="Ce que je fais">
     <p class="muted" style="margin:8px 0 0">${fmtDate(c.at)}</p>`;
   if (i === 1) return `<label class="lbl">Où ?</label>${ckChips("ck-zone", BODY_ZONES, c.zones, "Où dans le corps")}
     <label class="lbl">Comment ?</label>${ckChips("ck-feel", BODY_FEELS, c.feels, "Quelles sensations")}
@@ -2195,7 +2202,7 @@ function ckStepBody(i, c) {
     return `${emoPicker({ sel: c.emos, fam: ui.fam, famAct: "ck-fam", emoAct: "ck-emo", addId: "ckEmoNew", addAct: "ck-emo-add", last: ui.lastWord })}
     <div class="pin" style="margin-top:12px"><span>Ma phrase</span><b>${esc(emoSentence(c))}</b></div>
     <label class="lbl">Quand ? À propos de quoi ? <small class="muted">(facultatif)</small></label>
-    <input type="text" data-ck="about" value="${esc(c.about)}" maxlength="300" placeholder="Par exemple : quand je repense à ce rendez-vous" aria-label="Quand, à propos de quoi">`;
+    <input type="text" data-dict data-ck="about" value="${esc(c.about)}" maxlength="300" placeholder="Par exemple : quand je repense à ce rendez-vous" aria-label="Quand, à propos de quoi">`;
   }
   if (i === 3) {
     const k = ui.belief;
@@ -2204,7 +2211,7 @@ function ckStepBody(i, c) {
       return `<button class="check" data-action="ck-acc" data-v="${esc(a)}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on ? "✓" : ""}</span>${esc(a)}</button>`;
     }).join("")}</div>
     <label class="lbl">Ma propre phrase <small class="muted">(facultatif)</small></label>
-    <input type="text" data-ck="acceptOwn" value="${esc(c.acceptOwn)}" maxlength="200" placeholder="Ce que j’ai besoin de me dire…" aria-label="Ma propre phrase">
+    <input type="text" data-dict data-ck="acceptOwn" value="${esc(c.acceptOwn)}" maxlength="200" placeholder="Ce que j’ai besoin de me dire…" aria-label="Ma propre phrase">
     <label class="lbl">Une idée t’empêche d’accueillir ce que tu ressens ?</label>
     <div class="chips" role="group" aria-label="Idées qui bloquent">${BELIEFS.map((x, j) =>
       `<button class="chip" data-action="ck-belief" data-i="${j}" aria-pressed="${k === j}">${esc(x.s)}</button>`).join("")}</div>
@@ -2215,9 +2222,9 @@ function ckStepBody(i, c) {
     <details class="feel" ${open ? "open" : ""}><summary>Préparer un message en « je » <small class="muted">(facultatif)</small></summary>
       <p class="muted" style="margin:0 0 6px">Pour dire à quelqu’un ce que tu ressens, sans reproche.</p>
       <label class="lbl" style="margin-top:6px">Quand…</label>
-      <input type="text" data-ck="msgWhen" value="${esc(c.msgWhen)}" maxlength="300" placeholder="quand tu annules au dernier moment" aria-label="Quand (les faits, sans reproche)">
+      <input type="text" data-dict data-ck="msgWhen" value="${esc(c.msgWhen)}" maxlength="300" placeholder="quand tu annules au dernier moment" aria-label="Quand (les faits, sans reproche)">
       <label class="lbl">Ce dont j’aurais besoin</label>
-      <input type="text" data-ck="msgNeed" value="${esc(c.msgNeed)}" maxlength="300" placeholder="J’aimerais qu’on en parle." aria-label="Ce dont j’aurais besoin">
+      <input type="text" data-dict data-ck="msgNeed" value="${esc(c.msgNeed)}" maxlength="300" placeholder="J’aimerais qu’on en parle." aria-label="Ce dont j’aurais besoin">
       <div class="msg" id="ckMsg">${esc(ckMessage(c))}</div>
       <button class="btn" data-action="ck-copy-msg" style="margin-bottom:12px">Copier le message</button>
     </details>`;
@@ -2306,7 +2313,7 @@ function setPt(v) {
 
 function renderPoint() {
   const p = ui.pt || (ui.pt = blankPt()), guided = S.mode === "guide";
-  return `<span class="kicker">Petit point · ${fmtHM(Date.now())}</span>
+  return `<div class="wiz-meta"><span>Petit point · ${fmtHM(Date.now())}</span>${infoBtn("point")}</div>${infoBox("point")}
   <h2>Quelle est l’intensité de tes émotions, là, maintenant ?</h2>
   ${guided ? `<p class="muted" style="margin:0">La première note qui vient est la bonne. 1, c’est le calme ; 10, c’est le plus fort que tu puisses ressentir.</p>` : ""}
   ${gaugeSVG(p.v)}
@@ -2320,7 +2327,7 @@ function renderPoint() {
   ${emoPicker({ sel: p.emos, fam: p.fam, famAct: "pt-fam", emoAct: "pt-emo", addId: "ptEmoNew", addAct: "pt-emo-add", last: p.last })}
   ${p.emos.length ? `<div class="pin" style="margin-top:10px"><span>Ma phrase</span><b>${esc(emoSentence(p))}</b></div>` : ""}
   <label class="lbl" for="ptNote">Que se passe-t-il ? <small class="muted">(facultatif)</small></label>
-  <input type="text" id="ptNote" data-pt="note" value="${esc(p.note)}" maxlength="300" placeholder="Par exemple : réunion tendue ce matin">
+  <input type="text" id="ptNote" data-dict data-pt="note" value="${esc(p.note)}" maxlength="300" placeholder="Par exemple : réunion tendue ce matin">
   <span class="opt" style="margin-top:16px">Aller plus loin</span>
   <div class="row"><button class="btn" data-action="pt-deep">Faire le point complet</button>
     <button class="btn" data-action="pt-journal">Écrire dans mon journal</button>
@@ -2337,8 +2344,6 @@ function saveMood() {
   S.moods.unshift(m); p.v = null; save();
   return m;
 }
-/* On quitte le petit point vers un autre écran : l'entrée d'historique devient l'accueil (le retour n'y ramène pas) */
-function leavePoint() { ui.pt = null; view = { name: "home" }; history.replaceState(view, ""); }
 function ptText(p, m) {
   const L = [`Petit point — ${fmtDate(m ? m.at : Date.now())}${m ? ` : ${m.v} / 10 (${PT_WORDS[m.v].toLowerCase()})` : ""}`];
   if (p.emos.length) L.push(emoSentence(p));
@@ -2444,14 +2449,14 @@ function remindChanged() {
   const r = S.remind; r.skipAt = Date.now(); r.lastSlot = Math.max(r.lastSlot, lastSlot());
   save(); render(); scheduleRemind();
 }
-const canInterrupt = () => $modal.hidden && !["point", "grid", "summary", "jentry", "checkin", "breath", "pmr"].includes(view.name);
+const canInterrupt = () => $modal.hidden && !["point", "grid", "summary", "jentry", "checkin", "breath", "lesson", "elesson"].includes(view.name);
 async function notifyPoint(test = false) {
-  if (!test && document.visibilityState === "visible") { if (canInterrupt()) openPointSheet(); return true; }
+  if (!test && document.visibilityState === "visible") { remindCue(); if (canInterrupt()) openPointSheet(); return true; }
   if (!("Notification" in window) || Notification.permission !== "granted") return false;
   const title = "Petit point", opt = { body: "Quelle est l’intensité de tes émotions, là, maintenant ? Une note de 1 à 10, et c’est tout.",
     icon: "icons/icon-192.png", badge: "icons/badge-96.png", tag: "sillage-point", renotify: true, lang: "fr",
-    silent: !S.remind.sound, data: { url: "./?point=1" }, actions: [{ action: "point", title: "Noter" }, { action: "later", title: "Plus tard" }] };
-  if (S.remind.sound) opt.vibrate = [120, 80, 120];
+    silent: !S.remind.sound && !S.remind.vib, data: { url: "./?point=1" }, actions: [{ action: "point", title: "Noter" }, { action: "later", title: "Plus tard" }] };
+  if (S.remind.vib) opt.vibrate = [200, 100, 200];
   try {
     const reg = "serviceWorker" in navigator ? await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 3000))]) : null;
     if (reg) { await reg.showNotification(title, opt); return true; }
@@ -2462,10 +2467,24 @@ async function notifyPoint(test = false) {
     return true;
   } catch (e) { return false; }
 }
+/* Appli ouverte à l'heure du rappel : petit carillon et/ou vibration, selon les réglages */
+function remindCue(kind = "both") {
+  const r = S.remind;
+  if ((kind === "both" || kind === "vib") && r.vib && navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
+  if ((kind === "both" || kind === "sound") && r.sound) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ctx = new AC(), g = ctx.createGain(); g.gain.value = 0.35; g.connect(ctx.destination);
+      const t = ctx.currentTime + 0.05;
+      playBuf(ctx, bellBuffer(ctx, 659.25), g, t); playBuf(ctx, bellBuffer(ctx, 523.25), g, t + 0.45);
+      setTimeout(() => ctx.close().catch(() => {}), 4500);
+    } catch (e) {}
+  }
+}
 function openPointNow() {
   if (!$modal.hidden) hideModal();
   if (view.name === "point") return;
-  ui.pt = blankPt(); go({ name: "point" });
+  ui.pt = blankPt(); go({ name: "point", d: 1 });
 }
 function openPointSheet() {
   openSheet(`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ptT">
@@ -2521,13 +2540,15 @@ function remindCard() {
     <div class="row" style="gap:18px"><button class="link" data-action="r-days" data-v="all">Tous les jours</button>
       <button class="link" data-action="r-days" data-v="week">En semaine</button><button class="link" data-action="r-days" data-v="weekend">Le week-end</button></div>
     <p class="muted" id="rSum" style="margin:2px 0 0">${remindSummary()}</p>
-    <button class="toggle" data-action="r-sound" aria-pressed="${r.sound}">Son et vibration<span class="switch" aria-hidden="true"></span></button>
-    <p class="muted" style="margin:2px 0 0">${r.sound ? "La notification sonne avec la sonnerie des notifications du téléphone. Pour la changer : réglages du téléphone → Applications → Sillage → Notifications."
-      : "La notification arrive sans bruit ni vibration."}</p>
+    <button class="toggle" data-action="r-sound" aria-pressed="${r.sound}">Son<span class="switch" aria-hidden="true"></span></button>
+    <button class="toggle" data-action="r-vib" aria-pressed="${r.vib}">Vibration<span class="switch" aria-hidden="true"></span></button>
+    <p class="muted" style="margin:2px 0 0">${r.sound || r.vib
+      ? `Appli ouverte : ${r.sound && r.vib ? "un petit carillon et une vibration" : r.sound ? "un petit carillon, sans vibration" : "une vibration, sans son"}. Pour la notification, Android utilise la sonnerie et la vibration réglées pour Sillage : réglages du téléphone → Applications → Sillage → Notifications.`
+      : "Ni son ni vibration : le rappel arrive en silence."}</p>
     ${permNote()}
     <div class="row" style="margin-top:12px"><button class="btn" data-action="r-test">M’envoyer un essai</button>
       <button class="btn" data-action="r-agenda">Ajouter à mon agenda</button></div>
-    <p class="muted" style="margin:12px 0 0"><b>Bon à savoir :</b> une appli web ne peut pas encore programmer seule ses notifications quand elle est fermée. Sillage te prévient donc tant qu’elle est ouverte, et l’accueil te signale l’heure du petit point dès que tu l’ouvres. Pour un rappel à coup sûr, même appli fermée, ajoute aussi les rappels à ton agenda.</p>`}
+    <div class="tipcard card" style="margin:14px 0 0"><b>Appli fermée ?</b> Une appli web ne peut pas encore se réveiller seule pour te prévenir. Sillage te prévient quand elle est ouverte, et l’accueil affiche « C’est l’heure » dès que tu l’ouvres. Pour un rappel à coup sûr, même appli fermée, ajoute les rappels à l’agenda du téléphone avec le bouton « Ajouter à mon agenda ».</div>`}
   </div>`;
 }
 
@@ -2644,7 +2665,7 @@ async function copyText(t) {
 
 /* ---------- Import / export ---------- */
 function exportData() {
-  const data = { app: "sillage", version: 1, exported: new Date().toISOString(), entries: S.entries, situations: S.situations, logs: S.logs, journal: S.journal, breaths: S.breaths, relaxes: S.relaxes, ideas: S.ideas, checkins: S.checkins, moods: S.moods, moodScale: 2 };
+  const data = { app: "sillage", version: 1, exported: new Date().toISOString(), entries: S.entries, situations: S.situations, logs: S.logs, journal: S.journal, breaths: S.breaths, relaxes: S.relaxes, ideas: S.ideas, videos: S.videos, checkins: S.checkins, moods: S.moods, moodScale: 2 };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -2686,6 +2707,8 @@ function importFile(file) {
           .filter(has).map(x => String(x).trim().slice(0, 120))
           .forEach(x => { if (!S.ideas[k].includes(x)) S.ideas[k].push(x); });
       }
+      (Array.isArray(data.videos) ? data.videos : []).map(normVideo).filter(Boolean)
+        .forEach(v => { if (S.videos.length < 12 && !S.videos.some(x => x.url === v.url)) S.videos.push(v); });
       const cids = new Set(S.checkins.map(c => c.id));
       const newCk = (Array.isArray(data.checkins) ? data.checkins : []).map(normCk).filter(c => c && !cids.has(c.id));
       newCk.forEach(c => delete c.step);
@@ -2765,6 +2788,8 @@ function addCustomEmotion() {
 const toggleIn = (arr, v) => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); };
 
 $app.addEventListener("click", e => {
+  const mic = e.target.closest(".mic");
+  if (mic) { if (dict && dict.btn === mic) stopDict(); else startDict(mic.previousElementSibling, mic); return; }
   const b = e.target.closest("[data-action],[data-nav]"); if (!b) return;
   if (b.dataset.nav) { go({ name: b.dataset.nav, page: 0 }); return; }
   const d = S.draft, id = b.dataset.id;
@@ -2777,12 +2802,12 @@ $app.addEventListener("click", e => {
       if (confirm("Supprimer la grille en cours ?")) { S.draft = null; save(); render(); } break;
     case "next":
       save();
-      if (view.step < STEPS.length - 1) go({ name: "grid", step: view.step + 1 }, "replace");
-      else go({ name: "summary" }, "replace");
+      if (view.step < STEPS.length - 1) stepTo({ name: "grid", step: view.step + 1 });
+      else stepTo({ name: "summary" });
       break;
     case "prev":
       save();
-      if (view.step > 0) go({ name: "grid", step: view.step - 1 }, "replace"); else back();
+      if (view.step > 0) stepBack({ name: "grid", step: view.step - 1 }); else back();
       break;
     case "help": ui.help = !(ui.help === null ? S.mode === "guide" : ui.help); render(); break;
     case "emo-toggle": {
@@ -2793,11 +2818,11 @@ $app.addEventListener("click", e => {
     case "emo-add": addCustomEmotion(); break;
     case "dist-toggle": toggleIn(d.distortions, id); save(); render(); break;
     case "crit-toggle": toggleIn(d.criteria, id); save(); render(); break;
-    case "edit": go({ name: "grid", step: STEPS.length - 1 }, "replace"); break;
+    case "edit": stepBack({ name: "grid", step: STEPS.length - 1 }); break;
     case "finish": {
       const entry = normalize(d); delete entry.step; entry.done = Date.now();
       S.entries.unshift(entry); S.draft = null; save();
-      go({ name: "entry", id: entry.id }, "replace"); toast("Grille enregistrée"); break;
+      leaveSteps({ name: "entry", id: entry.id }, "Grille enregistrée"); break;
     }
     case "open": go({ name: "entry", id }); break;
     case "copy": copyText(entryText(S.entries.find(x => x.id === id))); break;
@@ -2815,17 +2840,17 @@ $app.addEventListener("click", e => {
       if (!confirm("Supprimer définitivement cette grille ?")) return;
       S.entries = S.entries.filter(x => x.id !== id); save(); go({ name: "history" }, "replace"); toast("Grille supprimée"); break;
     case "mode": S.mode = b.dataset.mode === "direct" ? "direct" : "guide"; save(); render(); break;
-    case "lesson-next": go({ name: "lesson", page: (view.page || 0) + 1 }, "replace"); break;
-    case "lesson-prev": if (view.page > 0) go({ name: "lesson", page: view.page - 1 }, "replace"); else back(); break;
+    case "lesson-next": stepTo({ name: "lesson", page: (view.page || 0) + 1 }); break;
+    case "lesson-prev": if (view.page > 0) stepBack({ name: "lesson", page: view.page - 1 }); else back(); break;
     case "lesson-done":
       S.lessonDone = true;
-      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) { save(); go({ name: "grid", step: S.draft.step || 0 }, "replace"); return; }
-      S.draft = blank(); save(); go({ name: "grid", step: 0 }, "replace"); break;
+      if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) { save(); leaveSteps({ name: "grid", step: S.draft.step || 0 }); return; }
+      S.draft = blank(); save(); leaveSteps({ name: "grid", step: 0 }); break;
     case "export": exportData(); break;
     case "import": document.getElementById("importFile").click(); break;
     case "wipe":
       if (!confirm("Effacer tes grilles, tes points et petits points, ton suivi quotidien et ton journal ? C’est définitif.")) return;
-      S = Object.assign(defaults(), { mode: S.mode, lessonDone: S.lessonDone, emoLessonDone: S.emoLessonDone, range: S.range, breathPrefs: S.breathPrefs, relaxPrefs: S.relaxPrefs, introSeen: S.introSeen, installHidden: S.installHidden, remind: S.remind, moodScale: 2 }); save(); render(); toast("Données effacées"); break;
+      S = Object.assign(defaults(), { mode: S.mode, lessonDone: S.lessonDone, emoLessonDone: S.emoLessonDone, range: S.range, breathPrefs: S.breathPrefs, videos: S.videos, introSeen: S.introSeen, installHidden: S.installHidden, remind: S.remind, guideSeen: S.guideSeen, dictOk: S.dictOk, moodScale: 2 }); save(); render(); toast("Données effacées"); break;
     /* Suivi quotidien */
     case "grid-sit": d.sit = d.sit === id ? "" : id; save(); render(); break;
     case "sit-add": addSituation(); break;
@@ -2859,12 +2884,12 @@ $app.addEventListener("click", e => {
     case "b-vib": S.breathPrefs.vib = !S.breathPrefs.vib; save(); render(); if (S.breathPrefs.vib && navigator.vibrate) navigator.vibrate(40); break;
     case "b-img": S.breathPrefs.img = !S.breathPrefs.img; save(); render(); break;
     /* Mes émotions : module et « Faire le point » */
-    case "el-next": go({ name: "elesson", page: (view.page || 0) + 1 }, "replace"); break;
-    case "el-prev": if (view.page > 0) go({ name: "elesson", page: view.page - 1 }, "replace"); else back(); break;
+    case "el-next": stepTo({ name: "elesson", page: (view.page || 0) + 1 }); break;
+    case "el-prev": if (view.page > 0) stepBack({ name: "elesson", page: view.page - 1 }); else back(); break;
     case "el-done":
       S.emoLessonDone = true;
       if (!S.ckDraft) { S.ckDraft = blankCk(); ui.fam = null; ui.belief = null; }
-      save(); go({ name: "checkin", step: S.ckDraft.step }, "replace"); break;
+      save(); leaveSteps({ name: "checkin", step: S.ckDraft.step }); break;
     case "ck-go":
       if (!S.ckDraft) { S.ckDraft = blankCk(); ui.fam = null; ui.belief = null; save(); }
       go({ name: "checkin", step: S.ckDraft.step }); break;
@@ -2873,13 +2898,13 @@ $app.addEventListener("click", e => {
       S.ckDraft = blankCk(); ui.fam = null; ui.belief = null; save(); go({ name: "checkin", step: 0 }); break;
     case "ck-resume": go({ name: "checkin", step: S.ckDraft.step }); break;
     case "ck-discard": if (confirm("Supprimer le point en cours ?")) { S.ckDraft = null; save(); render(); } break;
-    case "ck-prev": save(); if (view.step > 0) go({ name: "checkin", step: view.step - 1 }, "replace"); else back(); break;
+    case "ck-prev": save(); if (view.step > 0) stepBack({ name: "checkin", step: view.step - 1 }); else back(); break;
     case "ck-next": {
       const c = S.ckDraft;
-      if (view.step < CK_STEPS.length - 1) { save(); go({ name: "checkin", step: view.step + 1 }, "replace"); break; }
+      if (view.step < CK_STEPS.length - 1) { save(); stepTo({ name: "checkin", step: view.step + 1 }); break; }
       const done = normCk(c); delete done.step;
       S.checkins.unshift(done); S.ckDraft = null; save();
-      go({ name: "ckentry", id: done.id }, "replace"); toast("Point enregistré"); break;
+      leaveSteps({ name: "ckentry", id: done.id }, "Point enregistré"); break;
     }
     case "ck-zone": toggleIn(S.ckDraft.zones, b.dataset.v); save(); render(); break;
     case "ck-feel": toggleIn(S.ckDraft.feels, b.dataset.v); save(); render(); break;
@@ -2901,7 +2926,7 @@ $app.addEventListener("click", e => {
       save(); go({ name: "grid", step: 0 }); break;
     }
     /* Petit point */
-    case "pt-go": ui.pt = blankPt(); go({ name: "point" }); break;
+    case "pt-go": ui.pt = blankPt(); go({ name: "point", d: 1 }); break;
     case "pt-more": ui.pt.more = true; render(); { const f = document.querySelector("#app .fams button"); if (f) f.focus(); } break;
     case "pt-fam": ui.pt.fam = b.dataset.v; render(); break;
     case "pt-emo": { const v = b.dataset.v; toggleIn(ui.pt.emos, v); ui.pt.last = ui.pt.emos.includes(v) ? v : null; render(); break; }
@@ -2910,22 +2935,22 @@ $app.addEventListener("click", e => {
     case "pt-save": {
       if (!ui.pt || ui.pt.v == null) { toast("Choisis d’abord ta note sur la jauge"); break; }
       const m = saveMood(); ui.pt = null;
-      go({ name: "home" }, "replace"); toast(`Noté : ${m.v} / 10. Bonne suite de journée`); break;
+      leaveSteps(null, `Noté : ${m.v} / 10. Bonne suite de journée`); break;
     }
-    case "pt-skip": S.remind.skipAt = Date.now(); save(); ui.pt = null; go({ name: "home" }, "replace"); toast("D’accord, à plus tard"); break;
-    case "pt-breath": saveMood(); S.breathPrefs.dur = 300; save(); leavePoint(); go({ name: "breath" }); break;
+    case "pt-skip": S.remind.skipAt = Date.now(); save(); ui.pt = null; leaveSteps(null, "D’accord, à plus tard"); break;
+    case "pt-breath": saveMood(); S.breathPrefs.dur = 300; save(); ui.pt = null; go({ name: "breath" }, "replace"); break;
     case "pt-deep": {
       if (S.ckDraft && !confirm("Un point est déjà en cours. Le remplacer par un nouveau ?")) return;
       const p = ui.pt; saveMood();
       S.ckDraft = Object.assign(blankCk(), { emos: [...p.emos], doing: p.note.trim().slice(0, 300) });
-      ui.fam = null; ui.belief = null; save(); leavePoint(); go({ name: "checkin", step: 0 }); break;
+      ui.fam = null; ui.belief = null; save(); ui.pt = null; go({ name: "checkin", step: 0 }, "replace"); break;
     }
-    case "pt-journal": { const p = ui.pt, m = saveMood(); leavePoint(); newJournalPage(ptText(p, m) + "\n\n"); break; }
+    case "pt-journal": { const p = ui.pt, m = saveMood(); ui.pt = null; newJournalPage(ptText(p, m) + "\n\n", "replace"); break; }
     case "pt-grille": {
       if (S.draft && !confirm("Une grille est déjà en cours. La remplacer par une nouvelle ?")) return;
       const p = ui.pt; saveMood();
       S.draft = Object.assign(blank(), { trigger: p.note.trim(), emotions: gridEmotions(p.emos) }); save();
-      leavePoint(); go({ name: "grid", step: 0 }); break;
+      ui.pt = null; go({ name: "grid", step: 0 }, "replace"); break;
     }
     case "mood-del":
       if (!confirm("Supprimer ce petit point ?")) return;
@@ -2952,7 +2977,8 @@ $app.addEventListener("click", e => {
       remindChanged(); break;
     }
     case "r-days": S.remind.days = { all: [1, 2, 3, 4, 5, 6, 0], week: [1, 2, 3, 4, 5], weekend: [6, 0] }[b.dataset.v] || S.remind.days; remindChanged(); break;
-    case "r-sound": S.remind.sound = !S.remind.sound; save(); render(); break;
+    case "r-sound": S.remind.sound = !S.remind.sound; save(); render(); if (S.remind.sound) remindCue("sound"); break;
+    case "r-vib": S.remind.vib = !S.remind.vib; save(); render(); if (S.remind.vib) remindCue("vib"); break;
     case "r-test":
       askNotif().then(async p => {
         render();
@@ -2972,16 +2998,22 @@ $app.addEventListener("click", e => {
     case "b-stop": finishBreath(false); break;
     case "b-again": B.state = "idle"; render(); break;
     case "b-back": back(); break;
-    case "b-journal": newJournalPage(view.name === "pmr" ? "Après la relaxation, je me sens… " : "Après la respiration, je me sens… "); break;
-    /* Relaxation musculaire */
-    case "p-start": startPMR(); break;
-    case "p-pause": pausePMR(); break;
-    case "p-stop": finishPMR(false); break;
-    case "p-again": R.state = "idle"; render(); break;
-    case "p-slow": S.relaxPrefs.slow = b.dataset.v === "1"; save(); render(); break;
-    case "p-voice": S.relaxPrefs.voice = !S.relaxPrefs.voice; save(); render(); break;
-    case "p-sound": S.relaxPrefs.sound = !S.relaxPrefs.sound; save(); render(); break;
-    case "p-test": say("Bonjour. Je lirai les consignes lentement, pour que tu puisses fermer les yeux."); break;
+    case "b-journal": newJournalPage("Après la respiration, je me sens… "); break;
+    /* Relaxation guidée (vidéos choisies) */
+    case "v-add": addVideo(); break;
+    case "v-del": {
+      const v = S.videos.find(x => x.id === id);
+      if (v && confirm(`Retirer « ${v.title} » de ta liste ?`)) { S.videos = S.videos.filter(x => x.id !== id); save(); render(); }
+      break;
+    }
+    case "v-paste":
+      navigator.clipboard.readText().then(t => {
+        const el = document.getElementById("vUrl"); if (!el) return;
+        const u = (String(t).match(/https?:\/\/\S+/) || [""])[0];
+        if (u) el.value = u; else toast("Pas de lien dans le presse-papiers : copie-le d’abord dans YouTube");
+      }).catch(() => toast("Colle le lien avec un appui long dans le champ"));
+      break;
+    case "info": ui.info = ui.info === b.dataset.v ? null : b.dataset.v; render(); break;
     /* Idées de détente */
     case "i-pick": toggleIn(S.ideas.picked, b.dataset.t); save(); render(); break;
     case "i-add": addIdea(); break;
@@ -3168,7 +3200,7 @@ $modal.addEventListener("click", e => {
   else if (e.target.closest("[data-ics]")) downloadICS();
   else if (e.target.closest("[data-ptgo]")) {      // la fenêtre « C'est l'heure » laisse sa place au petit point
     hideModal(); ui.pt = blankPt();
-    view = { name: "point" }; ui.help = null; history.replaceState(view, ""); render(); window.scrollTo(0, 0);
+    view = { name: "point", d: 1 }; ui.help = null; ui.info = null; history.replaceState(view, ""); render(); window.scrollTo(0, 0);
   }
 });
 window.addEventListener("beforeinstallprompt", e => {
